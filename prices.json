@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-10T23:58:27.180Z",
+ "updated": "2026-12-12T00:23:53.451Z",
  "idx": {
   "SPY": {
-   "c": 703.5,
-   "pc": 724.75,
-   "t": "2026-12-10T21:00:00.000Z"
+   "c": 705.29,
+   "pc": 703.5,
+   "t": "2026-12-11T21:00:00.000Z"
   },
   "QQQ": {
-   "c": 632.6,
-   "pc": 653.6900024414062,
-   "t": "2026-12-10T21:00:00.000Z"
+   "c": 640.57,
+   "pc": 632.5999755859375,
+   "t": "2026-12-11T21:00:00.000Z"
   }
  },
  "fx": {
-  "c": 3.3288,
-  "pc": 3.27020001411438,
-  "t": "2026-12-10T23:42:46.000Z"
+  "c": 3.3145,
+  "pc": 3.304349899291992,
+  "t": "2026-12-11T22:21:25.000Z"
  },
  "funds": {
   "5122627": {
@@ -42,7 +42,7 @@
   }
  },
  "log": [
-  "TypeError: fetch failed",
+  "Error: https://mayaapi.tase.co.il/api/fund/details?fundId=5122627 -> 503",
   "Error: https://query1.finance.yahoo.com/v8/finance/chart/5122627.TA?range=1mo&interval=1d -> 404",
   "Error: https://www.funder.co.il/fund/5122627 -> 403",
   "Error: https://mayaapi.tase.co.il/api/fund/details?fundId=5128905 -> 503",
