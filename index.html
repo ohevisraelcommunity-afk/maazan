@@ -483,6 +483,7 @@ button.primary:hover{filter:brightness(1.06)}
 .cchk{display:flex;flex-direction:column;gap:3px;font-size:13px;margin-top:4px;padding:6px 8px;background:var(--surface);border-radius:10px}
 .fpath{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:14px}.fpath li{display:grid;grid-template-columns:56px minmax(0,1fr) 100px 110px;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--surface)}.fpath li.fph{background:none;color:var(--muted);font-size:12.5px;padding:0 8px}.fpath .fpa{text-align:left}.fpath .fpb{text-align:left;font-weight:700}.fpath li.in .fpa{color:var(--pos)}.fpb.neg{color:var(--danger)}.fpb.pos{color:var(--pos)}.fpath li.in{box-shadow:inset -3px 0 0 var(--pos)}.fpath li.out{box-shadow:inset -3px 0 0 var(--danger)}@media (max-width:600px){.fpath li{grid-template-columns:44px minmax(0,1fr) 80px 86px;font-size:13px}}
 .incrow{border-bottom:1px solid var(--line2);padding:6px 0}.incrow .prow{border:none;padding:2px 0}.incinfo{font-size:12.5px}.incinfo select{font-size:12.5px;padding:2px 6px;min-height:0}
+.flowseg button{font-size:12.5px;padding:4px 10px;min-height:0}
 .howbox{margin-top:14px;background:var(--accent-soft);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--ink2)}.howbox ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}.howbox b{color:var(--ink)}
 .fixrow{border:none;background:var(--surface-2);grid-template-columns:minmax(130px,1.2fr) minmax(90px,110px) minmax(150px,190px) minmax(90px,110px) minmax(0,1fr) auto}
 @media (max-width:760px){.fixrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fixrow .fixn{grid-column:1/-1}}
@@ -2194,7 +2195,13 @@ function incMatch(x,t){if(t.a<=0||isExcl(t.c))return false;const c=incCat(x);if(
 function incGot(x,k){return (S.months[k]||[]).filter(t=>incMatch(x,t)).reduce((s,t)=>s+t.a,0)}
 function incAvg(x){const now=nowKey();const ks=Object.keys(S.months).filter(k=>k<now&&(S.months[k]||[]).some(t=>t.a>0&&!isExcl(t.c))).sort().slice(-6);
   if(!ks.length)return {v:0,n:0};return {v:ks.reduce((s,k)=>s+incGot(x,k),0)/ks.length,n:ks.length}}
-function incBase(x){return x.est?incAvg(x).v:(+x.a||0)}
+function incEst(x){return !!x.est||!(+x.a>0)}
+/* the usual day an income arrives, from past dated lines; with no clear day it is spread over the month */
+const SPREAD=[7,14,21,28];
+function incDay(x){const ds=allTx().filter(t=>!t.mm&&incMatch(x,t)).map(t=>+t.d.slice(8,10)).sort((a,b)=>a-b);
+  if(ds.length<2)return "spread"; const med=ds[Math.floor(ds.length/2)]; const close=ds.filter(d=>Math.abs(d-med)<=3).length;
+  return close/ds.length>=0.6?med:"spread"}
+function incBase(x){return incEst(x)?incAvg(x).v:(+x.a||0)}
 function accTotals(){let bank=0,card=0,saving=0;for(const a of accounts()){const k=accKind(a);if(k==="card")card+=cardInfo(a).charge;else if(k==="saving")saving+=(accBalNow(a)||0);else bank+=(accBalNow(a)||0)}return {bank,card,saving,net:bank+saving-card}}
 /* coverage forecast: today's bank balance, then incomes and payments on their days */
 function cashflow(daysAhead){
@@ -2202,8 +2209,16 @@ function cashflow(daysAhead){
   if(!banks.length)return null;
   const today=new Date();today.setHours(0,0,0,0); const end=addDays(today,daysAhead||45);
   const start=banks.reduce((s,a)=>s+accBalNow(a),0); const ev=[], noDay=[];
-  const monthly=(day,fn)=>{if(!(+day>=1))return false;for(let m=0;m<3;m++){const base=new Date(today.getFullYear(),today.getMonth()+m,1);const dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();const x=new Date(base.getFullYear(),base.getMonth(),Math.min(+day,dim));if(x>today&&x<=end)fn(x)}return true};
-  for(const x of plan().inc){const base=incBase(x);if(base>0&&!monthly(x.day,d=>{const got=incGot(x,isoD(d).slice(0,7)),left=base-got;if(left>0.5)ev.push({d,t:x.n+(got>0.5?` (נותרו מתוך ${money(base)})`:""),a:left,k:"in",est:!!x.est})}))noDay.push(x.n)}
+  const monthly=(day,fn)=>{if(!(+day>=1))return false;for(let m=0;m<5;m++){const base=new Date(today.getFullYear(),today.getMonth()+m,1);const dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();const x=new Date(base.getFullYear(),base.getMonth(),Math.min(+day,dim));if(x>today&&x<=end)fn(x)}return true};
+  for(const x of plan().inc){const base=incBase(x);if(!(base>0))continue;
+    const day=x.day||(incEst(x)?incDay(x):null);
+    if(day==="spread"){ // an income without a fixed day: the estimate is spread over the month, the part already received is taken off
+      for(let m=0;m<5;m++){const y0=today.getFullYear(),m0=today.getMonth()+m,dim=new Date(y0,m0+1,0).getDate(),ds=SPREAD.map(n=>new Date(y0,m0,Math.min(n,dim)));
+        const fut=ds.filter(d=>d>today&&d<=end); if(!fut.length)continue;
+        const got=incGot(x,isoD(ds[0]).slice(0,7)), left=m===0?Math.max(0,base-got):base, part=m===0?left/fut.length:base/ds.length;
+        if(part>0.5)for(const d of fut)ev.push({d,t:x.n+" (חלק משוער)",a:part,k:"in",est:true})}
+      continue}
+    if(!monthly(day,d=>{const got=incGot(x,isoD(d).slice(0,7)),left=base-got;if(left>0.5)ev.push({d,t:x.n+(got>0.5?` (נותרו מתוך ${money(base)})`:"")+(x.day?"":" (יום משוער)"),a:left,k:"in",est:incEst(x)})}))noDay.push(x.n)}
   for(const x of plan().exp){const pk=payOf(x).k;if(+x.a>0&&pk!=="card"&&!monthly(x.day,d=>{if(!alreadyDone(x,d,-1))ev.push({d,t:x.n+(pk==="cash"?" (מזומן)":""),a:-x.a,k:pk==="cash"?"cash":"fix"})}))noDay.push(x.n)}
   for(const a of accounts().filter(a=>accKind(a)==="card")){if(!a.bill)noDay.push(`יום החיוב של ${a.n}`);const c=cardInfo(a);let nb=c.nb,first=true;
     while(nb<=end){const amt=first?c.charge:c.monthly;if(nb>today&&amt>0.5)ev.push({d:new Date(nb),t:`חיוב ${a.n}`,a:-(first?c.charge:c.monthly),k:"card",est:!first||c.ovr==null});first=false;nb=new Date(nb.getFullYear(),nb.getMonth()+1,nb.getDate())}}
@@ -2248,9 +2263,16 @@ function cardCheck(a,c){const lb=isoD(lastBillDate(a)), tx=allTx().filter(t=>t.a
     out.push(!hit?`<span class="hint">• ${esc(x.n)} (${money(A)}): עוד לא נרשם בחיוב הזה</span>`:Math.abs(-hit.a-A)<=Math.max(1,A*0.05)?`<span style="color:var(--pos)">✓ ${esc(x.n)}: ${money(-hit.a)}, כמו שהוגדר</span>`:`<span style="color:var(--out)">${esc(x.n)}: נרשם ${money(-hit.a)}, הוגדר ${money(A)}</span>`)}
   if(man.length&&c.ovr==null)out.push(`<span class="hint">נרשמו ידנית ${man.length} חיובים. אם אתם יודעים את סכום החיוב, לחצו "לרשום סכום חיוב ידוע" כדי לבדוק שהכול מתאים.</span>`);
   return out.length?`<div class="cchk">${out.join("")}</div>`:""}
+/* how far ahead the coverage forecast looks */
+const FLOW_R=[["eom","עד סוף החודש"],["eonm","עד סוף החודש הבא"],["45","45 יום"],["90","90 יום"]];
+function flowKey(){const k=S.settings.flowRange;return FLOW_R.some(x=>x[0]===k)?k:"45"}
+function flowDays(){const k=flowKey(),t=new Date();t.setHours(0,0,0,0);if(k==="eom"||k==="eonm"){const e=new Date(t.getFullYear(),t.getMonth()+(k==="eom"?1:2),0);return Math.max(1,Math.round((e-t)/864e5))}return +k}
+function flowLabel(){const k=flowKey();return k==="eom"?"עד סוף החודש":k==="eonm"?"עד סוף החודש הבא":`ב-${k} הימים הקרובים`}
+function flowSel(id){return `<span class="seg flowseg" id="${id}">${FLOW_R.map(([k,t])=>`<button type="button" data-fr="${k}" aria-pressed="${flowKey()===k}">${t}</button>`).join("")}</span>`}
+function wireFlowSel(root){root.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{S.settings.flowRange=b.dataset.fr;persistSettings();renderAccounts();renderHome()})}
 let INC_ADD=false, OVR_EDIT=null;
 function renderAccounts(){
-  const el=$("accCard"); if(!el)return; const L=accounts(), T=accTotals(), P=plan(), F=cashflow(45);
+  const el=$("accCard"); if(!el)return; const L=accounts(), T=accTotals(), P=plan(), F=cashflow(flowDays());
   const grp=k=>L.filter(a=>accKind(a)===k);
   const stat=a=>{const st=accStats(a.id);return `<div class="hint">${st.n?`${st.n} תנועות · עד ${st.last.split("-").reverse().join("/")}`:"עוד לא הועלו קבצים"}${st.file?` · ${esc(st.file.name)}`:""}</div>`};
   const acts=a=>`<span class="row acts2"><button type="button" class="ghost" data-acup="${a.id}">העלאת קובץ</button>${accStats(a.id).n?`<button type="button" class="ghost" data-actx="${a.id}">תנועות</button>`:""}<button type="button" class="ghost" data-acdel="${a.id}" style="color:var(--danger)">מחיקה</button></span>`;
@@ -2267,7 +2289,7 @@ function renderAccounts(){
   const sec=(k,title,rows,note)=>`<div class="acsec"><div class="row" style="justify-content:space-between"><h3>${title}</h3><button type="button" data-acadd="${k}">＋ ${ACC_KINDS[k]}</button></div>${note||""}${rows||`<div class="hint">עוד אין.</div>`}</div>`;
   el.innerHTML=`<div class="card-head"><div><h2>החשבונות שלי</h2><div class="sub">כל חשבון בנק, כרטיס אשראי וחיסכון בנפרד, עם הקבצים שלו. החיובים בכרטיסים מחושבים מהקבצים, והתחזית מראה אם יהיה כיסוי בחשבון.</div></div></div>
     <div class="actot"><div><span class="hint">בבנק היום</span><b class="num">${T.bank<0?"−":""}${money(Math.abs(T.bank))}</b></div><div><span class="hint">חיובי אשראי קרובים</span><b class="num" style="color:var(--out)">−${money(T.card)}</b></div><div><span class="hint">בחיסכון</span><b class="num">${money(T.saving)}</b></div></div>
-    <div class="flowbox"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>האם יהיה כיסוי בחשבון?</h3><div class="hint">תחזית ל-45 הימים הקרובים: היתרה של היום, ההכנסות והתשלומים ביום שלהם, וחיובי האשראי.</div></div></div>
+    <div class="flowbox"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>האם יהיה כיסוי בחשבון?</h3><div class="hint">תחזית ${flowLabel()}: היתרה של היום, ההכנסות והתשלומים ביום שלהם, וחיובי האשראי.</div></div>${flowSel("frA")}</div>
       ${F?`${flowVerdict(F)}<div id="flowSvg">${flowChart(F,($("accCard")&&$("accCard").clientWidth-80)||640)}</div>
       <details class="fev"><summary>מה צפוי ומתי (${F.ev.length})</summary><table><tbody>${F.ev.map(e=>`<tr><td class="num">${dd(e.d)}</td><td>${esc(e.t)}${e.est?' <span class="hint">· הערכה</span>':""}</td><td class="n num" style="color:${e.a>0?"var(--pos)":"var(--ink)"}">${e.a>0?"+":"−"}${money(Math.abs(e.a))}</td><td class="n num hint">${money(e.after)}</td></tr>`).join("")}</tbody></table>
       ${F.daily?`<div class="hint">כולל הוצאות שוטפות ישירות מהחשבון, כ-${money(F.daily)} ביום (ממוצע 3 חודשים).</div>`:""}</details>
@@ -2278,11 +2300,11 @@ function renderAccounts(){
     ${sec("saving","חיסכון ופיקדונות",grp("saving").map(bankRow).join(""))}
     <div class="acsec"><div class="row" style="justify-content:space-between"><h3>הכנסות קבועות</h3><span class="num hint">${money(P.inc.reduce((s,x)=>s+incBase(x),0))} בחודש</span></div>
       ${P.inc.map(x=>{const av=incAvg(x),base=incBase(x),got=incGot(x,nowKey()),cat=incCat(x);return `<div class="incrow"><div class="prow"><span class="pn">${esc(x.n)}</span>
-        <select data-incm="${x.id}" title="איך לחשב את הסכום"><option value="fix"${x.est?"":" selected"}>סכום קבוע</option><option value="est"${x.est?" selected":""}>לפי ממוצע</option></select>
-        ${x.est?`<b class="num" style="min-width:90px">${av.n?money(av.v):"—"}</b>`:`<input type="text" inputmode="decimal" class="inp num" data-inca="${x.id}" value="${x.a||""}" placeholder="סכום">`}
-        <label class="row" style="gap:6px"><span class="hint">נכנס ביום</span><input type="number" min="1" max="31" class="inp num${x.day?"":" miss"}" data-incd="${x.id}" value="${x.day||""}" placeholder="?" style="max-width:70px"></label><button type="button" class="ghost" data-incdel="${x.id}" aria-label="הסרה">✕</button></div>
-        <div class="hint incinfo"><label class="row" style="gap:4px;display:inline-flex">קטגוריה בתנועות:<select data-incc="${x.id}"><option value="">${cat&&!x.c?`אוטומטי (${esc(cat)})`:"לפי השם"}</option>${CATS.filter(c=>c.t==="in").map(c=>`<option${x.c===c.n?" selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
-          ${x.est?(av.n?` · ממוצע של ${av.n} החודשים האחרונים שיש בהם נתונים`:" · עוד אין נתונים קודמים לחישוב ממוצע"):""}
+        <xxxxxx xxxx-xxxx="${x.xx}" xxxxx="xxx xxxx xx xxxxx"><xxxxxx xxxxx="xxx"${xxxxxx(x)?"":" xxxxxxxx"}>xxxx xxxx</xxxxxx><xxxxxx xxxxx="xxx"${xxxxxx(x)?" xxxxxxxx":""}>xxx xxxxx</xxxxxx></xxxxxx>
+        ${xxxxxx(x)?`<x xxxxx="xxx" xxxxx="xxx-xxxxx:xxxx">${xx.x?xxxxx(xx.x):"x"}</x>`:`<input type="text" inputmode="decimal" class="inp num" data-inca="${x.id}" value="${x.a||""}" placeholder="סכום">`}
+        <label class="row" style="gap:6px"><span class="xxxx">xxxx xxxx</xxxx><xxxxx xxxx="xxxxxx" xxx="x" xxx="xx" xxxxx="xxx xxx${x.xxx||xxxxxx(x)?"":" xxxx"}" xxxx-xxxx="${x.xx}" xxxxx="${x.xxx||""}" xxxxxxxxxxx="${xxxxxx(x)?"xxxxx":"?"}" xxxxx="xxx-xxxxx:xxxx"></xxxxx><xxxxxx xxxx="xxxxxx" xxxxx="xxxxx" data-incdel="${x.id}" aria-label="הסרה">✕</button></div>
+        <div class="hint incinfo"><label class="row" style="gap:4px;display:inline-flex">קטגוריה בתנועות:<select data-incc="${x.id}"><option value="">${cat&&!x.c?`אוטומטי (${esc(cat)})`:"לפי השם"}</option>${CATS.filter(c=>c.t==="in").map(c=>`<option${x.c===c.n?" selected":""}>${esc(c.n)}</xxxxxx>`).xxxx("")}</xxxxxx></xxxxx>
+          ${xxxxxx(x)?(xx.x?` x xxxxx xx ${xx.x} xxxxxxx xxxxxxxx xxx xxx xxxxxx`:" x xxx xxx xxxxxx xxxxxx xxxxxx xxxxx"):""}${xxxxxx(x)&&!x.xxx?(()=>{xxxxx x=xxxxxx(x);xxxxxx x==="xxxxxx"?" x xxx xxx קבוע: מחולק על פני החודש (7, 14, 21, 28)":` · בדרך כלל נכנס בסביבות ה-${d} לחודש`})():""}
           ${base>0?` · החודש התקבלו <b class="num">${money(got)}</b> מתוך ${money(base)}${got>=base?" ✓":`, נותרו <b class="num">${money(base-got)}</b>`}`:""}</div></div>`}).join("")||`<div class="hint">עוד אין הכנסות קבועות.</div>`}
       ${INC_ADD?`<div class="row" style="gap:6px;margin-top:6px"><input type="text" class="inp" id="incN" placeholder="למשל: משכורת" style="flex:1;min-width:140px"><input type="text" inputmode="decimal" class="inp num" id="incA" placeholder="סכום" style="max-width:110px"><input type="number" min="1" max="31" class="inp num" id="incD" placeholder="יום" style="max-width:70px"><button type="button" class="primary" id="incOk">הוספה</button><button type="button" class="ghost" id="incNo">ביטול</button></div>`:`<button type="button" class="ghost" id="incAdd" style="margin-top:4px">＋ הכנסה</button>`}
       <div class="hint">היום שבו ההכנסה נכנסת קובע אם יהיה כיסוי. להכנסה שמשתנה (למשל מהעסק) בחרו "לפי ממוצע": הסכום יחושב מהחודשים הקודמים. כל הכנסה אמיתית שנרשמת החודש באותה קטגוריה יורדת מההערכה, והתחזית מחשבת רק את מה שנותר.</div></div>
@@ -2300,9 +2322,10 @@ function renderAccounts(){
   el.querySelectorAll("[data-acdel]").forEach(b=>b.onclick=()=>{const id=b.dataset.acdel;b.parentElement.innerHTML=`<span class="hint">למחוק? התנועות נשארות</span><button type="button" class="ghost" style="color:var(--danger)" id="acY">מחיקה</button><button type="button" class="ghost" id="acN">ביטול</button>`;$("acN").onclick=renderAccounts;$("acY").onclick=()=>save(accounts().filter(a=>a.id!==id))});
   el.querySelectorAll("[data-acup]").forEach(b=>b.onclick=()=>{ACC_PICK=b.dataset.acup;$("fileInput").click()});
   el.querySelectorAll("[data-actx]").forEach(b=>b.onclick=()=>{S.accFilter=b.dataset.actx;S.year="all";S.month=null;S.shown=200;go("tx")});
+  wireFlowSel(el);
   const incSave=L2=>{S.settings.plan=Object.assign({},plan(),{inc:L2});persistSettings();renderAccounts();renderHome()};
   el.querySelectorAll("[data-inca]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.inca?Object.assign({},x,{a:Math.abs(num(i.value)||0)}):x)));
-  el.querySelectorAll("[data-incm]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.incm?Object.assign({},x,{est:i.value==="est"}):x)));
+  el.querySelectorAll("[data-incm]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.incm?Object.assign({},x,{est:i.value==="est",a:i.value==="est"?x.a:(x.a||Math.round(incAvg(x).v)||0)}):x)));
   el.querySelectorAll("[data-incc]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.incc?Object.assign({},x,{c:i.value}):x)));
   el.querySelectorAll("[data-incd]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.incd?Object.assign({},x,{day:Math.min(31,Math.max(1,parseInt(i.value)||0))||null}):x)));
   el.querySelectorAll("[data-incdel]").forEach(b=>b.onclick=()=>incSave(plan().inc.filter(x=>x.id!==b.dataset.incdel)));
@@ -2336,7 +2359,7 @@ function renderPlan(){
 }
 /* ===== home ===== */
 function renderHome(){
-  const el=$("homeCard"); if(!el)return; const T=planTotals(), F=monthForecast(), D=debtTotals(), A=accounts(), CF=cashflow(45), AT=accTotals();
+  const el=$("homeCard"); if(!el)return; const T=planTotals(), F=monthForecast(), D=debtTotals(), A=accounts(), CF=cashflow(flowDays()), AT=accTotals();
   const hi=new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"}); const hasPlan=T.inc>0||T.fix>0;
   const m=sums(S.months[nowKey()]||[]);
   const rem=[];
@@ -2355,7 +2378,7 @@ function renderHome(){
     <div class="hstats">${big("בבנק היום",CF?sgn(CF.start):(A.length?sgn(AT.bank):"—"),AT.card?`ועוד ${money(AT.card)} בחיובי אשראי קרובים`:"")}
       ${big("הנקודה הנמוכה",CF?sgn(CF.min.b):"—",CF?`ב-${dd(CF.min.d)} · ${CF.neg?(CF.rec?`צפוי מינוס, חוזרים לפלוס ב-${dd(CF.rec)}`:"צפוי מינוס"):"יש כיסוי"}`:"צריך יתרה וימי הכנסה",CF&&CF.neg?"neg":"")}
       ${big(`בסוף ${MONTHS[new Date().getMonth()]}`,CF?sgn(CF.eom):hasPlan?sgn(F.end):"—",CF?"לפי תחזית הכיסוי":hasPlan?"לפי התקציב":"")}</div></div>
-    ${CF?`<div class="hc flowmini"><div class="row" style="justify-content:space-between"><b>היתרה בחשבון ב-45 הימים הקרובים</b><button type="button" class="linkish hint" data-go2="accounts">לכל הפרטים</button></div>${flowVerdict(CF)}${flowChart(CF,(el.clientWidth||900)-60)}</div>`:""}
+    ${CF?`<div class="hc flowmini"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>היתרה בחשבון ${flowLabel()}</b><span class="row" style="gap:8px">${flowSel("frH")}<button type="button" class="linkish hint" data-go2="accounts">לכל הפרטים</button></span></div>${flowVerdict(CF)}${flowChart(CF,(el.clientWidth||900)-60)}</div>`:""}
     <div class="homecards">
       <div class="hc"><span class="hint">החודש עד עכשיו</span><div class="row" style="gap:22px;flex-wrap:wrap"><div><div class="hint">נכנס</div><b class="num hb" style="color:var(--pos)">${money(m.i)}</b></div><div><div class="hint">יצא</div><b class="num hb">${money(m.o)}</b></div><div><div class="hint">תנועות</div><b class="num hb">${(S.months[nowKey()]||[]).length}</b></div></div></div>
       <div class="hc"><span class="hint">תשלומים קבועים</span><b class="num hb">${money(T.fix)}</b><span class="hint">בחודש · <button type="button" class="linkish" data-go2="plan">לתקציב החודשי</button></span></div>
@@ -2363,7 +2386,7 @@ function renderHome(){
     </div>
     <div class="hc" style="margin-top:14px"><b>לתשומת לבכם</b>${rem.length?`<ul class="remlist">${rem.map(r=>`<li>${r}</li>`).join("")}</ul>`:`<div class="hint" style="margin-top:6px">הכול בסדר, אין משהו דחוף.</div>`}</div>
     ${T.aside>0?`<div class="hint" style="margin-top:10px">להפריש החודש לאירועי השנה: <b class="num">${money(T.aside)}</b> · <button type="button" class="linkish" data-go2="annual">לקופות</button></div>`:""}`;
-  wireGo2(el);
+  wireGo2(el); wireFlowSel(el);
   if($("mpOk"))$("mpOk").onclick=()=>{S.settings.migPoalim.ack=true;persistSettings();renderHome()};
   if($("mpUndo"))$("mpUndo").onclick=undoPoalim;
 }
@@ -3775,7 +3798,7 @@ function startFirebase(){
   else {S.ready=true;render()}
 })();
 })();
-</script>
+                                                                                                                     </script>
 <!-- מודעות המשתלם: במחשב – בתפריט הצדדי (נשאר מול העיניים בגלילה), וכשאין תפריט – קופסה צפה בצד; בטלפון – פס קבוע בתחתית. אפשר להקטין -->
 <style>
 #hmAds{height:300px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
