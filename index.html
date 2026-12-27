@@ -327,6 +327,48 @@ button.danger-solid{background:var(--danger);color:#fff;border-color:var(--dange
 .txtable tbody tr.txe-row{display:table-row}
 .txtable tr.txe-row:hover{background:transparent}
 .txtable .acts{white-space:nowrap}
+.homehead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.homecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.hc{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--surface);min-width:0}
+.hc .big{font-size:30px;font-weight:600;letter-spacing:-.5px;font-family:var(--display)}
+.hc.accentc{background:var(--accent-soft);border-color:transparent}
+.remlist{margin:8px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.psum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.psum div{display:flex;flex-direction:column;background:var(--surface-2);border-radius:var(--r-sm);padding:10px 12px}.psum div:last-child{background:var(--accent-soft)}.psum b{font-size:19px;font-family:var(--display)}.psum .op{display:none}
+.psec{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+.pt{border-inline-start:4px solid var(--accent);padding-inline-start:8px}.pt.inc{border-color:var(--pos)}.pt.exp{border-color:var(--out)}
+.prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line2)}
+.prow .pn{flex:1;min-width:120px}.prow input.num{max-width:120px}.prow input:not(.num){flex:1;min-width:120px}
+.anlist{display:flex;flex-direction:column;gap:10px}
+.anrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.wzm{align-items:center}
+.wzsheet{max-width:640px;padding:0;overflow:hidden;gap:0}
+.wzhead{background:var(--surface);border-top:6px solid var(--accent);padding:18px 22px 4px;border-bottom:1px solid var(--line2)}
+.wzhead h2{font-size:22px;margin-top:14px;color:var(--ink)}.wzsub{color:var(--ink2);font-size:14px;margin:4px 0 12px}
+.wzdots{display:flex;gap:6px}.wzseg{flex:1;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted);text-align:center}.wzseg i{display:block;height:5px;border-radius:999px;background:var(--line)}.wzseg.on{color:var(--ink);font-weight:600}.wzseg.on i{background:var(--accent)}.wzseg.done i{background:var(--accent);opacity:.45}.wzn{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}.wzd{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid rgba(255,255,255,.4);color:rgba(255,255,255,.8);flex:none}
+.wzd.on{background:#3ddc97;border-color:#3ddc97;color:#06261a}.wzd.done{background:#f2c14e;border-color:#f2c14e;color:#3b2a00}
+.wzbar{display:none}.wzbar i{display:block;height:100%;background:#3ddc97;transition:width .3s}
+.wzbody{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:60vh;overflow-y:auto}
+.wzbody .wzs{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;flex:1;min-width:100px}
+.wzsteps{display:flex;flex-wrap:wrap;gap:10px}.wzsteps .wzd.on{border-color:var(--accent)}
+.wzbig{font-size:20px;text-align:center}
+.wzpm{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;justify-content:center;padding:0}
+.wzfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 22px;border-top:1px solid var(--line2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chipb{border-radius:10px;padding:8px 14px;font-weight:500}.chipb.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.chipb.on::before{content:"✓ "}
+.wloan select{max-width:110px}
+.wzad{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.wzad input:not(.num){flex:1;min-width:120px}.wzad .num{max-width:110px}.wzad select{max-width:130px}
+.rsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.rsum div{display:flex;flex-direction:column;background:var(--surface-2);border-radius:var(--r-sm);padding:12px 14px}.rsum div:first-child{background:var(--accent-soft)}.rsum b{font-size:24px;font-family:var(--display)}
+.rh{font-size:16px;margin:16px 0 8px;padding-inline-start:10px;border-inline-start:4px solid var(--accent)}.rh.ok{border-color:var(--pos)}.rh.no{border-color:var(--danger)}.rh.todo{border-color:var(--out)}
+.rlist2{display:flex;flex-direction:column;gap:8px}
+.ritm{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px}
+.ritm .rv{white-space:nowrap;font-size:16px}.ritm.ok .rv{color:var(--pos)}.ritm.todo .rv{color:var(--out)}
+.dform small{display:block;font-size:12px}
+.dform .rad{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:10px;align-items:end;border:1px solid var(--line2);border-radius:var(--r-sm);padding:10px 12px}
+@media (max-width:700px){.dform .rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dform .rad b{grid-column:1/-1}}
+.cmp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.cmp2 .kv{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.dform label.rchk{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
 .tag{font-size:11px;border-radius:999px;padding:1px 7px;background:var(--accent-soft);color:var(--accent);margin-inline-start:6px;font-weight:500}
 @media (max-width:600px){.txtable tbody tr.txe-row{display:block}.txtable tbody tr.txe-row td{display:block}}
 </style>
@@ -351,6 +393,11 @@ button.danger-solid{background:var(--danger);color:#fff;border-color:var(--dange
 <div class="shell" dir="rtl">
 <nav class="side" id="side" aria-label="תפריט ראשי">
   <div class="side-in">
+    <a href="#home" class="nav" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6"/></svg><span>לוח הבית</span></a>
+    <a href="#plan" class="nav" data-go="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>התקציב החודשי</span></a>
+    <a href="#annual" class="nav" data-go="annual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>קופות שנתיות</span></a>
+    <a href="#accounts" class="nav" data-go="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>החשבונות שלי</span></a>
+    <a href="#rights" class="nav" data-go="rights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>זכויות והטבות</span></a>
     <a href="#overview" class="nav" data-go="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>סקירה</span></a>
     <a href="#summary" class="nav" data-go="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>סיכום וקטגוריות</span></a>
     <a href="#compare" class="nav" data-go="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14h2v4H7zM12 9h2v9h-2zM17 12h2v6h-2z"/></svg><span>השוואת חודשים</span></a>
@@ -375,7 +422,8 @@ button.danger-solid{background:var(--danger);color:#fff;border-color:var(--dange
     <div class="types"><span>דף חשבון בנק</span><span>פירוט כרטיס אשראי</span><span>טבלה שלכם</span></div>
     <div class="note">נתמכים Excel ‏(xlsx, xls), ‏CSV ו-PDF. כל התנועות נשמרות בחשבון Claude שלכם ונגישות מכל מכשיר.</div>
     <div class="row" style="justify-content:center">
-      <button class="primary" id="btnUpload2" type="button">בחירת קבצים</button>
+      <button class="primary" type="button" onclick="window.__openWizard&&window.__openWizard()">הגדרה ראשונית מודרכת</button>
+      <button id="btnUpload2" type="button">בחירת קבצים</button>
       <button id="btnManual2" type="button">הזנה ידנית</button>
       <button id="btnRestore2" type="button">שחזור מגיבוי</button>
       <button id="btnDemo" type="button">להציג נתוני דוגמה</button>
@@ -389,6 +437,11 @@ button.danger-solid{background:var(--danger);color:#fff;border-color:var(--dange
         <div class="scope" id="scopeLabel"></div>
       </div>
 
+      <section class="card" id="homeCard" data-page="home"></section>
+      <section class="card" id="planCard" data-page="plan"></section>
+      <section class="card" id="annualCard" data-page="annual"></section>
+      <section class="card" id="accCard" data-page="accounts"></section>
+      <section class="card" id="rightsCard" data-page="rights"></section>
       <div class="bento" id="tiles" data-page="overview"></div>
       <section class="card" id="tipsMini" data-page="overview" hidden></section>
       <section class="card" id="cmpCard" data-page="compare"></section>
@@ -473,6 +526,7 @@ button.danger-solid{background:var(--danger);color:#fff;border-color:var(--dange
 </div></div>
 <div id="modalHost"></div>
 <div id="manualHost"></div>
+<div id="wizHost"></div>
 
 <script>
 (function(){
@@ -978,7 +1032,7 @@ function sums(list){let i=0,o=0,x=0;for(const t of list){if(isExcl(t.c)){x+=Math
 function scopeTx(){if(S.year==="all")return allTx();const y=S.year; if(S.month!=null)return S.months[y+"-"+pad(S.month+1)]||[]; const a=[];for(let m=1;m<=12;m++)a.push(...(S.months[y+"-"+pad(m)]||[]));return a}
 
 /* ---------- render ---------- */
-let PAGE=(()=>{const h=(location.hash||"").slice(1);if(["overview","summary","compare","tips","budget","tx","maaser","debts","invest","increp","files"].includes(h))return h;try{return localStorage.getItem("maazan.page")||"overview"}catch(e){return "overview"}})();
+let PAGE=(()=>{const h=(location.hash||"").slice(1);if(["home","plan","annual","accounts","rights","overview","summary","compare","tips","budget","tx","maaser","debts","invest","increp","files"].includes(h))return h;try{return localStorage.getItem("maazan.page")||"home"}catch(e){return "overview"}})();
 function go(p){PAGE=p;try{localStorage.setItem("maazan.page",p)}catch(e){}closeMenu();render();window.scrollTo({top:0})}
 function openMenu(){$("side").classList.add("open");$("sideScrim").hidden=false;$("btnMenu").setAttribute("aria-expanded","true")}
 function closeMenu(){$("side").classList.remove("open");$("sideScrim").hidden=true;$("btnMenu").setAttribute("aria-expanded","false")}
@@ -990,11 +1044,11 @@ function renderNav(has){
   $("navTxN").textContent=scopeTx().length||"";
   try{const L=maaserLedger();const v=S.year==="all"?L.left:maaserYear(L,S.year).end;const b=$("navMz");
     if(v>0.5){b.textContent="חסר";b.className="badge-s owe"}else{b.textContent="✓";b.className="badge-s ok"}}catch(e){}
-  $("sideFoot").textContent=S.year==="all"?"מוצג: כל השנים":"מוצג: "+(S.month!=null?MONTHS[S.month]+" ":"")+S.year+" · גרסה 54";
+  $("sideFoot").textContent=S.year==="all"?"מוצג: כל השנים":"מוצג: "+(S.month!=null?MONTHS[S.month]+" ":"")+S.year+" · גרסה 55";
 }
 let LOAD_SLOW=false, CLOUD_ERR=""; setTimeout(()=>{LOAD_SLOW=true;if(!S.ready)render()},15000);
 function render(){
-  const ys=yearsList(); const has=ys.length>0;
+  let ys=yearsList(); if(!ys.length&&S.settings&&S.settings.onboarded&&!S.demo)ys=[new Date().getFullYear()]; const has=ys.length>0;
   if(STANDALONE&&!S.ready&&!S.demo){ // still waiting for sign-in / the cloud: don't show the empty "upload files" screen
     $("emptyState").hidden=true; $("main").hidden=true; const sb=$("statusBanner"); sb.hidden=false;
     sb.innerHTML=LOAD_SLOW?`<span>האתר לא מצליח להגיע לשרתי Google (ההתחברות והנתונים). אם יש סינון כמו NetFree, צריך לבקש לפתוח: <b dir="ltr">identitytoolkit.googleapis.com, securetoken.googleapis.com, firestore.googleapis.com, apis.google.com, www.gstatic.com, maazan-73b32.firebaseapp.com</b></span>`:`<span class="spin"></span> <span>טוען את הנתונים שלך…</span>`;
@@ -1004,6 +1058,7 @@ function render(){
   if(S.demo){sb.hidden=false;sb.innerHTML=`<span>אלה נתוני דוגמה ולא נשמרים. העלו קובץ כדי להתחיל עם הנתונים שלכם.</span><button type="button" id="exitDemo">ניקוי הדוגמה</button>`;$("exitDemo").onclick=()=>{S.demo=false;S.months={};render()}}
   else if(S.ready&&!persistOK){sb.hidden=false;sb.innerHTML=STANDALONE?`<span>אין חיבור לענן, ולכן הנתונים לא נטענים ולא נשמרים.${CLOUD_ERR?` (קוד: <b dir="ltr">${esc(CLOUD_ERR)}</b>)`:!window.firebase?" (קבצי Firebase לא נטענו)":""} אם יש סינון כמו NetFree, צריך לפתוח: <b dir="ltr">firestore.googleapis.com, identitytoolkit.googleapis.com, securetoken.googleapis.com, www.gstatic.com, apis.google.com, maazan-73b32.firebaseapp.com</b></span>`:"השמירה בענן לא זמינה בתצוגה הזו. אפשר לעבוד, אבל הנתונים לא יישמרו אחרי סגירת העמוד."}
   else sb.hidden=true;
+  if(!has&&S.ready&&!S.demo&&!(S.settings&&S.settings.onboarded)&&!(S.settings.rules||[]).length&&!(S.settings.imports||[]).length&&!debts().length&&!WZ&&!window.__wzAuto){window.__wzAuto=1;setTimeout(openWizard,50)}
   if(!has){renderNav(false); if(STANDALONE&&persistOK&&S.ready&&!S.demo&&$("btnSignOut").title){sb.hidden=false;sb.innerHTML=`<span>מחובר כ-<b>${esc($("btnSignOut").title)}</b> ואין נתונים בחשבון הזה. אם הנתונים בחשבון Google אחר, לחצו "יציאה" והתחברו איתו, או שחזרו מקובץ גיבוי.</span>`} return}
   if(S.year!=="all"&&!ys.includes(S.year)){S.year=ys[0];S.month=null}
   $("years").innerHTML=ys.slice().reverse().map(y=>`<button type="button" class="chip" data-y="${y}" aria-pressed="${y===S.year}">${y}</button>`).join("")+`<button type="button" class="chip" data-y="all" aria-pressed="${S.year==="all"}">כל השנים</button>`;
@@ -1024,7 +1079,7 @@ function render(){
    <div class="card stat"><div class="top"><span class="badge"><span class="ico out">${ICO_OUT}</span>הוצאות</span></div><div class="val num">${money(st.o)}</div><div class="sub">${st.x?`לא כולל <span class="num">${money(st.x)}</span> חיובי אשראי והעברות`:esc(scope)}</div>${spark(msY.map(m=>m.o),"var(--out)")}</div>
    ${maaserTile()}`;
   $("chartTitle").textContent=S.year==="all"?"הכנסות והוצאות לפי שנה":`הכנסות והוצאות לפי חודש · ${S.year}`;
-  renderNav(true); renderMaaser(scope); renderReceipts(); renderDebts(); renderInvest(); renderIncRep(); renderChart(); renderMonthTable(); renderCats(); renderRec(); renderCompare(); renderBudget(); renderTips(); renderTx(); renderImports();
+  renderNav(true); renderMaaser(scope); renderReceipts(); renderDebts(); renderInvest(); renderIncRep(); renderChart(); renderMonthTable(); renderCats(); renderRec(); renderHome(); renderPlan(); renderAnnual(); renderAccounts(); renderRights(); renderCompare(); renderBudget(); renderTips(); renderTx(); renderImports();
 }
 function spark(vals,color){const W=240,H=44,p=4,mx=Math.max(...vals,1);const n=Math.max(vals.length-1,1);if(vals.length<2)vals=[vals[0]||0,vals[0]||0];const pts=vals.map((v,i)=>[W-p-(i*(W-2*p)/n),H-p-(v/mx)*(H-2*p)]);
   const line=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join("");const gid="g"+color.replace(/\W/g,"");
@@ -1474,6 +1529,435 @@ function renderRec(){
       if(E.id){const old=recs().find(x=>x.id===E.id); r.last=old&&old.from===from?old.last:(old&&old.last&&old.last>=from?old.last:undefined); if(!r.last)delete r.last}
       S.settings.recurring=recs().filter(x=>x.id!==r.id).concat(r); REC_EDIT=null; persistSettings(); renderRec(); recApply(); toast("החיוב הקבוע נשמר")};
   }
+}
+
+/* ---------- household setup (wizard), home screen, monthly plan, yearly expenses, balances ---------- */
+const FIX_CHIPS=[["שכירות","שכר דירה ומשכנתא"],["משכנתא","שכר דירה ומשכנתא"],["ארנונה","חשבונות ובית"],["חשמל","חשבונות ובית"],["מים וביוב","חשבונות ובית"],["גז בישול","חשבונות ובית"],["ועד בית","חשבונות ובית"],["טלפון נייד","חשבונות ובית"],["אינטרנט וטלוויזיה","חשבונות ובית"],["ביטוח בריאות משלים","בריאות"],["ביטוח חיים ודירה","ביטוחים"],["תלמוד תורה","חינוך וילדים"],["גן ילדים","חינוך וילדים"],["מעון יום","חינוך וילדים"],["צהרון וחוגים","חינוך וילדים"],["החזר הלוואה","הלוואות"],["מעשר וצדקה","צדקה ותרומות"],["רב קו ונסיעות","תחבורה ודלק"]];
+const YEAR_CHIPS=[["פסח",4],["ראש השנה וסוכות",9],["ביטוח רכב חובה ומקיף",8],["רישיון וטסט לרכב",6],["פתיחת שנת הלימודים",8],["קייטנות קיץ",7],["חנוכה",12],["פורים ומשלוחי מנות",3]];
+const FIX_CAT=Object.fromEntries(FIX_CHIPS);
+function prof(){const p=S.settings.profile;return p&&typeof p==="object"?p:{}}
+function plan(){const p=S.settings.plan;return {inc:(p&&Array.isArray(p.inc))?p.inc:[],exp:(p&&Array.isArray(p.exp))?p.exp:[]}}
+function annuals(){return Array.isArray(S.settings.annual)?S.settings.annual:[]}
+function accounts(){return Array.isArray(S.settings.accounts)?S.settings.accounts:[]}
+function famName(){const f=(prof().family||"").trim();return f?"משפחת "+f:""}
+function usualFor(cat){if(!cat)return 0;const ks=activeKeys().filter(k=>k<nowKey()).slice(-3);if(!ks.length)return 0;return Math.round(ks.reduce((s,k)=>s+catMonthPaid(cat,k),0)/ks.length)}
+function monthsUntil(m){const now=new Date();const cm=now.getMonth()+1;let d=m-cm;if(d<0)d+=12;return d} // 0 = this month
+function annSaved(a){return (a.dep||[]).reduce((s,d)=>s+(+d.a||0),0)}
+function annPerMonth(a){const left=Math.max(0,(+a.a||0)-annSaved(a));const n=monthsUntil(+a.m||1);return n<=0?left:left/(n)}
+function planTotals(){const P=plan();const inc=P.inc.reduce((s,x)=>s+(+x.a||0),0), fix=P.exp.reduce((s,x)=>s+(+x.a||0),0), aside=annuals().reduce((s,a)=>s+annPerMonth(a),0);return {inc,fix,aside,left:inc-fix-aside}}
+function debtTotals(){let loans=0,mort=0,next=null;for(const D of debts()){let c;try{c=debtCalc(D)}catch(e){continue}if(D.type==="mortgage")mort+=c.bal;else{loans+=c.bal;if(c.endKey&&c.bal>0&&(!next||c.endKey<next.k))next={k:c.endKey,n:D.name,p:c.P}}}return {loans,mort,next}}
+function kLabel(k){return k?MONTHS[+k.slice(5,7)-1]+" "+k.slice(0,4):""}
+function monthForecast(){ // day-to-day money for the current month: planned left over vs what is spent outside the fixed items
+  const T=planTotals(); const k=nowKey(); const fixedCats=new Set(plan().exp.map(x=>x.c).filter(Boolean));
+  let varSpent=0; for(const t of (S.months[k]||[])){if(t.a>=0||isExcl(t.c)||t.rc||fixedCats.has(t.c))continue;varSpent-=t.a}
+  const day=new Date().getDate(), dim=new Date(+k.slice(0,4),+k.slice(5,7),0).getDate();
+  const toDate=T.left*day/dim, proj=day>=3?varSpent/day*dim:Math.max(varSpent,T.left*day/dim);
+  return {T,varSpent,toDate,end:T.left-proj,day,dim,k}
+}
+/* ===== home ===== */
+function renderHome(){
+  const el=$("homeCard"); if(!el)return; const P=prof(), T=planTotals(), F=monthForecast(), D=debtTotals(), A=accounts();
+  const accT=A.reduce((s,a)=>s+(+a.bal||0),0); const hi=new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"});
+  const hasPlan=T.inc>0||T.fix>0;
+  const pace=F.toDate>0?F.varSpent/F.toDate:0, paceTxt=!hasPlan?"":pace<=1.05?"בתוך התקציב":pace<=1.25?"מעט מעל התקציב":"הרבה מעל התקציב";
+  const rem=[]; // what to remember
+  if(!S.settings.onboarded)rem.push(`<b>ההגדרה הראשונית עוד לא הושלמה.</b> <button type="button" class="linkish" data-go2="wizard">להמשיך בהגדרה</button>`);
+  for(const a of annuals()){const n=monthsUntil(+a.m||1),left=(+a.a||0)-annSaved(a);if(n<=1&&left>0)rem.push(`${esc(a.n)} ${n===0?"החודש":"בחודש הבא"}: בקופה חסרים עוד <b class="num">${money(left)}</b>.`)}
+  const stale=A.filter(a=>!a.d||(Date.now()-new Date(a.d))>14*864e5); if(stale.length)rem.push(`היתרה לא עודכנה מזמן ב: ${stale.map(a=>esc(a.n)).join(", ")}. <button type="button" class="linkish" data-go2="accounts">לעדכון</button>`);
+  if(!hasPlan&&S.settings.onboarded)rem.push(`התקציב החודשי עוד ריק. <button type="button" class="linkish" data-go2="plan">למילוי</button>`);
+  if(S.settings.onboarded&&!RIGHTS_RES)rem.push(`כדאי לבדוק אילו זכויות והטבות מגיעות לכם. <button type="button" class="linkish" data-go2="rights">לבדיקה</button>`);
+  try{const I=insights();I.list.filter(t=>t.lvl==="warn").slice(0,2).forEach(t=>rem.push(esc(t.title)))}catch(e){}
+  el.innerHTML=`<div class="homehead"><div><div class="hint">${hi}</div><h2 class="page-title" style="color:var(--accent)">${esc(famName()||"הבית שלי")}</h2></div>
+      <div class="row" style="gap:8px"><button type="button" class="primary" data-go2="txmonth">תנועות של החודש</button><button type="button" data-go2="plan">התקציב החודשי</button></div></div>
+    <div class="homecards">
+      <div class="hc accentc"><div class="hint">כמה יישאר בסוף ${MONTHS[new Date().getMonth()]}</div>
+        ${hasPlan?`<div class="big num" style="color:${F.end<0?"var(--danger)":"var(--pos)"}">${F.end<0?"−":""}${money(Math.abs(F.end))}</div>
+        <div class="mtrack"><i style="width:${Math.min(100,T.left>0?F.varSpent/T.left*100:100).toFixed(1)}%;background:${pace>1.25?"var(--danger)":pace>1.05?"var(--out)":"var(--pos)"}"></i></div>
+        <div class="hint">פנוי עוד <b class="num">${money(Math.max(0,T.left-F.varSpent))}</b> מתוך <b class="num">${money(T.left)}</b> להוצאות שוטפות</div>
+        <div class="hint">${paceTxt}: עד היום יצאו <b class="num">${money(F.varSpent)}</b>, ולפי התקציב היה אמור לצאת עד <b class="num">${money(F.toDate)}</b></div>`
+        :`<div class="note" style="margin-top:6px">כדי לראות תחזית, מלאו בתקציב החודשי את ההכנסות והתשלומים הקבועים.</div><button type="button" class="primary" data-go2="plan" style="margin-top:8px">לתקציב החודשי</button>`}</div>
+      <div class="hc"><div class="row" style="justify-content:space-between"><span class="hint">סך כל החשבונות</span><button type="button" class="ghost" data-go2="accounts">עדכון</button></div>
+        <div class="big num" style="color:${accT<0?"var(--danger)":"var(--ink)"}">${accT<0?"−":""}${money(Math.abs(accT))}</div>
+        <div class="hint">${D.loans?`הלוואות <b class="num">${money(D.loans)}</b>`:""}${D.loans&&D.mort?" · ":""}${D.mort?`משכנתא <b class="num">${money(D.mort)}</b>`:""}${!D.loans&&!D.mort?"אין הלוואות רשומות":""}</div>
+        ${D.next?`<div class="hint">ההלוואה הקרובה לסיום: <b>${esc(D.next.n)}</b> ב${kLabel(D.next.k)}</div>`:""}</div>
+      <div class="hc"><span class="hint">החודש עד עכשיו</span>${(()=>{const m=sums(S.months[nowKey()]||[]);return `<div class="row" style="gap:18px;flex-wrap:wrap"><div><div class="hint">נכנס</div><b class="num" style="font-size:22px;color:var(--pos)">${money(m.i)}</b></div><div><div class="hint">יצא</div><b class="num" style="font-size:22px">${money(m.o)}</b></div><div><div class="hint">תנועות</div><b class="num" style="font-size:22px">${(S.months[nowKey()]||[]).length}</b></div></div>`})()}</div>
+    </div>
+    <div class="hc" style="margin-top:14px"><b>לתשומת לבכם</b>${rem.length?`<ul class="remlist">${rem.map(r=>`<li>${r}</li>`).join("")}</ul>`:`<div class="hint" style="margin-top:6px">הכול בסדר, אין משהו דחוף.</div>`}</div>
+    ${T.aside>0?`<div class="hint" style="margin-top:10px">להפריש החודש לאירועי השנה: <b class="num">${money(T.aside)}</b> · <button type="button" class="linkish" data-go2="annual">לקופות</button></div>`:""}`;
+  wireGo2(el);
+}
+function wireGo2(el){el.querySelectorAll("[data-go2]").forEach(b=>b.onclick=()=>{const g=b.dataset.go2;
+  if(g==="wizard")return openWizard(); if(g==="txmonth"){const d=new Date();S.year=d.getFullYear();S.month=d.getMonth();S.shown=200;return go("tx")} go(g)})}
+/* ===== monthly plan ===== */
+let PLAN_ADD=null;
+function renderPlan(){
+  const el=$("planCard"); if(!el)return; const P=plan(), T=planTotals();
+  const row=(x,kind)=>{const u=kind==="exp"?usualFor(x.c):0;return `<div class="prow"><span class="pn">${esc(x.n)}${x.c&&kind==="exp"?`<span class="hint"> · ${esc(x.c)}</span>`:""}</span>
+    <input type="text" inputmode="decimal" class="inp num" data-pa="${kind}|${x.id}" value="${x.a||""}" placeholder="סכום">
+    <span class="hint">${u?`בפועל בממוצע: ${money(u)}`:""}</span><span class="hint">חודשי</span><button type="button" class="ghost" data-pdel="${kind}|${x.id}" aria-label="הסרה">✕</button></div>`};
+  const sec=(kind,title,list,sum)=>`<div class="psec"><div class="row" style="justify-content:space-between"><b class="pt ${kind}">${title}</b><span class="num hint">${money(sum)}</span></div>
+    ${list.map(x=>row(x,kind)).join("")||`<div class="hint">עוד אין כאן כלום.</div>`}
+    ${PLAN_ADD===kind?`<div class="row" style="gap:6px;margin-top:6px"><input type="text" class="inp" id="paN" placeholder="${kind==="inc"?"למשל: משכורת":"למשל: ועד בית"}" style="flex:1;min-width:140px"><input type="text" inputmode="decimal" class="inp num" id="paA" placeholder="סכום" style="max-width:110px">${kind==="exp"?`<select id="paC">${CATS.filter(c=>c.t==="out").map(c=>`<option>${esc(c.n)}</option>`).join("")}</select>`:""}<button type="button" class="primary" id="paOk">הוספה</button><button type="button" class="ghost" id="paNo">ביטול</button></div>`
+      :`<button type="button" class="ghost" data-padd="${kind}" style="margin-top:4px">＋ ${kind==="inc"?"הכנסה":"תשלום קבוע"}</button>`}</div>`;
+  el.innerHTML=`<div class="card-head"><div><h2>התקציב החודשי</h2><div class="sub">ההכנסות והתשלומים הקבועים של כל חודש. סכום משוער מספיק.</div></div></div>
+    <div class="psum"><div><span class="hint">צפי הכנסות</span><b class="num">${money(T.inc)}</b></div><span class="op">−</span><div><span class="hint">תשלומים קבועים</span><b class="num">${money(T.fix)}</b></div><span class="op">−</span><div><span class="hint">הפרשה לאירועי השנה</span><b class="num">${money(T.aside)}</b></div><span class="op">=</span><div><span class="hint">פנוי להוצאות שוטפות</span><b class="num" style="color:${T.left<0?"var(--danger)":"var(--pos)"}">${money(T.left)}</b></div></div>
+    ${sec("inc","הכנסות",P.inc,T.inc)}${sec("exp","תשלומים קבועים",P.exp,T.fix)}
+    <div class="hint" style="margin-top:8px">"בפועל בממוצע" מחושב מהתנועות של שלושת החודשים האחרונים באותה קטגוריה.</div>`;
+  const save=()=>{persistSettings();renderHome()};
+  el.querySelectorAll("[data-pa]").forEach(i=>i.onchange=()=>{const [k,id]=i.dataset.pa.split("|");const L=plan()[k].map(x=>x.id===id?Object.assign({},x,{a:Math.abs(num(i.value)||0)}):x);S.settings.plan=Object.assign({},plan(),{[k]:L});save();renderPlan()});
+  el.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.pdel.split("|");S.settings.plan=Object.assign({},plan(),{[k]:plan()[k].filter(x=>x.id!==id)});save();renderPlan()});
+  el.querySelectorAll("[data-padd]").forEach(b=>b.onclick=()=>{PLAN_ADD=b.dataset.padd;renderPlan();setTimeout(()=>$("paN")&&$("paN").focus(),0)});
+  if($("paNo"))$("paNo").onclick=()=>{PLAN_ADD=null;renderPlan()};
+  if($("paOk"))$("paOk").onclick=()=>{const n=$("paN").value.trim();if(!n){$("paN").focus();return}const k=PLAN_ADD;const x={id:rid(),n:n.slice(0,60),a:Math.abs(num($("paA").value)||0)};if(k==="exp")x.c=$("paC").value;
+    S.settings.plan=Object.assign({},plan(),{[k]:plan()[k].concat(x)});PLAN_ADD=null;save();renderPlan()};
+}
+/* ===== once-a-year expenses ===== */
+let ANN_ADD=false, ANN_DEP=null;
+function renderAnnual(){
+  const el=$("annualCard"); if(!el)return; const L=annuals(); const tot=L.reduce((s,a)=>s+annPerMonth(a),0);
+  el.innerHTML=`<div class="card-head"><div><h2>קופות לאירועי השנה</h2><div class="sub">לכל אירוע שנתי נפתחת קופה. מפרישים אליה קצת בכל חודש, וכשהוא מגיע הכסף כבר שם.</div></div>${ANN_ADD?"":`<button type="button" id="anAdd">＋ קופה חדשה</button>`}</div>
+    <div class="hc accentc" style="margin-bottom:12px"><span class="hint">להפריש החודש</span><div class="big num">${money(tot)}</div><span class="hint">לכל הקופות יחד</span></div>
+    ${ANN_ADD?`<div class="dform" style="margin-bottom:12px"><label>שם הקופה<input type="text" class="inp" id="anN" placeholder="למשל: פסח"></label><label>סכום<input type="text" inputmode="decimal" class="inp num" id="anA"></label><label>מועד<select id="anM">${MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select></label><div class="full row" style="gap:6px"><button type="button" class="primary" id="anOk">הוספה</button><button type="button" class="ghost" id="anNo">ביטול</button></div></div>`:""}
+    <div class="anlist">${L.map(a=>{const sv=annSaved(a),t=+a.a||0,n=monthsUntil(+a.m||1),per=annPerMonth(a);return `<div class="anrow"><div><b>${esc(a.n)}</b><div class="hint">הפרשה חודשית</div><b class="num">${money(per)}</b></div>
+      <div style="flex:1;min-width:150px"><div class="hint">בקופה ${money(sv)} מתוך ${money(t)}</div><div class="mtrack"><i style="width:${t?Math.min(100,sv/t*100).toFixed(1):0}%"></i></div></div>
+      <div><div class="hint">מועד</div><b>${MONTHS[(+a.m||1)-1]}</b><div class="hint">${n===0?"החודש":n===1?"בעוד חודש":`בעוד ${n} חודשים`}</div></div>
+      <div class="row" style="gap:4px">${ANN_DEP===a.id?`<input type="text" inputmode="decimal" class="inp num" id="adV" value="${Math.round(per)}" style="max-width:90px"><button type="button" class="primary" id="adOk">שמירה</button>`:`<button type="button" class="primary" data-adep="${a.id}">＋ הפרשתי</button>`}<button type="button" class="ghost" data-apaid="${a.id}" title="האירוע עבר – הקופה מתאפסת לשנה הבאה">האירוע עבר</button><button type="button" class="ghost" data-adel="${a.id}" aria-label="הסרה">✕</button></div></div>`}).join("")||`<div class="note">עוד אין קופות.</div>`}</div>`;
+  const save=L2=>{S.settings.annual=L2;persistSettings();renderAnnual();renderHome()};
+  if($("anAdd"))$("anAdd").onclick=()=>{ANN_ADD=true;renderAnnual();setTimeout(()=>$("anN").focus(),0)};
+  if($("anNo"))$("anNo").onclick=()=>{ANN_ADD=false;renderAnnual()};
+  if($("anOk"))$("anOk").onclick=()=>{const n=$("anN").value.trim(),a=Math.abs(num($("anA").value)||0);if(!n||!a){$("anN").focus();return}ANN_ADD=false;save(annuals().concat({id:rid(),n:n.slice(0,60),a,m:+$("anM").value,dep:[]}))};
+  el.querySelectorAll("[data-adep]").forEach(b=>b.onclick=()=>{ANN_DEP=b.dataset.adep;renderAnnual();setTimeout(()=>$("adV")&&$("adV").select(),0)});
+  if($("adOk"))$("adOk").onclick=()=>{const v=num($("adV").value);if(!v)return;const id=ANN_DEP;ANN_DEP=null;save(annuals().map(a=>a.id===id?Object.assign({},a,{dep:(a.dep||[]).concat({d:todayISO(),a:v})}):a));toast("נרשם")};
+  el.querySelectorAll("[data-apaid]").forEach(b=>b.onclick=()=>{save(annuals().map(a=>a.id===b.dataset.apaid?Object.assign({},a,{dep:[]}):a));toast("הקופה התאפסה לשנה הבאה")});
+  el.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>save(annuals().filter(a=>a.id!==b.dataset.adel)));
+}
+/* ===== balances ===== */
+function renderAccounts(){
+  const el=$("accCard"); if(!el)return; const L=accounts(); const tot=L.reduce((s,a)=>s+(+a.bal||0),0);
+  el.innerHTML=`<div class="card-head"><div><h2>החשבונות שלי</h2><div class="sub">יתרת היום בכל חשבון בנק, חיסכון וכרטיס אשראי. יתרה שלילית רושמים עם סימן מינוס.</div></div><button type="button" id="acAdd">＋ חשבון</button></div>
+    <div class="hc accentc" style="margin-bottom:12px"><span class="hint">סך כל החשבונות</span><div class="big num" style="color:${tot<0?"var(--danger)":"var(--ink)"}">${tot>0?"+":tot<0?"−":""}${money(Math.abs(tot))}</div></div>
+    <div class="prev" style="max-height:none"><table><thead><tr><th>חשבון</th><th class="n">יתרה</th><th>תאריך עדכון</th><th></th></tr></thead><tbody>
+    ${L.map(a=>`<tr><td><input type="text" class="inp" data-acn="${a.id}" value="${esc(a.n)}" style="min-width:120px"></td><td class="n"><input type="text" inputmode="decimal" class="inp num" data-acb="${a.id}" value="${a.bal??""}" placeholder="יתרה" style="max-width:120px"></td><td class="hint num">${a.d?a.d.slice(8,10)+"."+a.d.slice(5,7):"—"}</td><td><button type="button" class="ghost" data-acdel="${a.id}" style="color:var(--danger)">מחיקה</button></td></tr>`).join("")||`<tr><td colspan="4" class="note">עוד אין חשבונות.</td></tr>`}
+    </tbody></table></div>
+    <div class="hint" style="margin-top:8px">הלוואות ומשכנתא מנוהלות בעמוד "משכנתא והלוואות", והסכום שלהן מופיע בלוח הבית.</div>`;
+  const save=L2=>{S.settings.accounts=L2;persistSettings();renderAccounts();renderHome()};
+  $("acAdd").onclick=()=>{save(accounts().concat({id:rid(),n:"חשבון חדש",bal:null,d:""}));setTimeout(()=>{const i=el.querySelectorAll("[data-acn]");if(i.length){i[i.length-1].select()}},0)};
+  el.querySelectorAll("[data-acn]").forEach(i=>i.onchange=()=>save(accounts().map(a=>a.id===i.dataset.acn?Object.assign({},a,{n:i.value.trim().slice(0,40)||a.n}):a)));
+  el.querySelectorAll("[data-acb]").forEach(i=>i.onchange=()=>{const v=num(i.value);save(accounts().map(a=>a.id===i.dataset.acb?Object.assign({},a,{bal:v,d:todayISO()}):a))});
+  el.querySelectorAll("[data-acdel]").forEach(b=>b.onclick=()=>save(accounts().filter(a=>a.id!==b.dataset.acdel)));
+}
+/* ===== the five-step start ===== */
+let WZ=null;
+window.__openWizard=()=>openWizard();
+function openWizard(){
+  const P=prof(), Pl=plan();
+  WZ={step:0,sub:0,family:P.family||"",dad:P.dad||"",mom:P.mom||"",kids:(P.kids||[]).slice(),single:!!P.single,g1:P.g1||"m",g2:P.g2||"f",w1:P.w1||"",w2:P.w2||"",kidYears:(P.kidYears||[]).slice(),kidDay:(P.kidDay||[]).slice(),prop:!!P.prop,a55:!!P.a55,
+    fix:new Set(Pl.exp.map(x=>x.n)), year:new Set(annuals().map(a=>a.n)),
+    inc:Pl.inc.length?Pl.inc.map(x=>Object.assign({},x)):null, exp:null, ann:null,
+    loans:[], acc:accounts().length?accounts().map(a=>Object.assign({},a)):[{id:rid(),n:"חשבון עובר ושב",bal:null},{id:rid(),n:"פיקדון וחיסכון",bal:null},{id:rid(),n:"אשראי",bal:null}]};
+  renderWizard();
+}
+function wzClose(){WZ=null;const h=$("wizHost");if(h)h.innerHTML=""}
+function wzSync(){ if(!WZ)return; const v=id=>$(id)?$(id).value:null;
+  if(v("wzFam")!=null){WZ.family=v("wzFam");WZ.dad=v("wzDad");WZ.mom=v("wzMom")!=null?v("wzMom"):WZ.mom;WZ.kids=WZ.kids.map((k,i)=>v("wzK"+i)!=null?v("wzK"+i):k);
+    WZ.single=v("wzSingle")==="1";WZ.g1=v("wzG1")||WZ.g1;WZ.w1=v("wzW1")??WZ.w1;if(v("wzG2")!=null){WZ.g2=v("wzG2");WZ.w2=v("wzW2")}
+    WZ.kidYears=WZ.kids.map((k,i)=>v("wzY"+i)!=null?v("wzY"+i):(WZ.kidYears[i]||""));WZ.kidDay=WZ.kids.map((k,i)=>$("wzD"+i)?$("wzD"+i).checked:!!WZ.kidDay[i]);
+    if($("wzProp")){WZ.prop=$("wzProp").checked;WZ.a55=$("wzA55").checked}}
+  document.querySelectorAll("[data-wa]").forEach(i=>{const [k,idx,f]=i.dataset.wa.split("|");const L=WZ[k];if(L&&L[+idx])L[+idx][f]=f==="n"||f==="c"?i.value:(f==="m"?+i.value:i.value)});
+}
+function wzPrepAmounts(){
+  if(!WZ.inc){WZ.inc=[];const lab=(n,w,d)=>w==="self"?"הכנסה מהעסק – "+(n||d):"משכורת "+(n||d);
+    if(WZ.w1!=="none")WZ.inc.push({id:rid(),n:lab(WZ.dad.trim(),WZ.w1,"ראשון"),a:""});
+    if(!WZ.single&&WZ.w2!=="none")WZ.inc.push({id:rid(),n:lab(WZ.mom.trim(),WZ.w2,"בן/בת הזוג"),a:""});
+    if(WZ.kids.length)WZ.inc.push({id:rid(),n:"קצבת ילדים",a:""});if(!WZ.inc.length)WZ.inc.push({id:rid(),n:"הכנסה",a:""})}
+  const old=new Map(plan().exp.map(x=>[x.n,x]));
+  WZ.exp=[...WZ.fix].map(n=>{const o=old.get(n);const c=o?o.c:(FIX_CAT[n]||"חשבונות ובית");return {id:o?o.id:rid(),n,c,a:o?o.a:(usualFor(c)?"":"")}});
+  const oldA=new Map(annuals().map(a=>[a.n,a])); const ym=Object.fromEntries(YEAR_CHIPS);
+  WZ.ann=[...WZ.year].map(n=>{const o=oldA.get(n);return o?Object.assign({},o):{id:rid(),n,a:"",m:ym[n]||1,dep:[]}});
+}
+function wzFinish(){
+  wzSync(); const P={family:WZ.family.trim().slice(0,40),dad:WZ.dad.trim().slice(0,30),mom:WZ.single?"":WZ.mom.trim().slice(0,30),kids:WZ.kids.map(k=>String(k||"").trim().slice(0,30)),single:WZ.single,g1:WZ.g1,g2:WZ.g2,w1:WZ.w1,w2:WZ.single?"":WZ.w2,kidYears:WZ.kidYears.map(y=>{const n=parseInt(y);return n>1950&&n<=new Date().getFullYear()?n:null}),kidDay:WZ.kidDay.map(Boolean),prop:WZ.prop,a55:WZ.a55};
+  S.settings.profile=P;
+  if(WZ.exp){S.settings.plan={inc:WZ.inc.filter(x=>x.n.trim()).map(x=>({id:x.id,n:x.n.trim().slice(0,60),a:Math.abs(num(x.a)||0)})),exp:WZ.exp.map(x=>({id:x.id,n:x.n,c:x.c,a:Math.abs(num(x.a)||0)}))};
+    S.settings.annual=WZ.ann.map(a=>({id:a.id,n:a.n,a:Math.abs(num(a.a)||0),m:+a.m||1,dep:a.dep||[]})).filter(a=>a.a>0||annuals().some(o=>o.id===a.id))}
+  for(const L of WZ.loans){const bal=num(L.bal);if(!bal)continue;const D={id:rid(),type:L.type,name:(L.name||"").trim()||(L.type==="mortgage"?"משכנתא":"הלוואה"),bal:Math.abs(bal),asOf:nowKey(),rate:Math.abs(num(L.rate)||0),mode:"fixed",pay:Math.abs(num(L.pay)||0),cat:L.type==="mortgage"?"שכר דירה ומשכנתא":"הלוואות",note:""};S.settings.debts=debts().concat(D)}
+  S.settings.accounts=WZ.acc.filter(a=>String(a.n||"").trim()).map(a=>{const b=num(a.bal);const old=accounts().find(o=>o.id===a.id);return {id:a.id,n:String(a.n).trim().slice(0,40),bal:b,d:b!=null?(old&&old.bal===b?old.d:todayISO()):""}});
+  S.settings.onboarded=true; if(S.demo){S.demo=false;S.months={}} persistSettings(); wzClose(); S.year=new Date().getFullYear(); S.month=null; go("home"); toast("ההגדרה הושלמה. בהצלחה!");
+}
+function renderWizard(){
+  const h=$("wizHost"); if(!h||!WZ)return; const W=WZ;
+  const SEG=["היכרות","הכנסות והוצאות","התחייבויות","החשבונות","ייבוא"]; const dots=SEG.map((t,i)=>{const n=i+1;return `<span class="wzseg${W.step>n?" done":W.step===n?" on":""}"><i></i>${t}</span>`}).join("");
+  let title="",sub="",body="",next="הבא",back=W.step>0;
+  if(W.step===0){title="נעים להכיר!";sub="כמה דקות של הגדרה, ומכאן כל התמונה הכספית של הבית מול העיניים.";back=false;
+    body=`<div class="wzsteps">${[["היכרות","המשפחה והתשלומים הקבועים"],["הכנסות והוצאות","סכום לכל שורה"],["התחייבויות","הלוואות ומשכנתא"],["מצב החשבונות","יתרת היום"],["ייבוא תנועות","קובץ מהבנק או מהאשראי"]].map((x,i)=>`<div class="wzs"><span class="wzn">${i+1}</span><b>${x[0]}</b><span class="hint">${x[1]}</span></div>`).join("")}</div>
+      <div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button type="button" class="primary" id="wzStart">יאללה, מתחילים</button><button type="button" id="wzRestore">שחזור מגיבוי</button><button type="button" class="ghost" id="wzLater">דילוג – אסדר בעצמי</button></div>`;next=""}
+  else if(W.step===1&&W.sub===0){title="מי גר בבית?";sub="כמה פרטים בסיסיים, כדי שהתקציב יתאים למשפחה שלכם.";
+    const yr=new Date().getFullYear(), WK=[["","עבודה…"],["self","עצמאי/ת"],["sal","שכיר/ה"],["none","לא עובד/ת"]];
+    const adult=(i,name,g,w)=>`<div class="wzad"><input type="text" class="inp" id="wz${i===1?"Dad":"Mom"}" value="${esc(name)}" placeholder="${i===1?"שם":"שם בן/בת הזוג"}"><select id="wzG${i}"><option value="m"${g==="m"?" selected":""}>גבר</option><option value="f"${g==="f"?" selected":""}>אישה</option></select><select id="wzW${i}">${WK.map(([v,t])=>`<option value="${v}"${w===v?" selected":""}>${t}</option>`).join("")}</select></div>`;
+    body=`<input type="text" class="inp wzbig" id="wzFam" value="${esc(W.family)}" placeholder="שם משפחה">
+      <label class="row" style="gap:8px;justify-content:center"><span>מבנה המשפחה</span><select id="wzSingle"><option value="0"${W.single?"":" selected"}>זוג</option><option value="1"${W.single?" selected":""}>הורה יחיד/ה</option></select></label>
+      ${adult(1,W.dad,W.g1,W.w1)}${W.single?"":adult(2,W.mom,W.g2,W.w2)}
+      <div class="hint" style="text-align:center">מי עצמאי ומי שכיר חשוב לחישוב המס, מענק העבודה וההנחות.</div>
+      <div class="row" style="gap:10px;justify-content:center"><span>מספר ילדים</span><button type="button" class="ghost wzpm" id="wzKm">−</button><b class="num">${W.kids.length}</b><button type="button" class="ghost wzpm" id="wzKp">＋</button></div>
+      ${W.kids.length?`<div class="hint" style="text-align:center">שנת הלידה נחוצה לחישוב נקודות הזיכוי והזכויות. השם רשות.</div>${W.kids.map((k,i)=>{const y=+W.kidYears[i];const small=y&&yr-y<=3;return `<div class="wzad"><input type="text" class="inp" id="wzK${i}" value="${esc(k)}" placeholder="ילד/ה ${i+1}"><input type="text" inputmode="numeric" class="inp num" id="wzY${i}" value="${esc(W.kidYears[i]||"")}" placeholder="שנת לידה" maxlength="4"><label class="row" style="gap:6px;font-size:13px${small?"":";visibility:hidden"}"><input type="checkbox" id="wzD${i}"${W.kidDay[i]?" checked":""}> במעון יום</label></div>`}).join("")}`:""}
+      <label class="row" style="gap:8px"><input type="checkbox" id="wzProp"${W.prop?" checked":""}> יש לנו דירה או נכס נוסף מלבד הדירה שגרים בה</label>
+      <label class="row" style="gap:8px"><input type="checkbox" id="wzA55"${W.a55?" checked":""}> אחד מאיתנו בן/בת 55 ומעלה</label>`}
+  else if(W.step===1&&W.sub===1){title="אילו תשלומים חוזרים בכל חודש?";sub="סמנו את מה שרלוונטי. את הסכומים נרשום בשלב הבא.";
+    body=`<div class="chips">${FIX_CHIPS.map(([n])=>`<button type="button" class="chipb${W.fix.has(n)?" on":""}" data-wfix="${esc(n)}">${esc(n)}</button>`).join("")}${[...W.fix].filter(n=>!FIX_CAT[n]).map(n=>`<button type="button" class="chipb on" data-wfix="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+      <div class="row" style="gap:6px;justify-content:center"><input type="text" class="inp" id="wzOther" placeholder="תשלום נוסף" style="max-width:200px"><button type="button" class="ghost" id="wzOtherOk">הוספה</button></div>`}
+  else if(W.step===1&&W.sub===2){title="ומה מגיע פעם בשנה?";sub="חגים, ביטוחים ואירועים קבועים. נחלק אותם על פני החודשים.";
+    body=`<div class="chips">${YEAR_CHIPS.map(([n])=>`<button type="button" class="chipb${W.year.has(n)?" on":""}" data-wyear="${esc(n)}">${esc(n)}</button>`).join("")}${[...W.year].filter(n=>!YEAR_CHIPS.some(y=>y[0]===n)).map(n=>`<button type="button" class="chipb on" data-wyear="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+      <div class="row" style="gap:6px;justify-content:center"><input type="text" class="inp" id="wzOtherY" placeholder="אירוע נוסף" style="max-width:200px"><button type="button" class="ghost" id="wzOtherYOk">הוספה</button></div>`}
+  else if(W.step===2){title="כמה נכנס וכמה יוצא?";sub="מספיק סכום משוער. תמיד אפשר לתקן אחר כך.";
+    const tI=W.inc.reduce((s,x)=>s+(num(x.a)||0),0),tE=W.exp.reduce((s,x)=>s+(num(x.a)||0),0);
+    body=`<div class="psum"><div><span class="hint">צפי הכנסות</span><b class="num" id="wzTI">${money(tI)}</b></div><span class="op">−</span><div><span class="hint">תשלומים קבועים</span><b class="num" id="wzTE">${money(tE)}</b></div><span class="op">=</span><div><span class="hint">יתרה צפויה</span><b class="num" id="wzTL">${money(tI-tE)}</b></div></div>
+      <div class="psec"><b class="pt inc">הכנסות</b>${W.inc.map((x,i)=>`<div class="prow"><input type="text" class="inp" data-wa="inc|${i}|n" value="${esc(x.n)}"><input type="text" inputmode="decimal" class="inp num" data-wa="inc|${i}|a" value="${esc(x.a)}" placeholder="סכום"></div>`).join("")}<button type="button" class="ghost" id="wzIncAdd">＋ הכנסה</button></div>
+      <div class="psec"><b class="pt exp">תשלומים קבועים</b>${W.exp.map((x,i)=>{const u=usualFor(x.c);return `<div class="prow"><span class="pn">${esc(x.n)}</span><input type="text" inputmode="decimal" class="inp num" data-wa="exp|${i}|a" value="${esc(x.a)}" placeholder="${u?"בממוצע: "+u:"סכום"}"><span class="hint">חודשי</span></div>`}).join("")||`<div class="hint">לא סומנו תשלומים קבועים.</div>`}</div>
+      ${W.ann.length?`<div class="psec"><b class="pt">אירועי השנה</b>${W.ann.map((a,i)=>`<div class="prow"><span class="pn">${esc(a.n)}</span><input type="text" inputmode="decimal" class="inp num" data-wa="ann|${i}|a" value="${esc(a.a)}" placeholder="סכום"><select data-wa="ann|${i}|m">${MONTHS.map((m,j)=>`<option value="${j+1}"${+a.m===j+1?" selected":""}>${m}</option>`).join("")}</select></div>`).join("")}</div>`:""}`}
+  else if(W.step===3){title="יש הלוואות או משכנתא?";sub="לכל אחת: כמה נשאר לשלם וכמה יורד בחודש. מכאן החישוב ממשיך לבד.";
+    body=`${W.loans.map((L,i)=>`<div class="prow wloan"><select data-wa="loans|${i}|type"><option value="loan"${L.type==="loan"?" selected":""}>הלוואה</option><option value="mortgage"${L.type==="mortgage"?" selected":""}>משכנתא</option></select><input type="text" class="inp" data-wa="loans|${i}|name" value="${esc(L.name)}" placeholder="שם, למשל: הלוואה לרכב"><input type="text" inputmode="decimal" class="inp num" data-wa="loans|${i}|bal" value="${esc(L.bal)}" placeholder="יתרה"><input type="text" inputmode="decimal" class="inp num" data-wa="loans|${i}|pay" value="${esc(L.pay)}" placeholder="החזר חודשי"><input type="text" inputmode="decimal" class="inp num" data-wa="loans|${i}|rate" value="${esc(L.rate)}" placeholder="ריבית %"><button type="button" class="ghost" data-wlrm="${i}">✕</button></div>`).join("")}
+      <div class="row" style="gap:8px;justify-content:center"><button type="button" id="wzLoanAdd">＋ התחייבות</button></div>
+      <div class="hint" style="text-align:center">${debts().length?`כבר רשומות ${debts().length} הלוואות. אפשר לערוך אותן בעמוד "משכנתא והלוואות".`:"בלי הלוואות? ממשיכים לשלב הבא."} את היתרה ואת ההחזר אפשר למצוא באתר הבנק.</div>`}
+  else if(W.step===4){title="איפה עומדים החשבונות?";sub="היתרה של היום בכל חשבון וכרטיס. חשבון במינוס רושמים עם סימן מינוס.";
+    const t=W.acc.reduce((s,a)=>s+(num(a.bal)||0),0);
+    body=`<div class="hc accentc"><span class="hint">סך כל החשבונות</span><div class="big num" id="wzAT">${t<0?"−":t>0?"+":""}${money(Math.abs(t))}</div></div>
+      ${W.acc.map((a,i)=>`<div class="prow"><input type="text" class="inp" data-wa="acc|${i}|n" value="${esc(a.n)}"><input type="text" inputmode="decimal" class="inp num" data-wa="acc|${i}|bal" value="${a.bal??""}" placeholder="יתרה"><button type="button" class="ghost" data-warm="${i}">✕</button></div>`).join("")}
+      <button type="button" class="ghost" id="wzAccAdd">＋ חשבון</button>`}
+  else if(W.step===5){title="ייבוא התנועות האחרונות";sub="קובץ מהבנק או מחברת האשראי.";next="סיום";
+    body=`<div class="drop" style="padding:28px 16px"><div class="big" style="font-size:18px">קובץ תנועות</div><div class="note">Excel,‏ CSV או PDF. לכל תנועה תוצע קטגוריה, ונשאר רק לאשר או לתקן.</div><button type="button" class="primary" id="wzFile">בחירת קובץ מהמחשב</button></div>
+      <div class="hint" style="text-align:center">אפשר גם לסיים עכשיו ולייבא אחר כך, בכפתור "העלאת קבצים".</div>`}
+  const pct=W.step===0?0:Math.round((W.step-1+(W.step===1?W.sub/3:0))/5*100);
+  h.innerHTML=`<div class="modal wzm" dir="rtl"><div class="sheet wzsheet"><div class="wzhead"><div class="wzdots">${dots}</div><h2>${esc(title)}</h2><div class="wzsub">${esc(sub)}</div><div class="wzbar"><i style="width:${pct}%"></i></div></div>
+    <div class="wzbody">${body}</div>
+    ${next?`<div class="wzfoot"><button type="button" class="primary" id="wzNext">${next==="הבא"?"המשך":next}</button><span class="row" style="gap:6px">${back?`<button type="button" id="wzBack">אחורה</button>`:""}<button type="button" class="ghost" id="wzSkip">דילוג</button></span></div>`:""}</div></div>`;
+  const R=()=>{wzSync();renderWizard()};
+  const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  on("wzStart",()=>{W.step=1;W.sub=0;renderWizard();setTimeout(()=>$("wzFam")&&$("wzFam").focus(),0)});
+  on("wzLater",()=>{S.settings.onboarded=true;persistSettings();wzClose();render()}); on("wzSkip",wzFinish);
+  on("wzRestore",()=>{wzClose();$("restoreInput").click()});
+  on("wzKp",()=>{wzSync();W.kids.push("");W.kidYears.push("");W.kidDay.push(false);renderWizard()}); on("wzKm",()=>{wzSync();W.kids.pop();W.kidYears.pop();W.kidDay.pop();renderWizard()});
+  if($("wzSingle"))$("wzSingle").onchange=R;
+  document.querySelectorAll("[data-wfix]").forEach(b=>b.onclick=()=>{const n=b.dataset.wfix;W.fix.has(n)?W.fix.delete(n):W.fix.add(n);renderWizard()});
+  document.querySelectorAll("[data-wyear]").forEach(b=>b.onclick=()=>{const n=b.dataset.wyear;W.year.has(n)?W.year.delete(n):W.year.add(n);renderWizard()});
+  on("wzOtherOk",()=>{const v=$("wzOther").value.trim();if(v){W.fix.add(v.slice(0,40));renderWizard()}});
+  on("wzOtherYOk",()=>{const v=$("wzOtherY").value.trim();if(v){W.year.add(v.slice(0,40));renderWizard()}});
+  on("wzIncAdd",()=>{wzSync();W.inc.push({id:rid(),n:"",a:""});renderWizard()});
+  on("wzLoanAdd",()=>{wzSync();W.loans.push({type:"loan",name:"",bal:"",pay:"",rate:""});renderWizard()});
+  document.querySelectorAll("[data-wlrm]").forEach(b=>b.onclick=()=>{wzSync();W.loans.splice(+b.dataset.wlrm,1);renderWizard()});
+  on("wzAccAdd",()=>{wzSync();W.acc.push({id:rid(),n:"",bal:null});renderWizard()});
+  document.querySelectorAll("[data-warm]").forEach(b=>b.onclick=()=>{wzSync();W.acc.splice(+b.dataset.warm,1);renderWizard()});
+  on("wzFile",()=>{wzFinish();$("fileInput").click()});
+  document.querySelectorAll("[data-wa]").forEach(i=>i.addEventListener("input",()=>{wzSync();
+    if($("wzTI")){const tI=W.inc.reduce((s,x)=>s+(num(x.a)||0),0),tE=W.exp.reduce((s,x)=>s+(num(x.a)||0),0);$("wzTI").textContent=money(tI);$("wzTE").textContent=money(tE);$("wzTL").textContent=money(tI-tE)}
+    if($("wzAT")){const t=W.acc.reduce((s,a)=>s+(num(a.bal)||0),0);$("wzAT").textContent=(t<0?"−":t>0?"+":"")+money(Math.abs(t))}}));
+  on("wzBack",()=>{wzSync();if(W.step===1&&W.sub>0)W.sub--;else if(W.step===2){W.step=1;W.sub=2}else W.step--;renderWizard()});
+  on("wzNext",()=>{wzSync();if(W.step===1&&W.sub<2){W.sub++;return renderWizard()} if(W.step===1){wzPrepAmounts();W.step=2;return renderWizard()} if(W.step===5)return wzFinish(); W.step++;renderWizard()});
+}
+
+/* ---------- rights & benefits: each adult by their own kind of work (self-employed / salaried / not working) ---------- */
+const RENG=(()=>{
+const BR=[[7010,.1],[10060,.14],[19000,.2],[25100,.31],[46690,.35],[60130,.47],[1e9,.5]];
+const ZMAX=122833/12, NIL=7703, NIC=51910, PT=242;
+const ARN={1:[3513,4295,5076,5857],2:[5621,6872,8122,9372],3:[7449,9106,10762,12417],4:[8996,10996,12995,14994],5:[10541,12886,15229,17572],6:[11948,14604,17259,19914],7:[13352,16322,19290,22257],8:[14618,17868,21117,24366],9:[15743,19243,22742,26240]};
+const DAY=[[2330,2471,1867,1509],[2880,2212,1685,1326],[3330,1933,1463,1103],[3880,1842,1400,1040],[4440,1562,1217,856],[4880,1382,1052,691],[5440,1225,938,577],[5880,1114,835,473]];
+const brk=Y=>{let g=0,p=0;for(const[u,r]of BR){if(Y>p)g+=(Math.min(Y,u)-p)*r;p=u}return g};
+const famOf=(g,single)=>single?(g=="f"?"sw":"sm"):(g=="f"?"w":"m");
+function points(fam,k,extra){const one=fam[0]=='s',mom=fam=='w'||fam=='sw';
+ let p=2.25+(mom?.5:0)+(one&&k.length?1:0)+(extra||0);
+ for(const a of k){const base=a==0?2.5:a<3?4.5:a==3?3.5:a<6?2.5:0,M=a<6?base:a<18?2:a==18?.5:0,F=a<6?base:a<18?1:0;p+=one?M+F:mom?M:F}return p}
+function grant(inc,joint,other,s){const n=s.k.filter(a=>a<19).length,one=s.single;if(s.prop||(!n&&!s.a55)||inc<=0)return 0;
+ const big=n>=3,g=big?{b:140,i:one?.155:.235,m:570,o:one?.116:.235}:{b:100,i:one?.108:.161,m:390,o:one?.116:.23};
+ const st=one&&n?1510:2450,top=one&&n?(big?8940:8000):5680;
+ if(inc<=st)return 0;
+ let v=Math.min(g.m,g.b+g.i*(inc-st));if(inc>top)v-=g.o*(inc-top);
+ if(!one){const up=x=>Math.min(1710,Math.max(0,x-5680));const th=14210+up(inc)+up(other);v-=(big?.235:.23)*Math.max(0,joint-th)}
+ return v<20?0:v*(n?1.5:1)}
+const grantStart=s=>{const n=s.k.filter(a=>a<19).length;return s.single&&n?1510:2450};
+function toddler(inc,joint,s){const t=s.k.filter(a=>a<3).length,n=s.k.filter(a=>a<19).length,one=s.single;if(!t||s.prop)return 0;
+ const st=one?1500:2460,top=one?(n>2?8950:8000):(n>2?8100:7390),o=one?(n>2?.106:.157):(n>2?.3525:.345);
+ if(inc<=st)return 0;let v=Math.min(500,128+372*(inc-st)/(4270-st))*t;
+ if(inc>top)v-=o*(inc-top);if(!one)v-=.345*Math.max(0,joint-16180);return v<20?0:v}
+/* a self-employed adult: z = small-business track (30% automatic), cf = how the pension deposit is split */
+function selfP(T,a,s,z,cf){const E=T*s.exp/100,P=z?.7*T:Math.max(0,T-E),pc=Math.min(P,19400);
+ const D=s.pen=='0'?0:s.pen=='x'?s.penA/12:s.pen=='max'?.165*pc:.0445*Math.min(P,6884.5)+.1255*Math.max(0,Math.min(P,13769)-6884.5);
+ const cC=.055*pc,dC=.11*pc,c=cf?Math.min(D,cC):Math.min(cC,Math.max(0,D-dC)),d=Math.min(dC,D-c);
+ const st=!z&&s.stu=='1'?Math.min(.045*P,13203/12):0,I=Math.max(0,P-d-st);
+ let X=I/(1+.52*.0447);if(X>NIL)X=(I+.52*(.1283-.0447)*NIL)/(1+.52*.1283);
+ X=T>0?Math.min(NIC,Math.max(3442,X)):0;
+ const lo=Math.min(X,NIL),hi=X-lo,nat=lo*.0447+hi*.1283,ni=nat+lo*.0323+hi*.0517,Y=Math.max(0,I-.52*nat);
+ const credit=a.pts*PT, gross=brk(Y), tax0=Math.max(0,gross-credit-.35*c);
+ return {w:"self",T,E,P,gi:P,D:D+st,ni,Y,gross,credit,tax0,z,net:T-E-D-st-ni-tax0,save:D+st}}
+/* a salaried adult with a monthly gross salary */
+function salP(G,a){const lo=Math.min(G,NIL),hi=Math.max(0,Math.min(G,NIC)-NIL),ni=lo*(.0104+.0323)+hi*(.07+.0517);
+ const pen=.06*G, credit=a.pts*PT, gross=brk(G), tax0=Math.max(0,gross-credit-.35*Math.min(pen,.07*Math.min(G,9700)));
+ return {w:"sal",T:G,E:0,P:G,gi:G,D:pen,ni,Y:G,gross,credit,tax0,net:G-pen-ni-tax0,save:pen}}
+const noneP=a=>({w:"none",T:0,E:0,P:0,gi:0,D:0,ni:0,Y:0,gross:0,credit:a.pts*PT,tax0:0,net:0,save:0});
+/* the whole household for given incomes; picks the best track for each self-employed adult */
+function house(s,inc1){
+ const opts=a=>{if(a.w!=="self")return [{z:false,cf:true}];const o=[];for(const z of[true,false]){if(z&&(s.mode=='r'||a.inc>ZMAX+.01))continue;if(!z&&s.mode=='z'&&a.inc<=ZMAX+.01)continue;o.push({z,cf:true},{z,cf:false})}return o};
+ const A=s.ad.map((a,i)=>Object.assign({},a,{inc:i===0&&inc1!=null?inc1:a.inc}));
+ const mk=(a,o)=>a.w==="self"?selfP(a.inc,a,s,o.z,o.cf):a.w==="sal"?salP(a.inc,a):noneP(a);
+ let best=null;
+ for(const o1 of opts(A[0]))for(const o2 of (A[1]?opts(A[1]):[null])){
+  const P1=mk(A[0],o1),P2=A[1]?mk(A[1],o2):null, ps=P2?[P1,P2]:[P1];
+  // donations: credited to whoever pays the most tax
+  const payer=ps.reduce((x,y)=>y.tax0>x.tax0?y:x); ps.forEach(p=>{p.donCr=0;p.tax=p.tax0});
+  payer.donCr=Math.min(payer.tax0,.35*Math.min(s.don/12,.3*payer.Y)); payer.tax=payer.tax0-payer.donCr;
+  const J=ps.reduce((t,p)=>t+p.gi,0), g1=grant(P1.gi,J,P2?P2.gi:0,s), g2=P2?grant(P2.gi,J,P1.gi,s):0;
+  const tod=Math.max(toddler(P1.gi,J,s),P2?toddler(P2.gi,J,s):0);
+  const ppl=(s.single?1:2)+s.k.length,q=ARN[Math.min(9,ppl)].map((x,i)=>x+Math.max(0,ppl-9)*[1125,1374,1624,1874][i]);
+  const ai=ps.reduce((t,p)=>t+p.Y,0),ad=[.9,.7,.5,.3][q.findIndex(x=>ai<=x)]||0,arn=s.arn/12*ad;
+  const k18=s.k.filter(a=>a<18).length,pi=s.single?P1.gi*.5/(k18+2):J/(k18+2),r=DAY.find(x=>pi<=x[0]);
+  const day=r?s.d0*r[1]+s.d1*r[2]+s.d2*r[3]:0;
+  const work=ps.reduce((t,p)=>t+p.net+p.donCr,0), save=ps.reduce((t,p)=>t+p.save,0);
+  const net=work+g1+g2+tod+arn+day;
+  const R={ps,J,g1,g2,tod,arn,ad,ai,arnTop:q[3],day,pi,dayTop:DAY[DAY.length-1][0],net,v:net+(s.sav?save:0),T:A[0].inc,
+    tax:ps.reduce((t,p)=>t+p.tax,0),ni:ps.reduce((t,p)=>t+p.ni,0),D:save,donCr:payer.donCr};
+  if(!best||R.v>best.v+1e-9)best=R}
+ return best}
+function analyse(s){const now=house(s);const a=s.ad[0];if(a.w!=="self")return {now,best:now,same:now,pts:null};
+ const pts=[];for(let T=0;T<=30000;T+=100)pts.push(house(s,T));
+ const cap=Math.min(30000,s.rate*s.maxh);let best=pts[0],bu=-1e9;
+ for(const p of pts)if(p.T<=cap+.01){const u=p.v-s.worth*p.T/s.rate;if(u>bu+1e-6){bu=u;best=p}}
+ const same=pts.find(p=>p.v>=now.v-1)||now;return {now,best,same,pts}}
+function alts(s){if(!s.ad.some(a=>a.w==="self"))return [];const o={...s,sav:true},base=house(o).v,L=[],add=(t,x,ns)=>{const g=(house(ns).v-base)*12;if(g>=120)L.push({t,x,g})};
+ if(s.mode!='auto'){const z=s.mode=='r';add(z?'לעבור למסלול עסק זעיר':'לדווח במסלול הרגיל, לפי קבלות',z?'ניכוי 30% בלי קבלות. רק בלי עובדים, עם ניהול ספרים תקין, וכשלא יותר מ-25% מההכנסה מגיעים מקרוב משפחה או ממעסיק קודם.':'ההוצאות האמיתיות גבוהות מ-30%. צריך לשמור קבלות ולהגיש דוח מלא.',{...o,mode:z?'z':'r'})}
+ if(s.pen!='max')add('להגדיל את ההפקדה לפנסיה של העצמאי','החיסכון הוא במס, בביטוח לאומי ובהנחות. הכסף עצמו ננעל לפנסיה, וצריך להפקיד עד 31 בדצמבר.',{...o,pen:'max'});
+ if(s.stu=='0')add('לפתוח קרן השתלמות לעצמאי','הטבה במסלול הרגיל בלבד. הכסף נזיל אחרי 6 שנים, וצריך להפקיד עד 31 בדצמבר.',{...o,stu:'1'});
+ return L.sort((a,b)=>b.g-a.g)}
+return {points,famOf,house,analyse,alts,grantStart,ZMAX};
+})();
+
+/* inputs: kept per household; first worked out from the setup and the monthly budget */
+const RDEF={w1:'self',g1:'m',inc1:0,h1:0,w2:'sal',g2:'f',inc2:0,h2:0,single:false,exp:15,mode:'auto',rate:90,worth:45,maxh:190,kids:'',pts:0,prop:false,a55:false,pen:'min',penA:0,stu:'0',don:0,sav:false,arn:0,d0:0,d1:0,d2:0};
+let RIGHTS_RES=null, RIGHTS_AI=null, RIGHTS_AI_BUSY=false, RIGHTS_FORM=false;
+function rightsGuess(){
+  const g={},src={}; const P=plan(); const yr=new Date().getFullYear(); const pr=prof();
+  const inc=P.inc.filter(x=>+x.a>0);
+  if(pr.w1||pr.w2){g.single=!!pr.single;src.single="מההיכרות";
+    for(const [i,n,gg,w] of [[1,pr.dad,pr.g1,pr.w1],[2,pr.mom,pr.g2,pr.w2]]){
+      if(i===2&&pr.single)continue; if(w){g["w"+i]=w;src["w"+i]="מההיכרות"} if(gg)g["g"+i]=gg;
+      const nm=(n||"").trim(); const x=w==="none"?null:(inc.find(y=>nm&&y.n.includes(nm))||(w==="self"?inc.find(y=>/עסק|עצמא/.test(y.n)):null));
+      if(w==="none"){g["inc"+i]=0} else if(x){g["inc"+i]=+x.a;src["inc"+i]=`מהתקציב החודשי: ${x.n}`}}
+  } else { // no setup yet: guess from the budget lines
+    const me=inc.find(x=>/עצמא|עסק/.test(x.n)), sp=inc.find(x=>x!==me&&/משכורת|שכר/.test(x.n));
+    if(me){g.inc1=+me.a;src.inc1=`מהתקציב החודשי: ${me.n}`} if(sp){g.inc2=+sp.a;src.inc2=`מהתקציב החודשי: ${sp.n}`}
+  }
+  const arnP=P.exp.find(x=>/ארנונה/.test(x.n)), arnA=annuals().find(x=>/ארנונה/.test(x.n));
+  if(arnA){g.arn=+arnA.a;src.arn="מקופות השנה"} else if(arnP){g.arn=(+arnP.a)*12;src.arn="מהתקציב החודשי × 12"}
+  const don=RECEIPTS.filter(r=>String(r.d).startsWith(String(yr))).reduce((s,r)=>s+(+r.amt||0),0);
+  if(don>0){g.don=Math.round(don);src.don=`קבלות התרומה של ${yr}`}
+  if(Array.isArray(pr.kidYears)&&pr.kidYears.some(Boolean)){const ages=pr.kidYears.filter(Boolean).map(y=>Math.max(0,yr-y));g.kids=ages.join(", ");src.kids="משנות הלידה בהיכרות";
+    const dk=pr.kidYears.map((y,i)=>y&&pr.kidDay&&pr.kidDay[i]?Math.max(0,yr-y):null).filter(a=>a!==null);g.d0=dk.filter(a=>a===0).length;g.d1=dk.filter(a=>a===1).length;g.d2=dk.filter(a=>a>=2).length;if(dk.length)src.d0="מההיכרות: ילדים במעון"}
+  else if(pr.kids&&pr.kids.length)src.kids=`בבית ${pr.kids.length} ילדים: רשמו את הגיל של כל אחד`;
+  if(pr.prop!==undefined){g.prop=!!pr.prop;g.a55=!!pr.a55}
+  return {g,src};
+}
+function rightsRaw(){const saved=(S.settings.rights&&typeof S.settings.rights==="object")?S.settings.rights:{};const {g}=rightsGuess();
+  const o=Object.assign({},RDEF,g,saved); if(saved.T!=null&&saved.inc1==null)o.inc1=saved.T; if(saved.sp!=null&&saved.inc2==null)o.inc2=saved.sp; return o}
+function rightsState(raw){const s={...raw};for(const i in RDEF)if(typeof RDEF[i]=='number')s[i]=Math.max(0,parseFloat(raw[i])||0);
+  s.single=raw.single===true||raw.single==="1"||raw.single==="true"; s.exp=Math.min(100,s.exp);s.rate=Math.max(1,s.rate);s.maxh=Math.max(1,s.maxh);
+  s.k=(String(raw.kids).match(/\d+/g)||[]).map(Number).filter(a=>a<30).slice(0,20);
+  const pr=prof(); const nm=[(pr.dad||"").trim()||"הראשון",(pr.mom||"").trim()||"בן/בת הזוג"];
+  s.ad=[1,2].filter(i=>i===1||!s.single).map(i=>{const w=["self","sal","none"].includes(raw["w"+i])?raw["w"+i]:"none",g=raw["g"+i]==="f"?"f":"m";
+    const fam=RENG.famOf(g,s.single);return {w,g,inc:w==="none"?0:Math.min(w==="self"?30000:80000,s["inc"+i]),name:nm[i-1],pts:RENG.points(fam,s.k,i===1?s.pts:0)}});
+  return s}
+function rightsRun(){
+  const raw=rightsRaw(), s=rightsState(raw), A=RENG.analyse(s), n=A.now, al=RENG.alts(s);
+  const kidsU19=s.k.filter(a=>a<19).length, under3=s.k.filter(a=>a<3).length, inDay=s.d0+s.d1+s.d2, st=RENG.grantStart(s);
+  const yes=[], no=[], todo=[]; const m12=v=>money(v*12), W={self:"עצמאי/ת",sal:"שכיר/ה",none:"לא עובד/ת"};
+  s.ad.forEach((a,i)=>{const p=n.ps[i]; if(a.w==="none")return;
+    yes.push({t:`נקודות זיכוי – ${a.name}`,v:`${a.pts.toFixed(2)} נקודות`,x:`שוות עד ${money(p.credit)} בחודש. ${p.tax<1?"הן מאפסות את מס ההכנסה.":`אחריהן נשאר מס של ${money(p.tax)} בחודש.`}`})});
+  s.ad.forEach((a,i)=>{const p=n.ps[i], g=i===0?n.g1:n.g2, who=s.ad.length>1?` – ${a.name}`:"";
+    if(a.w==="none"){no.push({t:"מענק עבודה"+who,x:"המענק ניתן רק למי שעובד ומרוויח מעבודה."});return}
+    if(g>0)yes.push({t:"מענק עבודה (מס הכנסה שלילי)"+who,v:`${m12(g)} בשנה`,x:`${W[a.w]}, הכנסה לחישוב כ-${money(p.gi)} בחודש${a.w==="self"&&p.z?" (70% מהמחזור במסלול עסק זעיר)":""}. לא מגיע לבד: מגישים בקשה לרשות המסים.`});
+    else no.push({t:"מענק עבודה"+who,x:s.prop?"יש לכם נכס נוסף מלבד דירת המגורים, וזה שולל את המענק.":(!kidsU19&&!s.a55)?"המענק ניתן להורים לילדים עד גיל 19, או מגיל 55. לפי הנתונים אף אחד מהתנאים לא מתקיים.":p.gi<=st?`ההכנסה לחישוב (כ-${money(p.gi)} בחודש) נמוכה מסף הכניסה, ${money(st)} בחודש.`:"ההכנסה, לבד או יחד עם בן/בת הזוג, גבוהה מהתקרה שבה המענק מתאפס."})});
+  if(under3){ if(n.tod>0)yes.push({t:"תוספת לילדים עד גיל 3",v:`${m12(n.tod)} בשנה`,x:"מתווספת למענק העבודה. הסכום הוא הערכה."}); else no.push({t:"תוספת לילדים עד גיל 3",x:"ההכנסה מחוץ לטווח שמזכה בתוספת."}) }
+  if(s.arn>0){ if(n.arn>0)yes.push({t:"הנחה בארנונה לפי הכנסה",v:`${Math.round(n.ad*100)}% · ${m12(n.arn)} בשנה`,x:"מגישים בקשה לעירייה בתחילת כל שנה. כל עירייה קובעת תנאים משלה."}); else no.push({t:"הנחה בארנונה",x:`ההכנסה של הבית לחישוב (כ-${money(n.ai)} בחודש) מעל המדרגה העליונה למשפחה בגודל שלכם, ${money(n.arnTop)}.`}) }
+  else no.push({t:"הנחה בארנונה",x:"לא נרשם סכום ארנונה, ולכן לא חושבה הנחה. רשמו אותו בפרטים."});
+  if(inDay){ if(n.day>0)yes.push({t:"סבסוד מעונות יום",v:`${m12(n.day)} בשנה`,x:"לפי טבלת הסבסוד של משרד העבודה. הזכאות תלויה גם בהיקף העבודה של שני ההורים."}); else no.push({t:"סבסוד מעונות יום",x:`ההכנסה לנפש (כ-${money(n.pi)}) מעל המדרגה האחרונה, ${money(n.dayTop)}.`}) }
+  if(s.don>0){ if(n.donCr>0)yes.push({t:"זיכוי על תרומות (סעיף 46)",v:`${money(n.donCr*12)} בשנה`,x:`35% מהתרומות המוכרות, עד גובה המס. כדאי לרשום את הקבלות על שם ${s.ad.length>1?(n.ps[0].donCr>0?s.ad[0].name:s.ad[1].name):"מי שמשלם מס"}, שמשלם יותר מס.`}); else no.push({t:"זיכוי על תרומות",x:"אף אחד מכם לא משלם מס הכנסה, ולכן הזיכוי לא מועיל כרגע."}) }
+  for(const a of al)todo.push({t:a.t,v:`+${money(a.g)} בשנה`,x:a.x});
+  if(n.g1+n.g2+n.tod>0)todo.push({t:"להגיש בקשה למענק עבודה",v:`${m12(n.g1+n.g2+n.tod)} בשנה`,x:"באתר רשות המסים, לכל אחד מבני הזוג בנפרד. אפשר להגיש גם על שנים קודמות."});
+  if(n.arn>0)todo.push({t:"להגיש בקשה להנחה בארנונה",v:`${m12(n.arn)} בשנה`,x:"במחלקת הגבייה בעירייה, עם אישורי הכנסה."});
+  s.ad.forEach((a,i)=>{if(a.w==="sal"&&n.ps[i].tax>0&&s.don===0)todo.push({t:`החזר מס ל${a.name}`,v:"",x:"שכירים רבים זכאים להחזר מס (תרומות, ילדים, חודשים בלי עבודה). אפשר לבקש באתר רשות המסים על 6 השנים האחרונות."})});
+  const a1=s.ad[0];
+  if(a1.w==="self"&&a1.inc>0){const dT=A.best.T-a1.inc;
+    if(a1.inc-A.same.T>=300)todo.push({t:`לשקול ש${a1.name} יעבוד פחות`,v:`${Math.round((a1.inc-A.same.T)/s.rate)} שעות בחודש`,x:`במחזור של ${money(A.same.T)} נשאר לבית אותו סכום ביד כמו היום, בגלל המענקים וההנחות.`});
+    else if(dT>=300)todo.push({t:"יש מקום להרוויח יותר מהעסק",v:`+${m12(A.best.v-n.v)} בשנה`,x:`עד מחזור של כ-${money(A.best.T)} בחודש כל שעה נוספת עדיין שווה יותר מ-${money(s.worth)} נטו.`});
+    if(a1.inc>RENG.ZMAX)todo.push({t:"שימו לב לתקרת עוסק פטור",v:money(RENG.ZMAX)+" בחודש",x:"מעל תקרת 2026 (122,833 ₪ בשנה) נרשמים כעוסק מורשה ומאבדים את מסלול עסק זעיר."})}
+  const total=(n.g1+n.g2+n.tod+n.arn+n.day+n.donCr)*12;
+  // which spouse's extra work is worth more to the household
+  const cmp=s.ad.map((a,i)=>{if(a.w==="none")return null;const at=d=>{const ad=s.ad.map((b,j)=>j===i?Object.assign({},b,{inc:Math.max(0,b.inc+d)}):b);return RENG.house(Object.assign({},s,{ad})).v-n.v};
+    const up=at(1000), dn=-at(-1000), h=+raw["h"+(i+1)]>0?+raw["h"+(i+1)]:(a.w==="self"?(a.inc>0?a.inc/s.rate:0):182), hr=h>0?a.inc/h:0;
+    return {i,name:a.name,w:a.w,up,dn,h,hr,perHour:hr*up/1000,hAuto:!(+raw["h"+(i+1)]>0)}}).filter(Boolean);
+  if(cmp.length===2&&cmp.every(c=>c.hr>0)){const [x,y]=cmp[0].perHour>=cmp[1].perHour?cmp:[cmp[1],cmp[0]];
+    if(x.perHour-y.perHour>=5)todo.push({t:`שעה נוספת של ${x.name} שווה לבית יותר`,v:`${money(x.perHour)} מול ${money(y.perHour)} לשעה`,x:`אם אחד מכם יכול להוסיף שעות עבודה, משתלם יותר ש${x.name} יוסיף. בהשוואה בין בני הזוג למטה רואים את הפירוט.`})}
+  RIGHTS_RES={at:new Date(),s,n,yes,no,todo,total,cmp,missing:[!s.ad.some(a=>a.inc>0)&&"הכנסות",!String(raw.kids).trim()&&pr_kids()&&"גילאי הילדים",!s.arn&&"סכום הארנונה"].filter(Boolean)};
+  RIGHTS_AI=null;
+}
+function pr_kids(){const p=prof();return p.kids&&p.kids.length}
+function renderRights(){
+  const el=$("rightsCard"); if(!el)return; const raw=rightsRaw(), {src}=rightsGuess(), R=RIGHTS_RES; const pr=prof();
+  const nm=[(pr.dad||"").trim()||"מבוגר/ת ראשון/ה",(pr.mom||"").trim()||"בן/בת הזוג"];
+  const fld=(id,label,type,extra)=>`<label>${label}${type==="sel"?`<select id="rf_${id}">${extra.map(([v,t])=>`<option value="${v}"${String(raw[id])===v?" selected":""}>${t}</option>`).join("")}</select>`:`<input type="text" inputmode="${type==="txt"?"text":"decimal"}" class="inp${type==="txt"?"":" num"}" id="rf_${id}" value="${esc(raw[id])}">`}${src[id]?`<small class="hint">${esc(src[id])}</small>`:""}</label>`;
+  const chk=(id,label)=>`<label class="rchk full"><input type="checkbox" id="rf_${id}"${raw[id]?" checked":""}> ${label}</label>`;
+  const WK=[["self","עצמאי/ת"],["sal","שכיר/ה"],["none","לא עובד/ת"]], GN=[["m","גבר"],["f","אישה"]];
+  const single=raw.single===true||raw.single==="1"||raw.single==="true";
+  const adultF=i=>`<div class="full rad"><b>${esc(nm[i-1])}</b>${fld("w"+i,"עבודה","sel",WK)}${fld("g"+i,"מין","sel",GN)}${fld("inc"+i,raw["w"+i]==="self"?"מחזור חודשי מהעסק (₪)":"משכורת ברוטו חודשית (₪)","num")}${raw["w"+i]==="none"?"":`<label>שעות עבודה בחודש<input type="text" inputmode="decimal" class="inp num" id="rf_h${i}" value="${+raw["h"+i]>0?esc(raw["h"+i]):""}" placeholder="${raw["w"+i]==="self"?"לפי מחזור לשעה":"משרה מלאה: 182"}"></label>`}</div>`;
+  const item=(x,cls)=>`<div class="ritm ${cls}"><div><b>${esc(x.t)}</b><div class="hint">${esc(x.x)}</div></div>${x.v?`<b class="num rv">${esc(x.v)}</b>`:""}</div>`;
+  const hasSelf=[1,2].some(i=>raw["w"+i]==="self"&&(i===1||!single));
+  const per=R?R.s.ad.map((a,i)=>{const p=R.n.ps[i];return a.w==="none"?"":`<tr><td>${esc(a.name)} <span class="hint">(${a.w==="self"?"עצמאי/ת":"שכיר/ה"})</span></td><td class="n num">${money(p.T)}</td><td class="n num">${money(p.tax)}</td><td class="n num">${money(p.ni)}</td><td class="n num">${money(p.D)}</td><td class="n num"><b>${money(p.net+p.donCr)}</b></td></tr>`}).join(""):"";
+  el.innerHTML=`<div class="card-head"><div><h2>זכויות והטבות</h2><div class="sub">לוחצים על הכפתור, והמערכת בודקת לפי הנתונים של הבית מה מגיע לכם, מה לא ולמה, ומה כדאי לעשות. כל אחד מבני הזוג מחושב לפי סוג העבודה שלו.</div></div>
+      <span class="row" style="gap:6px"><button type="button" class="primary" id="rgo">${R?"חישוב מחדש":"חישוב הזכויות"}</button><button type="button" class="ghost" id="rform">${RIGHTS_FORM?"הסתרת הפרטים":"הפרטים לחישוב"}</button></span></div>
+    ${RIGHTS_FORM||!R?`<div class="dform" style="margin-bottom:14px">
+      ${fld("single","מבנה המשפחה","sel",[["false","זוג"],["true","הורה יחיד/ה"]])}
+      ${adultF(1)}${single?"":adultF(2)}
+      ${fld("kids","גילאי הילדים, מופרדים בפסיק","txt")}${fld("arn","ארנונה שנתית לפני הנחה (₪)","num")}${fld("don","תרומות מוכרות השנה (₪)","num")}
+      ${fld("d0","ילדים במעון, עד 15 חודשים","num")}${fld("d1","במעון, 15–24 חודשים","num")}${fld("d2","במעון, מעל 24 חודשים","num")}
+      ${hasSelf?`<div class="full hint" style="margin-top:4px"><b>פרטים לעצמאי/ת</b></div>
+      ${fld("exp","הוצאות העסק, % מהמחזור","num")}${fld("mode","מסלול במס הכנסה","sel",[["auto","לבחור לי את המשתלם"],["z","עסק זעיר (30% אוטומטי)"],["r","רגיל, לפי קבלות"]])}
+      ${fld("pen","הפקדה לפנסיה","sel",[["min","חובה לפי החוק"],["max","מלוא ההטבה (16.5%)"],["0","לא מפקיד"],["x","סכום אחר"]])}${fld("penA","סכום שנתי לפנסיה (אם \"סכום אחר\")","num")}${fld("stu","קרן השתלמות","sel",[["0","אין"],["1","4.5% מהרווח"]])}
+      ${fld("rate","מחזור לשעת עבודה (₪)","num")}${fld("worth","שעה שלי שווה לפחות (₪ נטו)","num")}${fld("maxh","מקסימום שעות בחודש","num")}`:""}
+      ${fld("pts","נקודות זיכוי נוספות (לראשון)","num")}
+      ${chk("prop","יש לנו נכס נוסף מלבד דירת המגורים")}${chk("a55","אחד מאיתנו בן/בת 55 ומעלה")}
+      <div class="full hint">הפרטים נשמרים, ובפעם הבאה מספיק ללחוץ "חישוב מחדש". מה שהמערכת מילאה לבד מסומן מתחת לשדה.</div></div>`:""}
+    ${R?`<div class="rsum"><div><span class="hint">שווי ההטבות שמגיעות לכם</span><b class="num">${money(R.total)}</b><span class="hint">בשנה</span></div><div><span class="hint">נשאר ביד לבית בחודש</span><b class="num">${money(R.n.v)}</b><span class="hint">אחרי מס, ביטוח לאומי, פנסיה והטבות</span></div><div><span class="hint">חושב</span><b>${R.at.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}</b><span class="hint">${R.at.toLocaleDateString("he-IL")}</span></div></div>
+      ${R.missing.length?`<div class="banner" style="margin-bottom:12px"><span>חסר לחישוב מדויק: ${R.missing.join(", ")}. <button type="button" class="linkish" id="rfix">להשלמה</button></span></div>`:""}
+      ${per?`<div class="prev" style="max-height:none;margin-bottom:6px"><table><thead><tr><th>בחודש</th><th class="n">הכנסה</th><th class="n">מס הכנסה</th><th class="n">ביטוח לאומי ובריאות</th><th class="n">פנסיה וחיסכון</th><th class="n">נשאר מהעבודה</th></tr></thead><tbody>${per}</tbody></table></div>`:""}
+      ${R.cmp&&R.cmp.length===2?(()=>{const C=R.cmp, b=C[0].perHour>=C[1].perHour?0:1;return `<h3 class="rh">השוואה בין בני הזוג</h3><div class="cmp2">${C.map((c,j)=>`<div class="hc${j===b&&Math.abs(C[0].perHour-C[1].perHour)>=5?" accentc":""}"><b>${esc(c.name)} <span class="hint">(${c.w==="self"?"עצמאי/ת":"שכיר/ה"})</span></b>
+        <div class="kv"><span>מכל ₪1,000 נוספים${c.w==="self"?" במחזור":" ברוטו"} נשאר לבית</span><b class="num">${money(c.up)}</b></div>
+        <div class="kv"><span>מכל ₪1,000 פחות הבית מפסיד</span><b class="num">${money(c.dn)}</b></div>
+        <div class="kv"><span>שעה נוספת שווה לבית בערך</span><b class="num">${c.hr>0?money(c.perHour):"—"}</b></div>
+        <div class="hint">${c.hr>0?`לפי כ-${Math.round(c.h)} שעות בחודש${c.hAuto?(c.w==="self"?" (מהמחזור לשעה)":" (משרה מלאה)"):""}, כ-${money(c.hr)} לשעה לפני מסים.`:"רשמו שעות עבודה בחודש כדי לראות שווי לשעה."}</div></div>`).join("")}</div>
+        <div class="hint" style="margin-top:6px">${Math.abs(C[0].perHour-C[1].perHour)<5?"שעה נוספת שווה לבית בערך אותו דבר אצל שניכם.":`שעה נוספת של ${esc(C[b].name)} מכניסה לבית יותר, אחרי מסים והשפעה על ההטבות של שניכם.`} הסכומים כוללים את מה שמשתנה במענקים, בארנונה ובמעון.</div>`})():""}
+      <h3 class="rh ok">מה מגיע לכם</h3><div class="rlist2">${R.yes.map(x=>item(x,"ok")).join("")||`<div class="hint">לא נמצאו הטבות לפי הנתונים.</div>`}</div>
+      <h3 class="rh no">מה לא מגיע, ולמה</h3><div class="rlist2">${R.no.map(x=>item(x,"no")).join("")||`<div class="hint">לא נמצא משהו שנשלל.</div>`}</div>
+      <h3 class="rh todo">מה כדאי לעשות</h3><div class="rlist2">${R.todo.map(x=>item(x,"todo")).join("")||`<div class="hint">לפי הנתונים המצב היום קרוב להכי טוב שאפשר.</div>`}</div>
+      ${sample&&!S.demo?`<div class="row" style="margin-top:14px"><button type="button" id="rai"${RIGHTS_AI_BUSY?" disabled":""}>${RIGHTS_AI_BUSY?'<span class="spin"></span> חושב…':"✨ הסבר אישי מ-Claude"}</button></div>${RIGHTS_AI?`<div class="hc" style="margin-top:10px;white-space:pre-wrap">${esc(RIGHTS_AI)}</div>`:""}`:""}
+      <details style="margin-top:14px"><summary class="hint" style="cursor:pointer">איך זה מחושב, ומה לא מדויק</summary><ul class="hint">
+        <li>עצמאי/ת: מס הכנסה, ביטוח לאומי ופנסיה לפי סכומי 2026, עם בחירה במסלול המשתלם (עסק זעיר או רגיל).</li>
+        <li>שכיר/ה: מס לפי מדרגות 2026 ונקודות הזיכוי, דמי ביטוח לאומי ובריאות של עובד, והפרשת עובד של 6% לפנסיה עם זיכוי של 35%. לא כלולים שווי רכב, קרן השתלמות של המעסיק והחזרי הוצאות.</li>
+        <li>נקודות הזיכוי מחושבות לכל אחד בנפרד: לאישה חצי נקודה נוספת, ונקודות הילדים מתחלקות לפי החוק.</li>
+        <li>מענק עבודה לפי סכומי שנת המס 2025, לכל אחד לפי ההכנסה שלו, עם הקיזוז לפי הכנסת שני בני הזוג. בעסק זעיר הונח שההכנסה למענק היא 70% מהמחזור.</li>
+        <li>הנחת ארנונה לפי המדרגות המרביות בתקנות; כל עירייה קובעת תנאים משלה. מעונות: תעריפי תשפ"ז במעון של מלכ"ר.</li>
+        <li>לא כלול: מע"מ, הטבת מס ליישוב, קצבת ילדים, הבטחת הכנסה וסיוע בשכר דירה. זו הערכה ולא ייעוץ מס.</li></ul></details>`
+      :`<div class="note">מלאו או בדקו את הפרטים ולחצו "חישוב הזכויות".</div>`}`;
+  const read=()=>{const o=Object.assign({},(S.settings.rights&&typeof S.settings.rights==="object")?S.settings.rights:{});const {g}=rightsGuess(); delete o.T; delete o.sp; delete o.fam;
+    for(const id in RDEF){const e=$("rf_"+id);if(!e)continue;let v=e.type==="checkbox"?e.checked:e.value;if(id==="single")v=v==="true";const auto=id in g?g[id]:RDEF[id];if(String(v)===String(auto))delete o[id];else o[id]=v}S.settings.rights=o;persistSettings()};
+  $("rgo").onclick=()=>{read();rightsRun();RIGHTS_FORM=false;renderRights();toast("החישוב עודכן")};
+  $("rform").onclick=()=>{if(RIGHTS_FORM||!R)read();RIGHTS_FORM=!RIGHTS_FORM;renderRights()};
+  if($("rfix"))$("rfix").onclick=()=>{RIGHTS_FORM=true;renderRights()};
+  el.querySelectorAll("[id^=rf_]").forEach(e=>e.onchange=()=>{read();if(/^rf_(w\d|single)$/.test(e.id))renderRights()});
+  if($("rai"))$("rai").onclick=rightsAsk;
+}
+async function rightsAsk(){
+  if(!sample||!RIGHTS_RES||RIGHTS_AI_BUSY)return; RIGHTS_AI_BUSY=true; renderRights(); const R=RIGHTS_RES;
+  const facts={adults:R.s.ad.map((a,i)=>({work:a.w,income_month:Math.round(a.inc),tax:Math.round(R.n.ps[i].tax),national_insurance:Math.round(R.n.ps[i].ni)})),kids_ages:R.s.k,entitled:R.yes.map(x=>[x.t,x.v]),not_entitled:R.no.map(x=>[x.t,x.x]),suggestions:R.todo.map(x=>[x.t,x.v]),left_in_hand_month:Math.round(R.n.v)};
+  try{const r=await sample([{role:"user",content:`אתה עוזר למשפחה בישראל להבין את הזכויות שלה. כתוב בעברית פשוטה ומכובדת, בלי Markdown וכוכביות, עד 180 מילים, בפסקאות קצרות: מה הדבר הכי חשוב לעשות עכשיו ולמה, מה מגיע ומה לא בקצרה, ומה כדאי לבדוק עוד. השתמש רק במספרים שבנתונים, אל תמציא חוקים או סכומים, וסיים במשפט שזו הערכה ולא ייעוץ מס.
+הנתונים: ${JSON.stringify(facts)}`}],{cache:false});RIGHTS_AI=String(r&&r.text||"").trim()||null}
+  catch(e){console.error(e);toast(aiErrMsg(e))}
+  RIGHTS_AI_BUSY=false; renderRights();
 }
 
 function catOptions(sel){return CATS.map(c=>`<option${c.n===sel?" selected":""}>${esc(c.n)}</option>`).join("")}
