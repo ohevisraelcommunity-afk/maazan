@@ -2300,11 +2300,11 @@ function renderAccounts(){
     ${sec("saving","חיסכון ופיקדונות",grp("saving").map(bankRow).join(""))}
     <div class="acsec"><div class="row" style="justify-content:space-between"><h3>הכנסות קבועות</h3><span class="num hint">${money(P.inc.reduce((s,x)=>s+incBase(x),0))} בחודש</span></div>
       ${P.inc.map(x=>{const av=incAvg(x),base=incBase(x),got=incGot(x,nowKey()),cat=incCat(x);return `<div class="incrow"><div class="prow"><span class="pn">${esc(x.n)}</span>
-        <xxxxxx xxxx-xxxx="${x.xx}" xxxxx="xxx xxxx xx xxxxx"><xxxxxx xxxxx="xxx"${xxxxxx(x)?"":" xxxxxxxx"}>xxxx xxxx</xxxxxx><xxxxxx xxxxx="xxx"${xxxxxx(x)?" xxxxxxxx":""}>xxx xxxxx</xxxxxx></xxxxxx>
-        ${xxxxxx(x)?`<x xxxxx="xxx" xxxxx="xxx-xxxxx:xxxx">${xx.x?xxxxx(xx.x):"x"}</x>`:`<input type="text" inputmode="decimal" class="inp num" data-inca="${x.id}" value="${x.a||""}" placeholder="סכום">`}
-        <label class="row" style="gap:6px"><span class="xxxx">xxxx xxxx</xxxx><xxxxx xxxx="xxxxxx" xxx="x" xxx="xx" xxxxx="xxx xxx${x.xxx||xxxxxx(x)?"":" xxxx"}" xxxx-xxxx="${x.xx}" xxxxx="${x.xxx||""}" xxxxxxxxxxx="${xxxxxx(x)?"xxxxx":"?"}" xxxxx="xxx-xxxxx:xxxx"></xxxxx><xxxxxx xxxx="xxxxxx" xxxxx="xxxxx" data-incdel="${x.id}" aria-label="הסרה">✕</button></div>
-        <div class="hint incinfo"><label class="row" style="gap:4px;display:inline-flex">קטגוריה בתנועות:<select data-incc="${x.id}"><option value="">${cat&&!x.c?`אוטומטי (${esc(cat)})`:"לפי השם"}</option>${CATS.filter(c=>c.t==="in").map(c=>`<option${x.c===c.n?" selected":""}>${esc(c.n)}</xxxxxx>`).xxxx("")}</xxxxxx></xxxxx>
-          ${xxxxxx(x)?(xx.x?` x xxxxx xx ${xx.x} xxxxxxx xxxxxxxx xxx xxx xxxxxx`:" x xxx xxx xxxxxx xxxxxx xxxxxx xxxxx"):""}${xxxxxx(x)&&!x.xxx?(()=>{xxxxx x=xxxxxx(x);xxxxxx x==="xxxxxx"?" x xxx xxx קבוע: מחולק על פני החודש (7, 14, 21, 28)":` · בדרך כלל נכנס בסביבות ה-${d} לחודש`})():""}
+        <select data-incm="${x.id}" title="איך לחשב את הסכום"><option value="fix"${incEst(x)?"":" selected"}>סכום קבוע</option><option value="est"${incEst(x)?" selected":""}>לפי ממוצע</option></select>
+        ${incEst(x)?`<b class="num" style="min-width:90px">${av.n?money(av.v):"—"}</b>`:`<input type="text" inputmode="decimal" class="inp num" data-inca="${x.id}" value="${x.a||""}" placeholder="סכום">`}
+        <label class="row" style="gap:6px"><span class="hint">נכנס ביום</span><input type="number" min="1" max="31" class="inp num${x.day||incEst(x)?"":" miss"}" data-incd="${x.id}" value="${x.day||""}" placeholder="${incEst(x)?"אוטו׳":"?"}" style="max-width:70px"></label><button type="button" class="ghost" data-incdel="${x.id}" aria-label="הסרה">✕</button></div>
+        <div class="hint incinfo"><label class="row" style="gap:4px;display:inline-flex">קטגוריה בתנועות:<select data-incc="${x.id}"><option value="">${cat&&!x.c?`אוטומטי (${esc(cat)})`:"לפי השם"}</option>${CATS.filter(c=>c.t==="in").map(c=>`<option${x.c===c.n?" selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
+          ${incEst(x)?(av.n?` · ממוצע של ${av.n} החודשים האחרונים שיש בהם נתונים`:" · עוד אין נתונים קודמים לחישוב ממוצע"):""}${incEst(x)&&!x.day?(()=>{const d=incDay(x);return d==="spread"?" · בלי יום קבוע: מחולק על פני החודש (7, 14, 21, 28)":` · בדרך כלל נכנס בסביבות ה-${d} לחודש`})():""}
           ${base>0?` · החודש התקבלו <b class="num">${money(got)}</b> מתוך ${money(base)}${got>=base?" ✓":`, נותרו <b class="num">${money(base-got)}</b>`}`:""}</div></div>`}).join("")||`<div class="hint">עוד אין הכנסות קבועות.</div>`}
       ${INC_ADD?`<div class="row" style="gap:6px;margin-top:6px"><input type="text" class="inp" id="incN" placeholder="למשל: משכורת" style="flex:1;min-width:140px"><input type="text" inputmode="decimal" class="inp num" id="incA" placeholder="סכום" style="max-width:110px"><input type="number" min="1" max="31" class="inp num" id="incD" placeholder="יום" style="max-width:70px"><button type="button" class="primary" id="incOk">הוספה</button><button type="button" class="ghost" id="incNo">ביטול</button></div>`:`<button type="button" class="ghost" id="incAdd" style="margin-top:4px">＋ הכנסה</button>`}
       <div class="hint">היום שבו ההכנסה נכנסת קובע אם יהיה כיסוי. להכנסה שמשתנה (למשל מהעסק) בחרו "לפי ממוצע": הסכום יחושב מהחודשים הקודמים. כל הכנסה אמיתית שנרשמת החודש באותה קטגוריה יורדת מההערכה, והתחזית מחשבת רק את מה שנותר.</div></div>
@@ -3798,7 +3798,7 @@ function startFirebase(){
   else {S.ready=true;render()}
 })();
 })();
-                                                                                                                     </script>
+</script>
 <!-- מודעות המשתלם: במחשב – בתפריט הצדדי (נשאר מול העיניים בגלילה), וכשאין תפריט – קופסה צפה בצד; בטלפון – פס קבוע בתחתית. אפשר להקטין -->
 <style>
 #hmAds{height:300px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
