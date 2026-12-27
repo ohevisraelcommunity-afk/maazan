@@ -478,7 +478,11 @@ button.primary:hover{filter:brightness(1.06)}
 .acts2{gap:2px;flex-wrap:wrap}
 .acsec{border:none;background:var(--surface-2)}
 .actot div{background:var(--surface);box-shadow:0 1px 2px rgba(20,27,45,.04),0 12px 28px -22px rgba(20,27,45,.35)}
-.fixrow{border:none;background:var(--surface-2);grid-template-columns:minmax(150px,1.3fr) minmax(100px,130px) minmax(80px,100px) minmax(100px,130px) minmax(0,1fr) auto}
+.rhow{margin-top:6px}.rhow summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600}.rhow ul{list-style:none;margin:6px 0 0;padding:8px 10px;background:var(--surface-2);border-radius:12px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--ink2)}.rhow li{display:flex;gap:8px;align-items:flex-start}.rhow li i{font-style:normal;font-weight:700;min-width:14px}.rhow li.y i{color:var(--pos)}.rhow li.n i{color:var(--danger)}.rhow li.i i{color:var(--muted)}
+.fundrow{background:var(--surface-2);border-radius:16px;padding:14px 16px;margin-top:10px;display:flex;flex-direction:column;gap:8px}.fundf{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:0}
+.cchk{display:flex;flex-direction:column;gap:3px;font-size:13px;margin-top:4px;padding:6px 8px;background:var(--surface);border-radius:10px}
+.howbox{margin-top:14px;background:var(--accent-soft);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--ink2)}.howbox ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}.howbox b{color:var(--ink)}
+.fixrow{border:none;background:var(--surface-2);grid-template-columns:minmax(130px,1.2fr) minmax(90px,110px) minmax(150px,190px) minmax(90px,110px) minmax(0,1fr) auto}
 @media (max-width:760px){.fixrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fixrow .fixn{grid-column:1/-1}}
 @media (max-width:600px){.hhead h2{font-size:26px}.hstat b{font-size:24px}}
 /* ===== navy & mint look ===== */
@@ -596,7 +600,7 @@ button{border-radius:999px}
     <a href="#tx" class="nav" data-go="tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>תנועות</span><em class="badge-n" id="navTxN"></em></a>
     <a href="#maaser" class="nav" data-go="maaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><span>מעשרות וקבלות</span><em class="badge-s" id="navMz"></em></a>
     <a href="#debts" class="nav" data-go="debts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><span>משכנתא והלוואות</span></a>
-    <a href="#invest" class="nav" data-go="invest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>השקעות</span></a>
+    <a href="#invest" class="nav" data-go="invest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>השקעות ופנסיה</span></a>
     <a href="#increp" class="nav" data-go="increp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14m0-14-4 4m4-4 4 4M5 21h14"/></svg><span>דוח הכנסות שנתי</span></a>
     <a href="#files" class="nav" data-go="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>קבצים וגיבוי</span></a>
     <div class="side-foot hint" id="sideFoot"></div>
@@ -793,6 +797,7 @@ function categorize(desc,amt){
   const sign=amt>0?"in":"out";
   if(HIST&&HIST.has(n+"|"+sign))return HIST.get(n+"|"+sign);
   for(const c of CATS){ if(c.t==="x"&&c.k.some(k=>n.includes(k)))return c.n; }
+  if(sign==="out"&&CAT_BY["החזרת הלוואה בנק הפועלים"]&&/הלוו?אה|הלואה/.test(n)&&!/גמ"?ח|גמח/.test(n))return "החזרת הלוואה בנק הפועלים";
   const uc=new Map(((typeof S!=="undefined"&&S.settings&&S.settings.cats)||[]).map(x=>[x[0],x[1]]));
   if(uc.size){ for(const [name,kw] of USER_HINTS){ if(uc.get(name)===sign&&kw.some(k=>n.includes(norm(k))))return name } }
   let base=sign==="in"?"הכנסה אחרת":"שונות";
@@ -1138,7 +1143,13 @@ function renderModal(){
     const pill=n===0?`<span class="pill warn">לא נמצאו תנועות</span>`:(p.ai?`<span class="pill ok">נקרא בקריאה חכמה · ${n} תנועות</span>`:(p.kind==="matrix"?`<span class="pill ok">דוח חודשי לפי קטגוריות · ${n} סכומים</span>`:p.kind==="pdf"?`<span class="pill warn">קריאה בסיסית · ${n} תנועות · כדאי לבדוק</span>`:`<span class="pill ok">${n} תנועות</span>`));
     const ov=[...new Set(p.cands.map(c=>c.d.slice(0,7)))].filter(k=>S.months[k]&&S.months[k].length).sort();
     if(p.replace===undefined)p.replace=true;
-    const ovBox=ov.length?`<div class="banner" style="flex-direction:column;align-items:flex-start;gap:6px"><span>כבר יש נתונים ב-${ov.length} חודשים שמופיעים בקובץ (${esc(mLabel(ov[0]))}${ov.length>1?" עד "+esc(mLabel(ov[ov.length-1])):""}).</span><label class="row" style="gap:8px"><input type="checkbox" data-rep="${i}" ${p.replace?"checked":""}> להחליף את הנתונים הקיימים בחודשים האלה, כדי שלא ייספרו פעמיים</label></div>`:"";
+    const ovM=ov.filter(k=>S.months[k].some(isManualTx)); if(p.man===undefined)p.man="skip";
+    const manBox=ovM.length?`<div class="banner" style="flex-direction:column;align-items:flex-start;gap:6px"><span><b>ב-${ovM.length} חודשים כבר רשמת נתונים ידנית</b> (${esc(mLabel(ovM[0]))}${ovM.length>1?" עד "+esc(mLabel(ovM[ovM.length-1])):""}). הרישום הידני כולל כבר את כל ההוצאות של החודש, ולכן אם מוסיפים עליו את הפירוט, הכול ייספר פעמיים.</span>
+      <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="skip"${p.man==="skip"?" checked":""}> לייבא רק את החודשים שאין בהם רישום ידני (מומלץ)</label>
+      <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="replace"${p.man==="replace"?" checked":""}> להחליף את הרישום הידני בחודשים האלה בפירוט <span class="hint">(כדאי רק כשמעלים גם את הבנק וגם את כל הכרטיסים של החודשים האלה. מזומן שרשמת עם "שולם מ: מזומן" נשאר)</span></label>
+      <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="both"${p.man==="both"?" checked":""}> להשאיר את שניהם</label></div>`:"";
+    const ovO=ov.filter(k=>S.months[k].some(t=>!isManualTx(t)&&(!p.acc||t.acc===p.acc)));
+    const ovBox=ovO.length?`<div class="banner" style="flex-direction:column;align-items:flex-start;gap:6px"><span>כבר יש תנועות מקבצים ב-${ovO.length} חודשים שמופיעים בקובץ (${esc(mLabel(ovO[0]))}${ovO.length>1?" עד "+esc(mLabel(ovO[ovO.length-1])):""}).</span><label class="row" style="gap:8px"><input type="checkbox" data-rep="${i}" ${p.replace?"checked":""}> להחליף את הנתונים הקיימים בחודשים האלה, כדי שלא ייספרו פעמיים</label></div>`:"";
     const yearSel=p.kind==="matrix"?`<label class="row" style="gap:6px"><span class="note">שנת הדוח:</span><select data-year="${i}">${yearOptions(p.year)}</select>${p.yearFound?"":`<span class="pill warn">לא זוהתה שנה בקובץ, בחרו אותה</span>`}</label>`:"";
     const modeSel=hasDir?`<span class="hint">הכנסות והוצאות זוהו לפי עמודות חובה/זכות או סוג.</span>`:`<label class="row" style="gap:6px"><span class="note">סכום חיובי בקובץ הוא:</span>
       <select data-mode="${i}" id="mode-${i}">
@@ -1150,7 +1161,7 @@ function renderModal(){
     const rows=p.cands.slice(0,60).map(c=>{const a=finalAmt(c,p.mode);return `<tr><td class="num">${c.d.split("-").reverse().join("/")}</td><td>${esc(c.s)}</td><td class="n num ${a>0?"amt-in":"amt-out"}">${a>0?"+":"−"}${money2(Math.abs(a))}</td></tr>`}).join("");
     return `<div class="fileblock"><div class="fh"><b>${esc(p.name)}</b>${pill}</div>
       ${n?`<div class="row">${accSelHtml(p,i)}</div>`:""}
-      ${ovBox}${n?`<div class="row">${yearSel||modeSel}</div><div class="row note"><span><i class="dot in"></i> הכנסות <span class="num">${money(inc)}</span></span><span><i class="dot out"></i> הוצאות <span class="num">${money(exp)}</span></span></div>
+      ${manBox}${ovBox}${n?`<div class="row">${yearSel||modeSel}</div><div class="row note"><span><i class="dot in"></i> הכנסות <span class="num">${money(inc)}</span></span><span><i class="dot out"></i> הוצאות <span class="num">${money(exp)}</span></span></div>
       <div class="prev"><table><thead><tr><th>תאריך</th><th>תיאור</th><th class="n">סכום</th></tr></thead><tbody>${rows}</tbody></table>${n>60?`<div class="hint" style="padding:6px 8px">ועוד ${n-60} תנועות…</div>`:""}</div>`:`<div class="note">${p.kind==="pdf"?"ב-PDF הזה לא זוהו שורות עם תאריך וסכום.":"לא נמצאה שורת כותרות עם עמודות תאריך וסכום."}</div>`}
       ${p.aiErr?`<div class="pill warn">${esc(p.aiErr)}</div>`:""}
       <div class="row">${aiBtn}<button type="button" class="ghost" data-rm="${i}">הסרה</button></div>
@@ -1169,6 +1180,7 @@ function renderModal(){
   host.querySelectorAll("select[data-mode]").forEach(s=>s.onchange=()=>{pending[+s.dataset.mode].mode=s.value;renderModal()});
   host.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{pending.splice(+b.dataset.rm,1);renderModal()});
   host.querySelectorAll("[data-rep]").forEach(c=>c.onchange=()=>{pending[+c.dataset.rep].replace=c.checked});
+  host.querySelectorAll("[data-man]").forEach(c=>c.onchange=()=>{pending[+c.dataset.man].man=c.value});
   host.querySelectorAll("select[data-year]").forEach(sel=>sel.onchange=()=>{const p=pending[+sel.dataset.year];p.year=+sel.value;p.yearFound=true;for(const c of p.cands)c.d=ymd(p.year,c.m,1);renderModal()});
   host.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>runAi(+b.dataset.ai));
   wireAccSel(host);
@@ -1184,9 +1196,14 @@ async function runAi(i){
 }
 function recountImports(){const cnt=new Map();for(const t of allTx())cnt.set(t.f,(cnt.get(t.f)||0)+1);
   S.settings.imports=S.settings.imports.filter(i=>cnt.get(i.id)).map(i=>Object.assign(i,{count:cnt.get(i.id)}))}
+const isManualTx=t=>t.f==="manual"&&t.acc!=="cash";
 async function commitImport(){
   buildHistory();
   const keys=[];
+  const manK=new Set(Object.keys(S.months).filter(k=>(S.months[k]||[]).some(isManualTx))); const skippedM=new Set();
+  for(const p of pending){ if(p.status!=="ready"||!p.cands.length)continue;
+    if(p.man==="skip"){p.cands=p.cands.filter(c=>{const k=c.d.slice(0,7);if(manK.has(k)){skippedM.add(k);return false}return true})}
+    else if(p.man==="replace"){for(const k of new Set(p.cands.map(c=>c.d.slice(0,7))))if(manK.has(k)){S.months[k]=S.months[k].filter(t=>!isManualTx(t));keys.push(k)}} }
   for(const p of pending){ if(p.status!=="ready"||!p.cands.length||!p.replace)continue;
     for(const k of new Set(p.cands.map(c=>c.d.slice(0,7)))){ if(S.months[k]&&S.months[k].length){const b=S.months[k].length;S.months[k]=p.acc?S.months[k].filter(t=>t.acc!==p.acc):[];if(S.months[k].length!==b)keys.push(k)} } }
   if(keys.length)recountImports();
@@ -1213,7 +1230,7 @@ async function commitImport(){
     const ys=[...new Set(keys.map(k=>+k.slice(0,4)))].sort(); S.year=ys[ys.length-1]; S.month=null;
   }
   render();
-  toast(added?`נשמרו ${added} תנועות`+(skipped?` · ${skipped} כפולות דולגו`:""):(skipped?"כל התנועות כבר קיימות":"לא נשמרו תנועות"));
+  toast((added?`נשמרו ${added} תנועות`+(skipped?` · ${skipped} כפולות דולגו`:""):(skipped?"כל התנועות כבר קיימות":"לא נשמרו תנועות"))+(skippedM.size?` · ${skippedM.size} חודשים עם רישום ידני דולגו`:""));
   persistSettings(); await persistMonths(keys);
 }
 
@@ -1241,6 +1258,7 @@ function renderNav(has){
 }
 let LOAD_SLOW=false, CLOUD_ERR=""; setTimeout(()=>{LOAD_SLOW=true;if(!S.ready)render()},15000);
 function render(){
+  try{if(S.ready&&!S.demo)migPoalim()}catch(e){console.error(e)}
   let ys=yearsList(); if(!ys.length&&S.settings&&S.settings.onboarded&&!S.demo)ys=[new Date().getFullYear()]; const has=ys.length>0;
   if(STANDALONE&&!S.ready&&!S.demo){ // still waiting for sign-in / the cloud: don't show the empty "upload files" screen
     $("emptyState").hidden=true; $("main").hidden=true; const sb=$("statusBanner"); sb.hidden=false;
@@ -1796,14 +1814,14 @@ function wzPrepAmounts(){
     if(!WZ.single&&WZ.w2!=="none")WZ.inc.push({id:rid(),n:lab(WZ.mom.trim(),WZ.w2,"בן/בת הזוג"),a:""});
     if(WZ.kids.length)WZ.inc.push({id:rid(),n:"קצבת ילדים",a:""});if(!WZ.inc.length)WZ.inc.push({id:rid(),n:"הכנסה",a:""})}
   const old=new Map(plan().exp.map(x=>[x.n,x]));
-  WZ.exp=[...WZ.fix].map(n=>{const o=old.get(n);const c=o?o.c:(FIX_CAT[n]||"חשבונות ובית");return {id:o?o.id:rid(),n,c,a:o?o.a:(usualFor(c)?"":"")}});
+  WZ.exp=[...WZ.fix].map(n=>{const o=old.get(n);const c=o?o.c:(FIX_CAT[n]||"חשבונות ובית");return Object.assign({},o||{},{id:o?o.id:rid(),n,c,a:o?o.a:""})});
   const oldA=new Map(annuals().map(a=>[a.n,a])); const ym=Object.fromEntries(YEAR_CHIPS);
   WZ.ann=[...WZ.year].map(n=>{const o=oldA.get(n);return o?Object.assign({},o):{id:rid(),n,a:"",m:ym[n]||1,dep:[]}});
 }
 function wzFinish(){
   wzSync(); const P={family:WZ.family.trim().slice(0,40),dad:WZ.dad.trim().slice(0,30),mom:WZ.single?"":WZ.mom.trim().slice(0,30),kids:WZ.kids.map(k=>String(k||"").trim().slice(0,30)),single:WZ.single,g1:WZ.g1,g2:WZ.g2,w1:WZ.w1,w2:WZ.single?"":WZ.w2,kidYears:WZ.kidYears.map(y=>{const n=parseInt(y);return n>1950&&n<=new Date().getFullYear()?n:null}),kidDay:WZ.kidDay.map(Boolean),prop:WZ.prop,a55:WZ.a55};
   S.settings.profile=P;
-  if(WZ.exp){S.settings.plan={inc:WZ.inc.filter(x=>x.n.trim()).map(x=>({id:x.id,n:x.n.trim().slice(0,60),a:Math.abs(num(x.a)||0),day:Math.min(31,Math.max(1,parseInt(x.day)||0))||null})),exp:WZ.exp.map(x=>({id:x.id,n:x.n,c:x.c,a:Math.abs(num(x.a)||0)}))};
+  if(WZ.exp){S.settings.plan={inc:WZ.inc.filter(x=>x.n.trim()).map(x=>({id:x.id,n:x.n.trim().slice(0,60),a:Math.abs(num(x.a)||0),day:Math.min(31,Math.max(1,parseInt(x.day)||0))||null})),exp:WZ.exp.map(x=>Object.assign({},x,{a:Math.abs(num(x.a)||0),day:Math.min(31,Math.max(1,parseInt(x.day)||0))||null,pay:x.pay||"bank"}))};
     S.settings.annual=WZ.ann.map(a=>({id:a.id,n:a.n,a:Math.abs(num(a.a)||0),m:+a.m||1,dep:a.dep||[]})).filter(a=>a.a>0||annuals().some(o=>o.id===a.id))}
   for(const L of WZ.loans){const bal=num(L.bal);if(!bal)continue;const D={id:rid(),type:L.type,name:(L.name||"").trim()||(L.type==="mortgage"?"משכנתא":"הלוואה"),bal:Math.abs(bal),asOf:nowKey(),rate:Math.abs(num(L.rate)||0),mode:"fixed",pay:Math.abs(num(L.pay)||0),cat:L.type==="mortgage"?"שכר דירה ומשכנתא":"הלוואות",note:""};S.settings.debts=debts().concat(D)}
   S.settings.accounts=WZ.acc.filter(a=>String(a.n||"").trim()).map(a=>{const k=accKind(a);const old=accounts().find(o=>o.id===a.id);if(k==="card"){const bd=Math.min(28,Math.max(1,parseInt(a.bill)||0))||null;return Object.assign({},old||{},{id:a.id,n:String(a.n).trim().slice(0,40),kind:k,bill:bd})}const b=num(a.bal);return Object.assign({},old||{},{id:a.id,n:String(a.n).trim().slice(0,40),kind:k,bal:b,d:b!=null?(old&&old.bal===b?old.d:todayISO()):""})});
@@ -1837,7 +1855,7 @@ function renderWizard(){
     const tI=W.inc.reduce((s,x)=>s+(num(x.a)||0),0),tE=W.exp.reduce((s,x)=>s+(num(x.a)||0),0);
     body=`<div class="psum"><div><span class="hint">צפי הכנסות</span><b class="num" id="wzTI">${money(tI)}</b></div><span class="op">−</span><div><span class="hint">תשלומים קבועים</span><b class="num" id="wzTE">${money(tE)}</b></div><span class="op">=</span><div><span class="hint">יתרה צפויה</span><b class="num" id="wzTL">${money(tI-tE)}</b></div></div>
       <div class="psec"><b class="pt inc">הכנסות</b>${W.inc.map((x,i)=>`<div class="prow"><input type="text" class="inp" data-wa="inc|${i}|n" value="${esc(x.n)}"><input type="text" inputmode="decimal" class="inp num" data-wa="inc|${i}|a" value="${esc(x.a)}" placeholder="סכום"><input type="number" min="1" max="31" class="inp num" data-wa="inc|${i}|day" value="${esc(x.day||"")}" placeholder="נכנס ביום" style="max-width:110px"></div>`).join("")}<button type="button" class="ghost" id="wzIncAdd">＋ הכנסה</button></div>
-      <div class="psec"><b class="pt exp">תשלומים קבועים</b>${W.exp.map((x,i)=>{const u=usualFor(x.c);return `<div class="prow"><span class="pn">${esc(x.n)}</span><input type="text" inputmode="decimal" class="inp num" data-wa="exp|${i}|a" value="${esc(x.a)}" placeholder="${u?"בממוצע: "+u:"סכום"}"><span class="hint">חודשי</span></div>`}).join("")||`<div class="hint">לא סומנו תשלומים קבועים.</div>`}</div>
+      <div class="psec"><b class="pt exp">תשלומים קבועים</b>${W.exp.map((x,i)=>{const u=usualFor(x.c);return `<div class="prow"><span class="pn">${esc(x.n)}</span><input type="text" inputmode="decimal" class="inp num" data-wa="exp|${i}|a" value="${esc(x.a)}" placeholder="${u?"בממוצע: "+u:"סכום"}">${paySel(x,`data-wa="exp|${i}|pay" style="max-width:170px"`)}<input type="number" min="1" max="31" class="inp num" data-wa="exp|${i}|day" value="${esc(x.day||"")}" placeholder="ביום" style="max-width:80px"></div>`}).join("")||`<div class="hint">לא סומנו תשלומים קבועים.</div>`}</div>
       ${W.ann.length?`<div class="psec"><b class="pt">אירועי השנה</b>${W.ann.map((a,i)=>`<div class="prow"><span class="pn">${esc(a.n)}</span><input type="text" inputmode="decimal" class="inp num" data-wa="ann|${i}|a" value="${esc(a.a)}" placeholder="סכום"><select data-wa="ann|${i}|m">${MONTHS.map((m,j)=>`<option value="${j+1}"${+a.m===j+1?" selected":""}>${m}</option>`).join("")}</select></div>`).join("")}</div>`:""}`}
   else if(W.step===3){title="יש הלוואות או משכנתא?";sub="לכל אחת: כמה נשאר לשלם וכמה יורד בחודש. מכאן החישוב ממשיך לבד.";
     body=`${W.loans.map((L,i)=>`<div class="prow wloan"><select data-wa="loans|${i}|type"><option value="loan"${L.type==="loan"?" selected":""}>הלוואה</option><option value="mortgage"${L.type==="mortgage"?" selected":""}>משכנתא</option></select><input type="text" class="inp" data-wa="loans|${i}|name" value="${esc(L.name)}" placeholder="שם, למשל: הלוואה לרכב"><input type="text" inputmode="decimal" class="inp num" data-wa="loans|${i}|bal" value="${esc(L.bal)}" placeholder="יתרה"><input type="text" inputmode="decimal" class="inp num" data-wa="loans|${i}|pay" value="${esc(L.pay)}" placeholder="החזר חודשי"><input type="text" inputmode="decimal" class="inp num" data-wa="loans|${i}|rate" value="${esc(L.rate)}" placeholder="ריבית %"><button type="button" class="ghost" data-wlrm="${i}">✕</button></div>`).join("")}
@@ -1938,7 +1956,7 @@ function house(s,inc1){
   const day=r?s.d0*r[1]+s.d1*r[2]+s.d2*r[3]:0;
   const work=ps.reduce((t,p)=>t+p.net+p.donCr,0), save=ps.reduce((t,p)=>t+p.save,0);
   const net=work+g1+g2+tod+arn+day;
-  const R={ps,J,g1,g2,tod,arn,ad,ai,arnTop:q[3],day,pi,dayTop:DAY[DAY.length-1][0],net,v:net+(s.sav?save:0),T:A[0].inc,
+  const R={ps,J,g1,g2,tod,arn,ad,ai,arnTop:q[3],arnQ:q,ppl,day,pi,dayTop:DAY[DAY.length-1][0],net,v:net+(s.sav?save:0),T:A[0].inc,
     tax:ps.reduce((t,p)=>t+p.tax,0),ni:ps.reduce((t,p)=>t+p.ni,0),D:save,donCr:payer.donCr};
   if(!best||R.v>best.v+1e-9)best=R}
  return best}
@@ -1952,7 +1970,7 @@ function alts(s){if(!s.ad.some(a=>a.w==="self"))return [];const o={...s,sav:true
  if(s.pen!='max')add('להגדיל את ההפקדה לפנסיה של העצמאי','החיסכון הוא במס, בביטוח לאומי ובהנחות. הכסף עצמו ננעל לפנסיה, וצריך להפקיד עד 31 בדצמבר.',{...o,pen:'max'});
  if(s.stu=='0')add('לפתוח קרן השתלמות לעצמאי','הטבה במסלול הרגיל בלבד. הכסף נזיל אחרי 6 שנים, וצריך להפקיד עד 31 בדצמבר.',{...o,stu:'1'});
  return L.sort((a,b)=>b.g-a.g)}
-return {points,famOf,house,analyse,alts,grantStart,ZMAX};
+return {points,famOf,house,analyse,alts,grantStart,ZMAX,PT};
 })();
 
 /* inputs: kept per household; first worked out from the setup and the monthly budget */
@@ -1993,17 +2011,34 @@ function rightsRun(){
   const raw=rightsRaw(), s=rightsState(raw), A=RENG.analyse(s), n=A.now, al=RENG.alts(s);
   const kidsU19=s.k.filter(a=>a<19).length, under3=s.k.filter(a=>a<3).length, inDay=s.d0+s.d1+s.d2, st=RENG.grantStart(s);
   const yes=[], no=[], todo=[]; const m12=v=>money(v*12), W={self:"עצמאי/ת",sal:"שכיר/ה",none:"לא עובד/ת"};
+  const f2=v=>(+v).toFixed(2).replace(/\.?0+$/,"");
   s.ad.forEach((a,i)=>{const p=n.ps[i]; if(a.w==="none")return;
-    yes.push({t:`נקודות זיכוי – ${a.name}`,v:`${a.pts.toFixed(2)} נקודות`,x:`שוות עד ${money(p.credit)} בחודש. ${p.tax<1?"הן מאפסות את מס ההכנסה.":`אחריהן נשאר מס של ${money(p.tax)} בחודש.`}`})});
+    const fam=RENG.famOf(a.g,s.single), one=s.single, base=RENG.points(fam,[],0), h=[[true,"2.25 נקודות לכל תושב/ת ישראל"]];
+    if(a.g==="f")h.push([true,"0.5 נקודה נוספת לאישה"]);
+    if(one&&s.k.length)h.push([true,"נקודה נוספת להורה יחיד/ה"]);
+    for(const age of s.k){const v=RENG.points(fam,[age],0)-base-(one?1:0);h.push([v>0,v>0?`${f2(v)} נקודות על ילד/ה בגיל ${age}`:`ילד/ה בגיל ${age}: כבר לא מזכה בנקודות ל${a.g==="f"?"אם":"אב"}`])}
+    if(i===0&&s.pts>0)h.push([true,`${f2(s.pts)} נקודות נוספות שרשמת בפרטים`]);
+    h.push([null,`כל נקודה שווה ${money(RENG.PT)} בחודש. המס לפי המדרגות יוצא ${money(p.gross)}, והנקודות מורידות ממנו עד ${money(p.credit)}.`]);
+    yes.push({t:`נקודות זיכוי – ${a.name}`,v:`${a.pts.toFixed(2)} נקודות`,x:`שוות עד ${money(p.credit)} בחודש. ${p.tax<1?"הן מאפסות את מס ההכנסה.":`אחריהן נשאר מס של ${money(p.tax)} בחודש.`}`,h})});
   s.ad.forEach((a,i)=>{const p=n.ps[i], g=i===0?n.g1:n.g2, who=s.ad.length>1?` – ${a.name}`:"";
-    if(a.w==="none"){no.push({t:"מענק עבודה"+who,x:"המענק ניתן רק למי שעובד ומרוויח מעבודה."});return}
-    if(g>0)yes.push({t:"מענק עבודה (מס הכנסה שלילי)"+who,v:`${m12(g)} בשנה`,x:`${W[a.w]}, הכנסה לחישוב כ-${money(p.gi)} בחודש${a.w==="self"&&p.z?" (70% מהמחזור במסלול עסק זעיר)":""}. לא מגיע לבד: מגישים בקשה לרשות המסים.`});
-    else no.push({t:"מענק עבודה"+who,x:s.prop?"יש לכם נכס נוסף מלבד דירת המגורים, וזה שולל את המענק.":(!kidsU19&&!s.a55)?"המענק ניתן להורים לילדים עד גיל 19, או מגיל 55. לפי הנתונים אף אחד מהתנאים לא מתקיים.":p.gi<=st?`ההכנסה לחישוב (כ-${money(p.gi)} בחודש) נמוכה מסף הכניסה, ${money(st)} בחודש.`:"ההכנסה, לבד או יחד עם בן/בת הזוג, גבוהה מהתקרה שבה המענק מתאפס."})});
-  if(under3){ if(n.tod>0)yes.push({t:"תוספת לילדים עד גיל 3",v:`${m12(n.tod)} בשנה`,x:"מתווספת למענק העבודה. הסכום הוא הערכה."}); else no.push({t:"תוספת לילדים עד גיל 3",x:"ההכנסה מחוץ לטווח שמזכה בתוספת."}) }
-  if(s.arn>0){ if(n.arn>0)yes.push({t:"הנחה בארנונה לפי הכנסה",v:`${Math.round(n.ad*100)}% · ${m12(n.arn)} בשנה`,x:"מגישים בקשה לעירייה בתחילת כל שנה. כל עירייה קובעת תנאים משלה."}); else no.push({t:"הנחה בארנונה",x:`ההכנסה של הבית לחישוב (כ-${money(n.ai)} בחודש) מעל המדרגה העליונה למשפחה בגודל שלכם, ${money(n.arnTop)}.`}) }
+    const h=[[a.w!=="none",a.w==="none"?"לא עובד/ת – המענק רק למי שיש לו הכנסה מעבודה":`עובד/ת כ${W[a.w]}`],
+      [kidsU19>0||s.a55,kidsU19?`יש ${kidsU19} ילדים עד גיל 19`:s.a55?"אחד מכם בן/בת 55 ומעלה":"אין ילדים עד גיל 19, ואף אחד לא בן/בת 55"],
+      [!s.prop,s.prop?"יש נכס נוסף מלבד דירת המגורים":"אין נכס נוסף מלבד דירת המגורים"]];
+    if(a.w!=="none"){h.push([p.gi>st,`ההכנסה לחישוב ${money(p.gi)} בחודש${a.w==="self"&&p.z?" (70% מהמחזור)":""}, ${p.gi>st?"מעל":"מתחת ל"}סף הכניסה ${money(st)}`]);
+      if(p.gi>st&&kidsU19+(s.a55?1:0)>0&&!s.prop)h.push([g>0,g>0?(s.single?"ההכנסה עדיין לפני התקרה שבה המענק מתאפס":`ההכנסה המשותפת של שניכם, ${money(n.J)}, לא מאפסת את המענק`):(s.single?"ההכנסה מעל התקרה שבה המענק מתאפס":`ההכנסה המשותפת של שניכם, ${money(n.J)}, גבוהה מדי ומאפסת את המענק`)]);}
+    h.push([null,kidsU19>=3?"עם 3 ילדים ומעלה הסכום והתקרה גבוהים יותר.":"הסכום עולה עם ההכנסה עד מקסימום, ומעל רמת הכנסה מסוימת מתחיל לרדת."]);
+    if(a.w==="none"){no.push({t:"מענק עבודה"+who,x:"המענק ניתן רק למי שעובד ומרוויח מעבודה.",h});return}
+    if(g>0)yes.push({h,t:"מענק עבודה (מס הכנסה שלילי)"+who,v:`${m12(g)} בשנה`,x:`${W[a.w]}, הכנסה לחישוב כ-${money(p.gi)} בחודש${a.w==="self"&&p.z?" (70% מהמחזור במסלול עסק זעיר)":""}. לא מגיע לבד: מגישים בקשה לרשות המסים.`});
+    else no.push({h,t:"מענק עבודה"+who,x:s.prop?"יש לכם נכס נוסף מלבד דירת המגורים, וזה שולל את המענק.":(!kidsU19&&!s.a55)?"המענק ניתן להורים לילדים עד גיל 19, או מגיל 55. לפי הנתונים אף אחד מהתנאים לא מתקיים.":p.gi<=st?`ההכנסה לחישוב (כ-${money(p.gi)} בחודש) נמוכה מסף הכניסה, ${money(st)} בחודש.`:"ההכנסה, לבד או יחד עם בן/בת הזוג, גבוהה מהתקרה שבה המענק מתאפס."})});
+  const hT=[[under3>0,`${under3} ילדים מתחת לגיל 3`],[!s.prop,s.prop?"יש נכס נוסף":"אין נכס נוסף"],[n.tod>0,n.tod>0?"ההכנסה בטווח שמזכה בתוספת":"ההכנסה מחוץ לטווח: נמוכה מסף הכניסה או גבוהה מהתקרה"],[null,"עד 500 ₪ בחודש לכל ילד, משולם יחד עם מענק העבודה."]];
+  if(under3){ if(n.tod>0)yes.push({h:hT,t:"תוספת לילדים עד גיל 3",v:`${m12(n.tod)} בשנה`,x:"מתווספת למענק העבודה. הסכום הוא הערכה."}); else no.push({h:hT,t:"תוספת לילדים עד גיל 3",x:"ההכנסה מחוץ לטווח שמזכה בתוספת."}) }
+  const hA=[[null,`בבית ${n.ppl} נפשות. ההכנסה החודשית של הבית לחישוב: ${money(n.ai)} (ברוטו אחרי הוצאות העסק).`],...[90,70,50,30].map((pc,j)=>[n.ai<=n.arnQ[j]&&(j===0||n.ai>n.arnQ[j-1])?true:null,`עד ${money(n.arnQ[j])} בחודש – הנחה של עד ${pc}%`]),n.ai>n.arnQ[3]?[false,`ההכנסה של הבית, ${money(n.ai)}, מעל המדרגה האחרונה – אין הנחה לפי הכנסה. אפשר לבדוק בעירייה הנחות אחרות.`]:[null,"כל עירייה קובעת את האחוז בפועל, עד המקסימום שבתקנות."]];
+  if(s.arn>0){ if(n.arn>0)yes.push({h:hA,t:"הנחה בארנונה לפי הכנסה",v:`${Math.round(n.ad*100)}% · ${m12(n.arn)} בשנה`,x:"מגישים בקשה לעירייה בתחילת כל שנה. כל עירייה קובעת תנאים משלה."}); else no.push({h:hA,t:"הנחה בארנונה",x:`ההכנסה של הבית לחישוב (כ-${money(n.ai)} בחודש) מעל המדרגה העליונה למשפחה בגודל שלכם, ${money(n.arnTop)}.`}) }
   else no.push({t:"הנחה בארנונה",x:"לא נרשם סכום ארנונה, ולכן לא חושבה הנחה. רשמו אותו בפרטים."});
-  if(inDay){ if(n.day>0)yes.push({t:"סבסוד מעונות יום",v:`${m12(n.day)} בשנה`,x:"לפי טבלת הסבסוד של משרד העבודה. הזכאות תלויה גם בהיקף העבודה של שני ההורים."}); else no.push({t:"סבסוד מעונות יום",x:`ההכנסה לנפש (כ-${money(n.pi)}) מעל המדרגה האחרונה, ${money(n.dayTop)}.`}) }
-  if(s.don>0){ if(n.donCr>0)yes.push({t:"זיכוי על תרומות (סעיף 46)",v:`${money(n.donCr*12)} בשנה`,x:`35% מהתרומות המוכרות, עד גובה המס. כדאי לרשום את הקבלות על שם ${s.ad.length>1?(n.ps[0].donCr>0?s.ad[0].name:s.ad[1].name):"מי שמשלם מס"}, שמשלם יותר מס.`}); else no.push({t:"זיכוי על תרומות",x:"אף אחד מכם לא משלם מס הכנסה, ולכן הזיכוי לא מועיל כרגע."}) }
+  const hD=[[inDay>0,`${inDay} ילדים במעון`],[null,`ההכנסה לנפש: ${money(n.pi)} (${s.single?"חצי מההכנסה":"ההכנסה של שני ההורים"} חלקי ${s.k.filter(a=>a<18).length+2} – הילדים עד גיל 18 ועוד 2)`],[n.day>0,n.day>0?"ההכנסה לנפש בתוך טבלת הסבסוד":`ההכנסה לנפש מעל המדרגה האחרונה בטבלה, ${money(n.dayTop)}`],[null,"תנאי נוסף: שני ההורים עובדים או לומדים לפחות 24 שעות בשבוע."]];
+  if(inDay){ if(n.day>0)yes.push({h:hD,t:"סבסוד מעונות יום",v:`${m12(n.day)} בשנה`,x:"לפי טבלת הסבסוד של משרד העבודה. הזכאות תלויה גם בהיקף העבודה של שני ההורים."}); else no.push({h:hD,t:"סבסוד מעונות יום",x:`ההכנסה לנפש (כ-${money(n.pi)}) מעל המדרגה האחרונה, ${money(n.dayTop)}.`}) }
+  const payerP=n.ps.find(p=>p.donCr>0)||n.ps.reduce((x,y)=>y.tax0>x.tax0?y:x); const hN=[[true,`תרומות מוכרות השנה: ${money(s.don)}`],[payerP.tax0>0,payerP.tax0>0?`מס לפני הזיכוי אצל מי שמשלם הכי הרבה: ${money(payerP.tax0)} בחודש`:"אף אחד מכם לא משלם מס, אז אין ממה להוריד"],[null,"מקבלים בחזרה 35% מהתרומות, עד גובה המס ועד 30% מההכנסה. צריך קבלות עם אישור סעיף 46."]];
+  if(s.don>0){ if(n.donCr>0)yes.push({h:hN,t:"זיכוי על תרומות (סעיף 46)",v:`${money(n.donCr*12)} בשנה`,x:`35% מהתרומות המוכרות, עד גובה המס. כדאי לרשום את הקבלות על שם ${s.ad.length>1?(n.ps[0].donCr>0?s.ad[0].name:s.ad[1].name):"מי שמשלם מס"}, שמשלם יותר מס.`}); else no.push({h:hN,t:"זיכוי על תרומות",x:"אף אחד מכם לא משלם מס הכנסה, ולכן הזיכוי לא מועיל כרגע."}) }
   for(const a of al)todo.push({t:a.t,v:`+${money(a.g)} בשנה`,x:a.x});
   if(n.g1+n.g2+n.tod>0)todo.push({t:"להגיש בקשה למענק עבודה",v:`${m12(n.g1+n.g2+n.tod)} בשנה`,x:"באתר רשות המסים, לכל אחד מבני הזוג בנפרד. אפשר להגיש גם על שנים קודמות."});
   if(n.arn>0)todo.push({t:"להגיש בקשה להנחה בארנונה",v:`${m12(n.arn)} בשנה`,x:"במחלקת הגבייה בעירייה, עם אישורי הכנסה."});
@@ -2032,7 +2067,7 @@ function renderRights(){
   const WK=[["self","עצמאי/ת"],["sal","שכיר/ה"],["none","לא עובד/ת"]], GN=[["m","גבר"],["f","אישה"]];
   const single=raw.single===true||raw.single==="1"||raw.single==="true";
   const adultF=i=>`<div class="full rad"><b>${esc(nm[i-1])}</b>${fld("w"+i,"עבודה","sel",WK)}${fld("g"+i,"מין","sel",GN)}${fld("inc"+i,raw["w"+i]==="self"?"מחזור חודשי מהעסק (₪)":"משכורת ברוטו חודשית (₪)","num")}${raw["w"+i]==="none"?"":`<label>שעות עבודה בחודש<input type="text" inputmode="decimal" class="inp num" id="rf_h${i}" value="${+raw["h"+i]>0?esc(raw["h"+i]):""}" placeholder="${raw["w"+i]==="self"?"לפי מחזור לשעה":"משרה מלאה: 182"}"></label>`}</div>`;
-  const item=(x,cls)=>`<div class="ritm ${cls}"><div><b>${esc(x.t)}</b><div class="hint">${esc(x.x)}</div></div>${x.v?`<b class="num rv">${esc(x.v)}</b>`:""}</div>`;
+  const item=(x,cls)=>`<div class="ritm ${cls}"><div><b>${esc(x.t)}</b><div class="hint">${esc(x.x)}</div>${x.h&&x.h.length?`<details class="rhow"><summary>איך יודעים ש${cls==="no"?"לא ":""}מגיע?</summary><ul>${x.h.map(([ok,t])=>`<li class="${ok===true?"y":ok===false?"n":"i"}"><i>${ok===true?"✓":ok===false?"✗":"•"}</i><span>${esc(t)}</span></li>`).join("")}</ul></details>`:""}</div>${x.v?`<b class="num rv">${esc(x.v)}</b>`:""}</div>`;
   const hasSelf=[1,2].some(i=>raw["w"+i]==="self"&&(i===1||!single));
   const per=R?R.s.ad.map((a,i)=>{const p=R.n.ps[i];return a.w==="none"?"":`<tr><td>${esc(a.name)} <span class="hint">(${a.w==="self"?"עצמאי/ת":"שכיר/ה"})</span></td><td class="n num">${money(p.T)}</td><td class="n num">${money(p.tax)}</td><td class="n num">${money(p.ni)}</td><td class="n num">${money(p.D)}</td><td class="n num"><b>${money(p.net+p.donCr)}</b></td></tr>`}).join(""):"";
   el.innerHTML=`<div class="card-head"><div><h2>זכויות והטבות</h2><div class="sub">לוחצים על הכפתור, והמערכת בודקת לפי הנתונים של הבית מה מגיע לכם, מה לא ולמה, ומה כדאי לעשות. כל אחד מבני הזוג מחושב לפי סוג העבודה שלו.</div></div>
@@ -2127,9 +2162,18 @@ function cardInfo(a){
   const last=tx.reduce((m,t)=>t.d>m?t.d:m,"");
   let daily=0;if(last){const from=isoD(addDays(dOf(last),-90));let s=0;for(const t of tx)if(t.d>from&&t.d<=last&&t.a<0)s-=t.a;daily=s/90}
   const upto=last&&last>lb?dOf(last):dOf(lb), rest=Math.max(0,Math.round((nb-upto)/864e5));
-  const auto=n||daily?so+daily*rest:null, ovr=a.ovr!=null&&a.ovr!==""?+a.ovr:null;
-  return {so,n,daily,last,nb,rest,auto,charge:ovr!=null?ovr:(auto!=null?auto:Math.abs(+a.bal||0)),ovr,monthly:daily*30.4}
+  const fixOn=plan().exp.filter(x=>payOf(x).k==="card"&&payOf(x).card===a.id).reduce((s,x)=>s+(+x.a||0),0);
+  const auto=n||daily?so+daily*rest:(fixOn||null), ovr=a.ovr!=null&&a.ovr!==""?+a.ovr:null;
+  return {so,n,daily,last,nb,rest,auto,fixOn,charge:ovr!=null?ovr:(auto!=null?auto:0),ovr,monthly:Math.max(daily*30.4,fixOn)}
 }
+/* how a fixed payment is paid: standing order from the bank, cash, or on a card (then it leaves the bank with that card's charge) */
+function payOf(x){const p=x.pay||"bank";if(p==="cash")return {k:"cash"};if(p==="card"||p.startsWith("card:")){const cards=accounts().filter(a=>accKind(a)==="card");const id=p.slice(5)||(cards[0]&&cards[0].id)||"";return {k:"card",card:cards.some(c=>c.id===id)?id:(cards[0]&&cards[0].id)||""}}return {k:"bank"}}
+function payLabel(x){const p=payOf(x);if(p.k==="cash")return "מזומן";if(p.k==="card"){const a=accounts().find(a=>a.id===p.card);return a?`אשראי – ${a.n}`:"אשראי"}return "הוראת קבע מהבנק"}
+function paySel(x,attr){const cards=accounts().filter(a=>accKind(a)==="card");const cur=payOf(x);const v=cur.k==="card"?"card:"+cur.card:cur.k;
+  return `<select ${attr}><option value="bank"${v==="bank"?" selected":""}>הוראת קבע מהבנק</option><option value="cash"${v==="cash"?" selected":""}>מזומן</option>${cards.map(c=>`<option value="card:${c.id}"${v==="card:"+c.id?" selected":""}>אשראי – ${esc(c.n)}</option>`).join("")}${cards.length?"":`<option value="card"${v==="card"?" selected":""}>אשראי</option>`}</select>`}
+/* was this fixed item already paid / received in the month of date d? (so the forecast does not count it twice) */
+function alreadyDone(x,d,sign){const k=isoD(d).slice(0,7),nm=norm(x.n),A=+x.a||0;
+  return (S.months[k]||[]).some(t=>(sign>0?t.a>0:t.a<0)&&!t.mm&&(t.fx===x.id||((x.c&&t.c===x.c||nm&&norm(t.s).includes(nm))&&Math.abs(Math.abs(t.a)-A)<=A*0.2)))}
 function accTotals(){let bank=0,card=0,saving=0;for(const a of accounts()){const k=accKind(a);if(k==="card")card+=cardInfo(a).charge;else if(k==="saving")saving+=(accBalNow(a)||0);else bank+=(accBalNow(a)||0)}return {bank,card,saving,net:bank+saving-card}}
 /* coverage forecast: today's bank balance, then incomes and payments on their days */
 function cashflow(daysAhead){
@@ -2138,8 +2182,8 @@ function cashflow(daysAhead){
   const today=new Date();today.setHours(0,0,0,0); const end=addDays(today,daysAhead||45);
   const start=banks.reduce((s,a)=>s+accBalNow(a),0); const ev=[], noDay=[];
   const monthly=(day,fn)=>{if(!(+day>=1))return false;for(let m=0;m<3;m++){const base=new Date(today.getFullYear(),today.getMonth()+m,1);const dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();const x=new Date(base.getFullYear(),base.getMonth(),Math.min(+day,dim));if(x>today&&x<=end)fn(x)}return true};
-  for(const x of plan().inc)if(+x.a>0&&!monthly(x.day,d=>ev.push({d,t:x.n,a:+x.a,k:"in"})))noDay.push(x.n);
-  for(const x of plan().exp)if(+x.a>0&&x.pay!=="card"&&!monthly(x.day,d=>ev.push({d,t:x.n,a:-x.a,k:"fix"})))noDay.push(x.n);
+  for(const x of plan().inc)if(+x.a>0&&!monthly(x.day,d=>{if(!alreadyDone(x,d,1))ev.push({d,t:x.n,a:+x.a,k:"in"})}))noDay.push(x.n);
+  for(const x of plan().exp){const pk=payOf(x).k;if(+x.a>0&&pk!=="card"&&!monthly(x.day,d=>{if(!alreadyDone(x,d,-1))ev.push({d,t:x.n+(pk==="cash"?" (מזומן)":""),a:-x.a,k:pk==="cash"?"cash":"fix"})}))noDay.push(x.n)}
   for(const a of accounts().filter(a=>accKind(a)==="card")){if(!a.bill)noDay.push(`יום החיוב של ${a.n}`);const c=cardInfo(a);let nb=c.nb,first=true;
     while(nb<=end){const amt=first?c.charge:c.monthly;if(nb>today&&amt>0.5)ev.push({d:new Date(nb),t:`חיוב ${a.n}`,a:-(first?c.charge:c.monthly),k:"card",est:!first||c.ovr==null});first=false;nb=new Date(nb.getFullYear(),nb.getMonth()+1,nb.getDate())}}
   // everyday spending straight from the bank (not by card, not the fixed payments), as a daily average
@@ -2168,6 +2212,14 @@ function flowChart(F,w){
   return s+`</svg>`;
 }
 function flowVerdict(F){if(!F)return "";return F.neg?`<div class="fv bad"><b>צפוי מינוס של עד ${money(-F.min.b)} ב-${dd(F.min.d)}</b><span>מ-${dd(F.neg)}${F.rec?` עד ${dd(F.rec)}, אז ${(()=>{const e=F.ev.find(e=>e.k==="in"&&e.d>=F.rec);return e?`נכנסת ${esc(e.t)}`:"היתרה חוזרת לפלוס"})()}`:" ועד סוף התקופה"}.</span></div>`:`<div class="fv ok"><b>יש כיסוי בכל התקופה</b><span>הנקודה הנמוכה: ${money(F.min.b)} ב-${dd(F.min.d)}.</span></div>`}
+/* does what was entered for this card match? manual lines vs the charge amount you were told, and the fixed payments set to this card */
+function cardCheck(a,c){const lb=isoD(lastBillDate(a)), tx=allTx().filter(t=>t.acc===a.id&&t.d>lb), man=tx.filter(t=>t.f==="manual"), out=[];
+  if(c.ovr!=null&&tx.length){const diff=c.ovr-c.so;out.push(Math.abs(diff)<1?`<span style="color:var(--pos)">✓ מה שנרשם (${money(c.so)}) מתאים לסכום החיוב</span>`:diff>0?`<span style="color:var(--out)">חסרים ${money(diff)}: נרשמו ${money(c.so)} מתוך חיוב של ${money(c.ovr)}</span>`:`<span style="color:var(--danger)">נרשם ${money(-diff)} יותר מסכום החיוב – אולי משהו נרשם פעמיים או שייך לחיוב הבא</span>`)}
+  const fx=plan().exp.filter(x=>payOf(x).k==="card"&&payOf(x).card===a.id);
+  for(const x of fx){const A=+x.a||0,nm=norm(x.n),hit=tx.find(t=>t.a<0&&(t.fx===x.id||(x.c&&t.c===x.c||nm&&norm(t.s).includes(nm))));
+    out.push(!hit?`<span class="hint">• ${esc(x.n)} (${money(A)}): עוד לא נרשם בחיוב הזה</span>`:Math.abs(-hit.a-A)<=Math.max(1,A*0.05)?`<span style="color:var(--pos)">✓ ${esc(x.n)}: ${money(-hit.a)}, כמו שהוגדר</span>`:`<span style="color:var(--out)">${esc(x.n)}: נרשם ${money(-hit.a)}, הוגדר ${money(A)}</span>`)}
+  if(man.length&&c.ovr==null)out.push(`<span class="hint">נרשמו ידנית ${man.length} חיובים. אם אתם יודעים את סכום החיוב, לחצו "לרשום סכום חיוב ידוע" כדי לבדוק שהכול מתאים.</span>`);
+  return out.length?`<div class="cchk">${out.join("")}</div>`:""}
 let INC_ADD=false, OVR_EDIT=null;
 function renderAccounts(){
   const el=$("accCard"); if(!el)return; const L=accounts(), T=accTotals(), P=plan(), F=cashflow(45);
@@ -2182,7 +2234,8 @@ function renderAccounts(){
     <label class="acf">באיזה יום בחודש יורד החיוב<input type="number" min="1" max="28" class="inp num${a.bill?"":" miss"}" data-acbill="${a.id}" value="${a.bill||""}" placeholder="למשל 10"></label>
     <label class="acf">יורד מחשבון<select data-acfrom="${a.id}"><option value="">—</option>${grp("bank").map(b=>`<option value="${b.id}"${a.from===b.id?" selected":""}>${esc(b.n)}</option>`).join("")}</select></label>
     <div class="acnow"><span class="hint">${a.bill?`יורד ב-${dd(c.nb)}`:"<b style=\"color:var(--out)\">חסר יום חיוב</b> (בינתיים לפי ה-10)"}</span><b class="num" style="color:var(--out)">${money(c.charge)}</b><span class="hint">${c.ovr!=null?"סכום שהוזן ביד":c.n?`${money(c.so)} כבר בקבצים${c.rest&&c.daily?` + כ-${money(c.daily*c.rest)} עד החיוב`:""}`:c.daily?"לפי הקצב הרגיל":"העלו קובץ של הכרטיס"}</span>
-      ${OVR_EDIT===a.id?`<span class="row" style="gap:4px"><input type="text" inputmode="decimal" class="inp num" id="ovrV" value="${c.ovr??""}" placeholder="סכום" style="max-width:100px"><button type="button" class="primary" id="ovrOk">שמירה</button></span>`:`<button type="button" class="linkish hint" data-ovr="${a.id}">${c.ovr!=null?"לחזור לחישוב מהקבצים":"לתקן ביד"}</button>`}</div>${acts(a)}</div>`};
+      ${cardCheck(a,c)}
+      ${OVR_EDIT===a.id?`<span class="row" style="gap:4px"><input type="text" inputmode="decimal" class="inp num" id="ovrV" value="${c.ovr??""}" placeholder="סכום" style="max-width:100px"><button type="button" class="primary" id="ovrOk">שמירה</button></span>`:`<button type="button" class="linkish hint" data-ovr="${a.id}">${c.ovr!=null?"לחזור לחישוב מהקבצים":"לרשום סכום חיוב ידוע"}</button>`}</div>${acts(a)}</div>`};
   const sec=(k,title,rows,note)=>`<div class="acsec"><div class="row" style="justify-content:space-between"><h3>${title}</h3><button type="button" data-acadd="${k}">＋ ${ACC_KINDS[k]}</button></div>${note||""}${rows||`<div class="hint">עוד אין.</div>`}</div>`;
   el.innerHTML=`<div class="card-head"><div><h2>החשבונות שלי</h2><div class="sub">כל חשבון בנק, כרטיס אשראי וחיסכון בנפרד, עם הקבצים שלו. החיובים בכרטיסים מחושבים מהקבצים, והתחזית מראה אם יהיה כיסוי בחשבון.</div></div></div>
     <div class="actot"><div><span class="hint">בבנק היום</span><b class="num">${T.bank<0?"−":""}${money(Math.abs(T.bank))}</b></div><div><span class="hint">חיובי אשראי קרובים</span><b class="num" style="color:var(--out)">−${money(T.card)}</b></div><div><span class="hint">בחיסכון</span><b class="num">${money(T.saving)}</b></div></div>
@@ -2226,15 +2279,15 @@ function renderPlan(){
   const el=$("planCard"); if(!el)return; const P=plan(); const fix=P.exp.reduce((s,x)=>s+(+x.a||0),0); const k=nowKey();
   const paid=x=>{if(!x.c)return 0;let v=0;const nm=norm(x.n);for(const t of (S.months[k]||[]))if(t.a<0&&(norm(t.s).includes(nm)))v-=t.a;return v};
   el.innerHTML=`<div class="card-head"><div><h2>התקציב החודשי</h2><div class="sub">רק התשלומים שהסכום שלהם ידוע וקבוע בכל חודש: שכירות, ארנונה, ועד בית, גן וכדומה.</div></div><button type="button" class="primary" id="paAdd">＋ תשלום קבוע</button></div>
-    <div class="actot"><div><span class="hint">תשלומים קבועים בחודש</span><b class="num">${money(fix)}</b></div><div><span class="hint">מתוכם בכרטיס אשראי</span><b class="num">${money(P.exp.filter(x=>x.pay==="card").reduce((s,x)=>s+(+x.a||0),0))}</b></div><div><span class="hint">בשנה</span><b class="num">${money(fix*12)}</b></div></div>
-    ${PLAN_ADD==="exp"?`<div class="dform" style="margin-bottom:12px"><label>שם התשלום<input type="text" class="inp" id="paN" placeholder="למשל: ועד בית"></label><label>סכום בחודש<input type="text" inputmode="decimal" class="inp num" id="paA"></label><label>יורד ביום<input type="number" min="1" max="31" class="inp num" id="paD" placeholder="למשל 2"></label><label>קטגוריה<select id="paC">${CATS.filter(c=>c.t==="out").map(c=>`<option>${esc(c.n)}</option>`).join("")}</select></label><label>משולם<select id="paP"><option value="bank">מהבנק</option><option value="card">בכרטיס אשראי</option></select></label><div class="full row" style="gap:6px"><button type="button" class="primary" id="paOk">הוספה</button><button type="button" class="ghost" id="paNo">ביטול</button></div></div>`:""}
+    <div class="actot"><div><span class="hint">הכנסות קבועות</span><b class="num" style="color:var(--pos)">${money(P.inc.reduce((s,x)=>s+(+x.a||0),0))}</b></div><div><span class="hint">תשלומים קבועים בחודש</span><b class="num">${money(fix)}</b></div><div><span class="hint">מתוכם באשראי</span><b class="num">${money(P.exp.filter(x=>payOf(x).k==="card").reduce((s,x)=>s+(+x.a||0),0))}</b></div></div>
+    ${PLAN_ADD==="exp"?`<div class="dform" style="margin-bottom:12px"><label>שם התשלום<input type="text" class="inp" id="paN" placeholder="למשל: ועד בית"></label><label>סכום בחודש<input type="text" inputmode="decimal" class="inp num" id="paA"></label><label>באיזה יום בחודש<input type="number" min="1" max="31" class="inp num" id="paD" placeholder="למשל 2"></label><label>קטגוריה<select id="paC">${CATS.filter(c=>c.t==="out").map(c=>`<option>${esc(c.n)}</option>`).join("")}</select></label><label>איך משולם${paySel({},'id="paP"')}</label><div class="full row" style="gap:6px"><button type="button" class="primary" id="paOk">הוספה</button><button type="button" class="ghost" id="paNo">ביטול</button></div></div>`:""}
     <div class="fixlist">${P.exp.map(x=>{const u=usualFor(x.c), pd=paid(x);return `<div class="fixrow"><div class="fixn"><b>${esc(x.n)}</b><span class="hint">${esc(x.c||"")}</span></div>
       <label class="acf">בחודש<input type="text" inputmode="decimal" class="inp num" data-pa="${x.id}" value="${x.a||""}" placeholder="סכום"></label>
-      <label class="acf">יורד ביום<input type="number" min="1" max="31" class="inp num" data-pd="${x.id}" value="${x.day||""}" placeholder="?"></label>
-      <label class="acf">משולם<select data-pp="${x.id}"><option value="bank"${x.pay!=="card"?" selected":""}>מהבנק</option><option value="card"${x.pay==="card"?" selected":""}>בכרטיס</option></select></label>
-      <div class="hint">${u?`בפועל בממוצע: ${money(u)}`:""}${pd?`${u?"<br>":""}החודש יצא: ${money(pd)}`:""}</div>
+      <label class="acf">איך משולם${paySel(x,`data-pp="${x.id}"`)}</label>
+      <label class="acf">${payOf(x).k==="card"?"נרשם בכרטיס ביום":payOf(x).k==="cash"?"משולם ביום":"יורד מהבנק ביום"}<input type="number" min="1" max="31" class="inp num${x.day||payOf(x).k==="card"?"":" miss"}" data-pd="${x.id}" value="${x.day||""}" placeholder="?"></label>
+      <div class="hint">${(()=>{const p=payOf(x);if(p.k==="card"){const a=accounts().find(a=>a.id===p.card);return a?`יורד מהבנק עם חיוב הכרטיס ב-${dd(nextBillDate(a))}`:"הוסיפו כרטיס בעמוד החשבונות"}return ""})()}${u?`<br>בפועל בממוצע: ${money(u)}`:""}${pd?`<br>החודש יצא: ${money(pd)}`:""}</div>
       <button type="button" class="ghost" data-pdel="${x.id}" aria-label="הסרה">✕</button></div>`}).join("")||`<div class="note">עוד אין תשלומים קבועים. לחצו "תשלום קבוע".</div>`}</div>
-    <div class="hint" style="margin-top:10px">הוצאות שמשתנות מחודש לחודש, כמו אוכל ודלק, לא נכנסות לכאן: אותן רואים בתנועות, ואפשר לקבוע להן גבול ב"תקציב ויעדים". היום שבו התשלום יורד משמש לתחזית הכיסוי בחשבון. תשלום בכרטיס כבר נכלל בחיוב של הכרטיס.</div>`;
+    <div class="howbox"><b>איך זה עובד</b><ul><li>כאן רושמים רק את מה שקבוע וידוע: כמה ובאיזה יום. ההכנסות הקבועות נרשמות בעמוד "החשבונות שלי".</li><li><b>הוראת קבע</b> ו<b>מזומן</b> נכנסים לתחזית ביום שרשמתם. <b>אשראי</b> יורד מהבנק בחודש העוקב, ביחד עם חיוב הכרטיס.</li><li>כל השאר, כמו אוכל, דלק וקניות, נכנס מהפירוט של הבנק והאשראי או מ"הוספה ידנית".</li><li><b>בלי כפילויות:</b> כשהתשלום כבר מופיע בפירוט של החודש (אותה קטגוריה או שם, וסכום דומה), התחזית לא מורידה אותו שוב. תשלום באשראי נספר רק בתוך חיוב הכרטיס, ושורת החיוב של הכרטיס בדף הבנק מסווגת כ"חיוב כרטיס אשראי" ולא נספרת כהוצאה.</li></ul></div>`;
   const setX=(id,o)=>{S.settings.plan=Object.assign({},plan(),{exp:plan().exp.map(x=>x.id===id?Object.assign({},x,o):x)});persistSettings();renderPlan();renderHome()};
   el.querySelectorAll("[data-pa]").forEach(i=>i.onchange=()=>setX(i.dataset.pa,{a:Math.abs(num(i.value)||0)}));
   el.querySelectorAll("[data-pd]").forEach(i=>i.onchange=()=>setX(i.dataset.pd,{day:Math.min(31,Math.max(1,parseInt(i.value)||0))||null}));
@@ -2252,6 +2305,7 @@ function renderHome(){
   const m=sums(S.months[nowKey()]||[]);
   const rem=[];
   if(!S.settings.onboarded)rem.push(`<b>ההגדרה הראשונית עוד לא הושלמה.</b> <button type="button" class="linkish" data-go2="wizard">להמשיך בהגדרה</button>`);
+  {const mp=S.settings.migPoalim;if(mp&&mp.ch&&!mp.ack&&!mp.undone)rem.push(`<b>הלוואת בנק הפועלים קיבלה קטגוריה משלה.</b> ב-${mp.ch.length} חודשים הועברו ${money(debts().find(D=>(D.id||D.name)===mp.debt)?.pay||1000)} מ"הוצאות בלתי צפויות" ל"${LOAN_CAT}"${mp.skip&&mp.skip.length?` (ב-${mp.skip.length} חודשים לא נמצא סכום מתאים)`:""}. <button type="button" class="linkish" id="mpOk">הבנתי</button> · <button type="button" class="linkish" id="mpUndo">ביטול השינוי</button>`)}
   if(CF&&CF.neg)rem.push(`<b>צפוי מינוס בחשבון</b> של עד ${money(-CF.min.b)} ב-${dd(CF.min.d)}. <button type="button" class="linkish" data-go2="accounts">לפרטים</button>`);
   if(CF&&CF.noDay.length)rem.push(`כדי לדעת אם יהיה כיסוי, רשמו באיזה יום בחודש: ${CF.noDay.slice(0,4).map(esc).join(", ")}${CF.noDay.length>4?" ועוד":""}. <button type="button" class="linkish" data-go2="accounts">לעדכון</button>`);
   if(!CF&&S.settings.onboarded)rem.push(`רשמו את היתרה בחשבון הבנק כדי לראות תחזית כיסוי. <button type="button" class="linkish" data-go2="accounts">לחשבונות</button>`);
@@ -2261,7 +2315,7 @@ function renderHome(){
   const big=(lbl,v,sub,cls)=>`<div class="hstat ${cls||""}"><span>${lbl}</span><b class="num">${v}</b><small>${sub||""}</small></div>`;
   const sgn=v=>(v<0?"−":"")+money(Math.abs(v));
   el.innerHTML=`<div class="hhero"><div class="hhead"><div><div class="hdate">${hi}</div><h2>${esc(famName()||"הבית שלי")}</h2></div>
-      <div class="row" style="gap:8px"><button type="button" class="hbtn" data-go2="txmonth">תנועות של החודש</button><button type="button" class="hbtn ghosty" data-go2="accounts">החשבונות</button></div></div>
+      <div class="row" style="gap:8px"><button type="button" class="hbtn" data-go2="txmonth">תנועות של החודש</button><button type="button" class="hbtn ghosty" data-go2="accounts">החשבונות</button><button type="button" class="hbtn ghosty" data-go2="wizard" title="פתיחת שאלון ההיכרות מחדש. כל הנתונים הקיימים נשמרים ומופיעים בשאלון">⚙ הגדרה מחדש</button></div></div>
     <div class="hstats">${big("בבנק היום",CF?sgn(CF.start):(A.length?sgn(AT.bank):"—"),AT.card?`ועוד ${money(AT.card)} בחיובי אשראי קרובים`:"")}
       ${big("הנקודה הנמוכה",CF?sgn(CF.min.b):"—",CF?`ב-${dd(CF.min.d)} · ${CF.neg?"צפוי מינוס":"יש כיסוי"}`:"צריך יתרה וימי הכנסה",CF&&CF.neg?"neg":"")}
       ${big(`בסוף ${MONTHS[new Date().getMonth()]}`,CF?sgn(CF.eom):hasPlan?sgn(F.end):"—",CF?"לפי תחזית הכיסוי":hasPlan?"לפי התקציב":"")}</div></div>
@@ -2274,7 +2328,91 @@ function renderHome(){
     <div class="hc" style="margin-top:14px"><b>לתשומת לבכם</b>${rem.length?`<ul class="remlist">${rem.map(r=>`<li>${r}</li>`).join("")}</ul>`:`<div class="hint" style="margin-top:6px">הכול בסדר, אין משהו דחוף.</div>`}</div>
     ${T.aside>0?`<div class="hint" style="margin-top:10px">להפריש החודש לאירועי השנה: <b class="num">${money(T.aside)}</b> · <button type="button" class="linkish" data-go2="annual">לקופות</button></div>`:""}`;
   wireGo2(el);
+  if($("mpOk"))$("mpOk").onclick=()=>{S.settings.migPoalim.ack=true;persistSettings();renderHome()};
+  if($("mpUndo"))$("mpUndo").onclick=undoPoalim;
 }
+
+
+/* ---------- one-time move: Bank Hapoalim loan out of "unexpected expenses" into its own category ---------- */
+const LOAN_CAT="החזרת הלוואה בנק הפועלים";
+function migPoalim(){
+  const st=S.settings.migPoalim; if(st&&st.done)return;
+  const D=debts().find(D=>D.type!=="mortgage"&&/פועלים/.test(D.name||""))||debts().find(D=>D.type!=="mortgage"&&D.mode!=="cat"&&/בלתי צפוי/.test(D.note||""));
+  if(!D)return;
+  const P=Math.abs(+D.pay||1000); const isU=c=>/בלתי.?צפוי/.test(c||"");
+  const from=D.asOf||"0000-00", to=nowKey(); const ks=Object.keys(S.months).filter(k=>k>=from&&k<=to&&(S.months[k]||[]).length).sort();
+  if(!ks.length)return;
+  ensureCat(LOAN_CAT,"out"); const ch=[], keys=[], skip=[];
+  for(const k of ks){const L=S.months[k]; if(L.some(t=>t.c===LOAN_CAT))continue;
+    const U=L.filter(t=>t.a<0&&isU(t.c)); const ex=U.find(t=>Math.abs(Math.abs(t.a)-P)<=P*0.01);
+    if(ex){ch.push({k,t:"re",id:ex.id,c:ex.c});ex.c=LOAN_CAT;keys.push(k);continue}
+    const big=U.filter(t=>-t.a>=P).sort((a,b)=>a.a-b.a)[0];
+    if(big){const nt={id:rid(),d:big.d,s:"החזר הלוואה – בנק הפועלים",a:-P,c:LOAN_CAT,f:big.f||"manual",u:1};if(big.mm)nt.mm=1;
+      ch.push({k,t:"sp",id:big.id,nid:nt.id,a:big.a});big.a=r2(big.a+P);if(Math.abs(big.a)<0.005)L.splice(L.indexOf(big),1);L.push(nt);keys.push(k);continue}
+    skip.push(k)}
+  S.settings.migPoalim={done:todayISO(),debt:D.id||D.name,old:{mode:D.mode,cat:D.cat||"",note:D.note||""},ch,skip,ack:false};
+  D.mode="cat";D.cat=LOAN_CAT;D.pay=P;D.note="ההחזר נרשם בקטגוריה "+LOAN_CAT;
+  const p=plan(); if(!p.exp.some(x=>x.c===LOAN_CAT))S.settings.plan=Object.assign({},p,{exp:p.exp.concat({id:rid(),n:LOAN_CAT,c:LOAN_CAT,a:P,pay:"bank",day:null})});
+  persistSettings(); if(keys.length)persistMonths(keys);
+}
+function undoPoalim(){
+  const st=S.settings.migPoalim; if(!st)return; const keys=new Set();
+  for(const x of st.ch){const L=S.months[x.k]||[];
+    if(x.t==="re"){const t=L.find(t=>t.id===x.id);if(t)t.c=x.c}
+    else{const i=L.findIndex(t=>t.id===x.nid);if(i>=0)L.splice(i,1);const t=L.find(t=>t.id===x.id);if(t)t.a=x.a;else L.push({id:x.id,d:x.k+"-01",s:"הוצאות בלתי צפויות",a:x.a,c:"הוצאות בלתי צפויות",f:"manual",mm:1,u:1})}
+    keys.add(x.k)}
+  const D=debts().find(D=>(D.id||D.name)===st.debt); if(D)Object.assign(D,st.old);
+  const p=plan(); S.settings.plan=Object.assign({},p,{exp:p.exp.filter(x=>x.c!==LOAN_CAT)});
+  S.settings.migPoalim={done:st.done,undone:todayISO()}; persistSettings(); persistMonths([...keys]); render(); toast("השינוי בוטל");
+}
+/* ---------- pension and study funds ---------- */
+const FUND_KINDS={pension:"קרן פנסיה",study:"קרן השתלמות",gemel:"קופת גמל",invg:"גמל להשקעה",ins:"ביטוח מנהלים"};
+const FUND_TRACKS=[["general","מסלול כללי",4.5],["age","מותאם גיל",5],["stocks","מנייתי",7],["sp500","עוקב S&P 500",8],["halacha","הלכתי",5],["bonds","אג\"ח / סולידי",3],["custom","תשואה אחרת שאקבע",null]];
+let FUND_ADD=false;
+function funds(){return Array.isArray(S.settings.funds)?S.settings.funds:[]}
+function fundRate(f){const t=FUND_TRACKS.find(x=>x[0]===f.track)||FUND_TRACKS[0];return t[2]==null?(+f.rate||0):t[2]}
+/* value today: the balance on its date, grown by the track's yearly return, plus the monthly deposits since then, less fees */
+function fundNow(f){const r=Math.pow(1+fundRate(f)/100,1/12)-1, fb=(+f.feeB||0)/100/12, fd=(+f.feeD||0)/100, dep=(+f.dep||0)*(1-fd);
+  let v=+f.bal||0; if(!f.d)return {v,n:0};const a=dOf(f.d),t=new Date();let n=(t.getFullYear()-a.getFullYear())*12+t.getMonth()-a.getMonth();if(t.getDate()<a.getDate())n--;n=Math.max(0,n);
+  for(let i=0;i<n;i++)v=v*(1+r-fb)+dep; return {v,n}}
+function fundAt(f,years){const r=Math.pow(1+fundRate(f)/100,1/12)-1, fb=(+f.feeB||0)/100/12, dep=(+f.dep||0)*(1-(+f.feeD||0)/100);let v=fundNow(f).v;for(let i=0;i<years*12;i++)v=v*(1+r-fb)+dep;return v}
+function renderFunds(host){
+  const L=funds(), pr=prof(), who=[(pr.dad||"").trim()||"אני",(pr.mom||"").trim()||"בן/בת הזוג"];
+  const tot=L.reduce((s,f)=>s+fundNow(f).v,0), dep=L.reduce((s,f)=>s+(+f.dep||0),0), y=new Date().getFullYear();
+  const card=f=>{const N=fundNow(f), R=fundRate(f), liq=f.kind==="study"&&+f.open?(+f.open+6):null, yrs=Math.max(0,(+f.ret||0)-y);
+    return `<div class="fundrow"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><div><input type="text" class="inp" data-fn="${f.id}" value="${esc(f.n)}" style="font-weight:700;max-width:220px"> <span class="pill">${FUND_KINDS[f.kind]||""}</span> <span class="hint">${esc(who[f.who==="2"?1:0])}</span></div>
+        <div style="text-align:left"><span class="hint">שווי משוער היום</span><div class="big num">${money(N.v)}</div></div></div>
+      <div class="dform fundf">
+        <label>סוג<select data-fk="${f.id}">${Object.entries(FUND_KINDS).map(([k,t])=>`<option value="${k}"${f.kind===k?" selected":""}>${t}</option>`).join("")}</select></label>
+        <label>של מי<select data-fw="${f.id}"><option value="1"${f.who!=="2"?" selected":""}>${esc(who[0])}</option><option value="2"${f.who==="2"?" selected":""}>${esc(who[1])}</option></select></label>
+        <label>יתרה לפי הדוח (₪)<input type="text" inputmode="decimal" class="inp num" data-fb="${f.id}" value="${f.bal??""}"></label>
+        <label>נכון לתאריך<input type="date" class="inp" data-fd="${f.id}" value="${esc(f.d||"")}"></label>
+        <label>נכנס כל חודש (₪)<input type="text" inputmode="decimal" class="inp num" data-fdep="${f.id}" value="${f.dep??""}" placeholder="עובד + מעסיק"></label>
+        <label>מסלול השקעה<select data-ft="${f.id}">${FUND_TRACKS.map(([k,t,r])=>`<option value="${k}"${(f.track||"general")===k?" selected":""}>${t}${r!=null?` · כ-${r}% בשנה`:""}</option>`).join("")}</select></label>
+        ${f.track==="custom"?`<label>תשואה שנתית משוערת (%)<input type="text" inputmode="decimal" class="inp num" data-fr="${f.id}" value="${f.rate??""}"></label>`:""}
+        <label>דמי ניהול מההפקדה (%)<input type="text" inputmode="decimal" class="inp num" data-ffd="${f.id}" value="${f.feeD??""}" placeholder="למשל 1.5"></label>
+        <label>דמי ניהול מהצבירה (% בשנה)<input type="text" inputmode="decimal" class="inp num" data-ffb="${f.id}" value="${f.feeB??""}" placeholder="למשל 0.22"></label>
+        ${f.kind==="study"?`<label>נפתחה בשנה<input type="number" class="inp num" data-fo="${f.id}" value="${f.open||""}" placeholder="${y-3}"></label>`:`<label>שנת פרישה משוערת<input type="number" class="inp num" data-fret="${f.id}" value="${f.ret||""}" placeholder="${y+30}"></label>`}
+      </div>
+      <div class="hint">${N.n?`מאז הדוח עברו ${N.n} חודשים: נוספו ההפקדות והתשואה המשוערת של ${R}% בשנה, פחות דמי הניהול.`:`תשואה משוערת ${R}% בשנה, פחות דמי הניהול.`}
+        ${liq?` · ${liq<=y?"<b>הקרן כבר נזילה</b> – אפשר למשוך בלי מס.":`תהיה נזילה בשנת ${liq}, אז שווה בערך <b class="num">${money(fundAt(f,liq-y))}</b>.`}`:""}
+        ${f.kind!=="study"&&yrs?` · בפרישה (${f.ret}) צפוי בערך <b class="num">${money(fundAt(f,yrs))}</b>.`:""}
+        <button type="button" class="linkish" data-fdel="${f.id}" style="color:var(--danger);margin-inline-start:8px">מחיקה</button></div></div>`};
+  const box=document.createElement("div"); box.className="fundsbox";
+  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:22px"><div><h3 style="font-size:19px">פנסיה וקרנות השתלמות</h3><div class="hint">מוסיפים כל קרן לפי הדוח השנתי או הרבעוני: היתרה, כמה נכנס כל חודש, דמי הניהול והמסלול. השווי מתעדכן לבד בהערכה לפי התשואה הממוצעת של המסלול.</div></div><button type="button" class="primary" id="fAdd">＋ קרן</button></div>
+    ${L.length?`<div class="actot" style="margin:12px 0"><div><span class="hint">שווי משוער של כל הקרנות</span><b class="num">${money(tot)}</b></div><div><span class="hint">נכנס בכל חודש</span><b class="num">${money(dep)}</b></div><div><span class="hint">בשנה</span><b class="num">${money(dep*12)}</b></div></div>`:""}
+    ${L.map(card).join("")||`<div class="note" style="margin-top:10px">עוד לא נוספו קרנות. לחצו "קרן" והזינו את הנתונים מהדוח האחרון שקיבלתם.</div>`}
+    <div class="hint" style="margin-top:8px">התשואות הן ממוצע ארוך טווח משוער לכל סוג מסלול, ולא הבטחה: בפועל יש שנים טובות ושנים של ירידות. כדאי לעדכן את היתרה פעם ברבעון לפי הדוח.</div>`;
+  host.appendChild(box);
+  const save=L2=>{S.settings.funds=L2;persistSettings();renderInvest()}, upd=(id,o)=>save(funds().map(f=>f.id===id?Object.assign({},f,o):f));
+  $("fAdd").onclick=()=>save(funds().concat({id:rid(),n:"קרן חדשה",kind:"pension",who:"1",bal:null,d:todayISO(),dep:null,track:"general"}));
+  const bind=(attr,key,fn)=>box.querySelectorAll(`[data-${attr}]`).forEach(e=>e.onchange=()=>upd(e.dataset[attr],{[key]:fn?fn(e.value):e.value}));
+  const N=v=>{const x=num(v);return x==null?null:Math.abs(x)};
+  bind("fn","n",v=>v.trim().slice(0,40)||"קרן");bind("fk","kind");bind("fw","who");bind("fb","bal",N);bind("fd","d");bind("fdep","dep",N);bind("ft","track");bind("fr","rate",N);bind("ffd","feeD",N);bind("ffb","feeB",N);bind("fo","open",v=>parseInt(v)||null);bind("fret","ret",v=>parseInt(v)||null);
+  box.querySelectorAll("[data-fdel]").forEach(b=>b.onclick=()=>{if(b.dataset.c){save(funds().filter(f=>f.id!==b.dataset.fdel))}else{b.dataset.c=1;b.textContent="ללחוץ שוב למחיקה"}});
+}
+const _renderInvest0=renderInvest;
+renderInvest=function(){_renderInvest0();const el=$("investCard");if(el)renderFunds(el)};
 
 function catOptions(sel){return CATS.map(c=>`<option${c.n===sel?" selected":""}>${esc(c.n)}</option>`).join("")}
 function renderTx(){
@@ -3286,6 +3424,7 @@ function renderManual(){
       <label>סכום (₪)<input type="text" inputmode="decimal" class="inp num" id="oneAmt" value="${esc(o.amt)}" placeholder="0"></label>
       <label>קטגוריה<select id="oneCat">${opts.map(c=>`<option${c===o.cat?" selected":""}>${esc(c)}</option>`).join("")}<option value="__new"${o.cat==="__new"?" selected":""}>＋ קטגוריה חדשה…</option></select></label>
       <label class="full" id="oneNewWrap"${o.cat==="__new"?"":" hidden"}>שם הקטגוריה החדשה<input type="text" class="inp" id="oneNew" value="${esc(o.newCat||"")}"></label>
+      <label>שולם מ / נכנס ל<select id="oneAcc"><option value="">לא משויך</option>${accounts().map(a=>`<option value="${a.id}"${o.acc===a.id?" selected":""}>${esc(a.n)}</option>`).join("")}<option value="cash"${o.acc==="cash"?" selected":""}>מזומן</option></select>${(()=>{const a=accounts().find(x=>x.id===o.acc);if(!a||accKind(a)!=="card")return "";let nb=nextBillDate(a);const d=parseDate(o.d)?dOf(o.d):new Date();while(nb<=d)nb=new Date(nb.getFullYear(),nb.getMonth()+1,nb.getDate());const l=new Date(nb.getFullYear(),nb.getMonth()-1,nb.getDate());if(d<=l)nb=l;return `<small class="hint">ייכלל בחיוב של ${esc(a.n)} ב-${dd(nb)}</small>`})()}</label>
       <label class="full">תיאור (לא חובה)<input type="text" class="inp" id="oneDesc" value="${esc(o.desc)}" placeholder="למשל: תיקון מזגן"></label>
     </div><div class="hint" id="oneErr"></div>
     <div class="row"><button class="primary" type="button" id="oneSave">שמירה</button><button type="button" id="manCancel">ביטול</button></div>`;
@@ -3305,9 +3444,10 @@ function renderManual(){
     $("fillMaaser").onclick=()=>{const t=manTotals();const v=Math.round(t.i*maaserPct()/100);if(!v)return;const cur=MAN.v.out.get("מעשר")||0;MAN.v.out.set("מעשר",v);if(!usedCats("out").includes("מעשר")&&!MAN.extra.out.includes("מעשר"))MAN.extra.out.push("מעשר");renderManual();toast(cur?"סכום המעשר עודכן":"נוסף מעשר "+money(v))};
     $("manSave").onclick=saveManualMonth;
   } else {
-    const o=MAN.one; const sync=()=>{o.d=$("oneD").value;o.amt=$("oneAmt").value;o.desc=$("oneDesc").value;o.newCat=$("oneNew").value};
+    const o=MAN.one; const sync=()=>{o.d=$("oneD").value;o.amt=$("oneAmt").value;o.desc=$("oneDesc").value;o.newCat=$("oneNew").value;o.acc=$("oneAcc").value};
     $("oneType").querySelectorAll("button").forEach(b=>b.onclick=()=>{sync();o.type=b.dataset.v;o.cat="";renderManual()});
     $("oneCat").onchange=()=>{sync();o.cat=$("oneCat").value;renderManual()};
+    $("oneAcc").onchange=$("oneD").onchange=()=>{sync();renderManual()};
     $("oneSave").onclick=()=>{sync();saveManualOne()};
   }
 }
@@ -3329,7 +3469,7 @@ function saveManualOne(){
   if(!cat){err.textContent="רשמו שם לקטגוריה החדשה.";return}
   ensureCat(cat,o.type);
   const a=o.type==="in"?Math.abs(v):-Math.abs(v);
-  const keys=addTx([{id:rid(),d:o.d,s:(o.desc||"").trim().slice(0,200)||cat,a:r2(a),c:cat,f:"manual",u:1}]); normalizeFixed(keys);
+  const nt={id:rid(),d:o.d,s:(o.desc||"").trim().slice(0,200)||cat,a:r2(a),c:cat,f:"manual",u:1};if(o.acc)nt.acc=o.acc;const keys=addTx([nt]); normalizeFixed(keys);
   S.year=+o.d.slice(0,4); S.month=+o.d.slice(5,7)-1; MAN=null; renderManual(); render(); toast("התנועה נשמרה");
   persistMonths(keys); persistSettings();
 }
