@@ -481,6 +481,8 @@ button.primary:hover{filter:brightness(1.06)}
 .rhow{margin-top:6px}.rhow summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600}.rhow ul{list-style:none;margin:6px 0 0;padding:8px 10px;background:var(--surface-2);border-radius:12px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--ink2)}.rhow li{display:flex;gap:8px;align-items:flex-start}.rhow li i{font-style:normal;font-weight:700;min-width:14px}.rhow li.y i{color:var(--pos)}.rhow li.n i{color:var(--danger)}.rhow li.i i{color:var(--muted)}
 .fundrow{background:var(--surface-2);border-radius:16px;padding:14px 16px;margin-top:10px;display:flex;flex-direction:column;gap:8px}.fundf{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:0}
 .cchk{display:flex;flex-direction:column;gap:3px;font-size:13px;margin-top:4px;padding:6px 8px;background:var(--surface);border-radius:10px}
+.fpath{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:14px}.fpath li{display:grid;grid-template-columns:56px minmax(0,1fr) 100px 110px;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--surface)}.fpath li.fph{background:none;color:var(--muted);font-size:12.5px;padding:0 8px}.fpath .fpa{text-align:left}.fpath .fpb{text-align:left;font-weight:700}.fpath li.in .fpa{color:var(--pos)}.fpb.neg{color:var(--danger)}.fpb.pos{color:var(--pos)}.fpath li.in{box-shadow:inset -3px 0 0 var(--pos)}.fpath li.out{box-shadow:inset -3px 0 0 var(--danger)}@media (max-width:600px){.fpath li{grid-template-columns:44px minmax(0,1fr) 80px 86px;font-size:13px}}
+.incrow{border-bottom:1px solid var(--line2);padding:6px 0}.incrow .prow{border:none;padding:2px 0}.incinfo{font-size:12.5px}.incinfo select{font-size:12.5px;padding:2px 6px;min-height:0}
 .howbox{margin-top:14px;background:var(--accent-soft);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--ink2)}.howbox ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}.howbox b{color:var(--ink)}
 .fixrow{border:none;background:var(--surface-2);grid-template-columns:minmax(130px,1.2fr) minmax(90px,110px) minmax(150px,190px) minmax(90px,110px) minmax(0,1fr) auto}
 @media (max-width:760px){.fixrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fixrow .fixn{grid-column:1/-1}}
@@ -1143,9 +1145,10 @@ function renderModal(){
     const pill=n===0?`<span class="pill warn">לא נמצאו תנועות</span>`:(p.ai?`<span class="pill ok">נקרא בקריאה חכמה · ${n} תנועות</span>`:(p.kind==="matrix"?`<span class="pill ok">דוח חודשי לפי קטגוריות · ${n} סכומים</span>`:p.kind==="pdf"?`<span class="pill warn">קריאה בסיסית · ${n} תנועות · כדאי לבדוק</span>`:`<span class="pill ok">${n} תנועות</span>`));
     const ov=[...new Set(p.cands.map(c=>c.d.slice(0,7)))].filter(k=>S.months[k]&&S.months[k].length).sort();
     if(p.replace===undefined)p.replace=true;
-    const ovM=ov.filter(k=>S.months[k].some(isManualTx)); if(p.man===undefined)p.man="skip";
-    const manBox=ovM.length?`<div class="banner" style="flex-direction:column;align-items:flex-start;gap:6px"><span><b>ב-${ovM.length} חודשים כבר רשמת נתונים ידנית</b> (${esc(mLabel(ovM[0]))}${ovM.length>1?" עד "+esc(mLabel(ovM[ovM.length-1])):""}). הרישום הידני כולל כבר את כל ההוצאות של החודש, ולכן אם מוסיפים עליו את הפירוט, הכול ייספר פעמיים.</span>
-      <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="skip"${p.man==="skip"?" checked":""}> לייבא רק את החודשים שאין בהם רישום ידני (מומלץ)</label>
+    const ovM=ov.filter(k=>S.months[k].some(isManualTx)); if(p.man===undefined)p.man="merge";
+    const manBox=ovM.length?`<div class="banner" style="flex-direction:column;align-items:flex-start;gap:6px"><span><b>ב-${ovM.length} חודשים כבר רשמת נתונים ידנית</b> (${esc(mLabel(ovM[0]))}${ovM.length>1?" עד "+esc(mLabel(ovM[ovM.length-1])):""}). כדי שלא ייספר פעמיים, בוחרים מה לעשות:</span>
+      <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="merge"${p.man==="merge"?" checked":""}> לשלב (מומלץ): כל שורה מהקובץ יורדת מהסכום שרשמת ידנית באותה קטגוריה, וכך שום דבר לא נספר פעמיים. מה שרשמת ידנית על אותו כרטיס מוחלף בשורה מהקובץ.</label>
+      <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="skip"${p.man==="skip"?" checked":""}> לייבא רק את החודשים שאין בהם רישום ידני</label>
       <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="replace"${p.man==="replace"?" checked":""}> להחליף את הרישום הידני בחודשים האלה בפירוט <span class="hint">(כדאי רק כשמעלים גם את הבנק וגם את כל הכרטיסים של החודשים האלה. מזומן שרשמת עם "שולם מ: מזומן" נשאר)</span></label>
       <label class="row" style="gap:8px"><input type="radio" name="man${i}" data-man="${i}" value="both"${p.man==="both"?" checked":""}> להשאיר את שניהם</label></div>`:"";
     const ovO=ov.filter(k=>S.months[k].some(t=>!isManualTx(t)&&(!p.acc||t.acc===p.acc)));
@@ -1208,7 +1211,7 @@ async function commitImport(){
     for(const k of new Set(p.cands.map(c=>c.d.slice(0,7)))){ if(S.months[k]&&S.months[k].length){const b=S.months[k].length;S.months[k]=p.acc?S.months[k].filter(t=>t.acc!==p.acc):[];if(S.months[k].length!==b)keys.push(k)} } }
   if(keys.length)recountImports();
   const existing=new Set(allTx().map(t=>t.d+"|"+Math.round(t.a*100)+"|"+norm(t.s)));
-  let added=0,skipped=0;
+  let added=0,skipped=0,replacedM=0,mergedA=0;
   for(const p of pending){
     if(p.status!=="ready"||!p.cands.length)continue;
     const fid=rid(); const list=[];
@@ -1218,7 +1221,12 @@ async function commitImport(){
       if(existing.has(key)){skipped++;continue}
       let cat=categorize(c.s,a);
       let own=0; if(c.cat&&c.cat.length<=40){ensureCat(c.cat,a>0?"in":"out");cat=c.cat;own=1}
-      const tx={id:rid(),d:c.d,s:c.s.slice(0,200),a,c:cat,f:fid}; if(own)tx.u=1; if(p.acc)tx.acc=p.acc; list.push(tx);
+      const tx={id:rid(),d:c.d,s:c.s.slice(0,200),a,c:cat,f:fid}; if(own)tx.u=1; if(p.acc)tx.acc=p.acc;
+      if(p.acc){const t0=dOf(c.d);for(const k of [isoD(addDays(t0,-7)).slice(0,7),c.d.slice(0,7)]){const L=S.months[k]||[];const j=L.findIndex(t=>t.f==="manual"&&!t.mm&&t.acc===p.acc&&Math.abs(t.a-a)<0.5&&Math.abs(dOf(t.d)-t0)<=7*864e5);
+        if(j>=0){if(L[j].c&&L[j].u)tx.c=L[j].c;L.splice(j,1);keys.push(k);replacedM++;break}}}
+      if(p.man==="merge"){const L=S.months[c.d.slice(0,7)]||[];for(const m of L){if(!m.mm||m.c!==tx.c||Math.sign(m.a)!==Math.sign(a))continue;const r=Math.min(Math.abs(m.a),Math.abs(a));m.a=r2(m.a-Math.sign(m.a)*r);keys.push(c.d.slice(0,7));mergedA+=r;break}
+        const k0=c.d.slice(0,7);if(S.months[k0])S.months[k0]=S.months[k0].filter(m=>!(m.mm&&Math.abs(m.a)<0.005))}
+      list.push(tx);
     }
     if(!list.length)continue;
     keys.push(...addTx(list)); added+=list.length;
@@ -1230,7 +1238,7 @@ async function commitImport(){
     const ys=[...new Set(keys.map(k=>+k.slice(0,4)))].sort(); S.year=ys[ys.length-1]; S.month=null;
   }
   render();
-  toast((added?`נשמרו ${added} תנועות`+(skipped?` · ${skipped} כפולות דולגו`:""):(skipped?"כל התנועות כבר קיימות":"לא נשמרו תנועות"))+(skippedM.size?` · ${skippedM.size} חודשים עם רישום ידני דולגו`:""));
+  toast((added?`נשמרו ${added} תנועות`+(skipped?` · ${skipped} כפולות דולגו`:""):(skipped?"כל התנועות כבר קיימות":"לא נשמרו תנועות"))+(skippedM.size?` · ${skippedM.size} חודשים עם רישום ידני דולגו`:"")+(replacedM?` · ${replacedM} חיובים שרשמת ידנית הוחלפו בשורה מהקובץ`:"")+(mergedA?` · ${money(mergedA)} ירדו מהסכומים שרשמת ידנית`:""));
   persistSettings(); await persistMonths(keys);
 }
 
@@ -1755,7 +1763,7 @@ function usualFor(cat){if(!cat)return 0;const ks=activeKeys().filter(k=>k<nowKey
 function monthsUntil(m){const now=new Date();const cm=now.getMonth()+1;let d=m-cm;if(d<0)d+=12;return d} // 0 = this month
 function annSaved(a){return (a.dep||[]).reduce((s,d)=>s+(+d.a||0),0)}
 function annPerMonth(a){const left=Math.max(0,(+a.a||0)-annSaved(a));const n=monthsUntil(+a.m||1);return n<=0?left:left/(n)}
-function planTotals(){const P=plan();const inc=P.inc.reduce((s,x)=>s+(+x.a||0),0), fix=P.exp.reduce((s,x)=>s+(+x.a||0),0), aside=annuals().reduce((s,a)=>s+annPerMonth(a),0);return {inc,fix,aside,left:inc-fix-aside}}
+function planTotals(){const P=plan();const inc=P.inc.reduce((s,x)=>s+incBase(x),0), fix=P.exp.reduce((s,x)=>s+(+x.a||0),0), aside=annuals().reduce((s,a)=>s+annPerMonth(a),0);return {inc,fix,aside,left:inc-fix-aside}}
 function debtTotals(){let loans=0,mort=0,next=null;for(const D of debts()){let c;try{c=debtCalc(D)}catch(e){continue}if(D.type==="mortgage")mort+=c.bal;else{loans+=c.bal;if(c.endKey&&c.bal>0&&(!next||c.endKey<next.k))next={k:c.endKey,n:D.name,p:c.P}}}return {loans,mort,next}}
 function kLabel(k){return k?MONTHS[+k.slice(5,7)-1]+" "+k.slice(0,4):""}
 function monthForecast(){ // day-to-day money for the current month: planned left over vs what is spent outside the fixed items
@@ -2160,11 +2168,13 @@ function cardInfo(a){
   const lb=isoD(lastBillDate(a)), nb=nextBillDate(a), tx=allTx().filter(t=>t.acc===a.id);
   let so=0,n=0;for(const t of tx)if(t.d>lb){so-=t.a;n++}
   const last=tx.reduce((m,t)=>t.d>m?t.d:m,"");
-  let daily=0;if(last){const from=isoD(addDays(dOf(last),-90));let s=0;for(const t of tx)if(t.d>from&&t.d<=last&&t.a<0)s-=t.a;daily=s/90}
+  // fixed payments set to this card: counted once – from the card lines if they are already there, otherwise from what was set
+  const fx=plan().exp.filter(x=>payOf(x).k==="card"&&payOf(x).card===a.id), isFx=t=>t.a<0&&fx.some(x=>fxMatch(x,t));
+  let daily=0;if(last){const from=isoD(addDays(dOf(last),-90));let s=0;for(const t of tx)if(t.d>from&&t.d<=last&&t.a<0&&!isFx(t))s-=t.a;daily=s/90}
   const upto=last&&last>lb?dOf(last):dOf(lb), rest=Math.max(0,Math.round((nb-upto)/864e5));
-  const fixOn=plan().exp.filter(x=>payOf(x).k==="card"&&payOf(x).card===a.id).reduce((s,x)=>s+(+x.a||0),0);
-  const auto=n||daily?so+daily*rest:(fixOn||null), ovr=a.ovr!=null&&a.ovr!==""?+a.ovr:null;
-  return {so,n,daily,last,nb,rest,auto,fixOn,charge:ovr!=null?ovr:(auto!=null?auto:0),ovr,monthly:Math.max(daily*30.4,fixOn)}
+  const fixOn=fx.reduce((s,x)=>s+(+x.a||0),0), cyc=tx.filter(t=>t.d>lb), miss=fx.filter(x=>!cyc.some(t=>t.a<0&&fxMatch(x,t))), missA=miss.reduce((s,x)=>s+(+x.a||0),0);
+  const auto=n||daily||fx.length?so+daily*rest+missA:null, ovr=a.ovr!=null&&a.ovr!==""?+a.ovr:null;
+  return {so,n,daily,last,nb,rest,auto,fixOn,miss,missA,charge:ovr!=null?ovr:(auto!=null?auto:0),ovr,monthly:daily*30.4+fixOn}
 }
 /* how a fixed payment is paid: standing order from the bank, cash, or on a card (then it leaves the bank with that card's charge) */
 function payOf(x){const p=x.pay||"bank";if(p==="cash")return {k:"cash"};if(p==="card"||p.startsWith("card:")){const cards=accounts().filter(a=>accKind(a)==="card");const id=p.slice(5)||(cards[0]&&cards[0].id)||"";return {k:"card",card:cards.some(c=>c.id===id)?id:(cards[0]&&cards[0].id)||""}}return {k:"bank"}}
@@ -2172,8 +2182,19 @@ function payLabel(x){const p=payOf(x);if(p.k==="cash")return "מזומן";if(p.k
 function paySel(x,attr){const cards=accounts().filter(a=>accKind(a)==="card");const cur=payOf(x);const v=cur.k==="card"?"card:"+cur.card:cur.k;
   return `<select ${attr}><option value="bank"${v==="bank"?" selected":""}>הוראת קבע מהבנק</option><option value="cash"${v==="cash"?" selected":""}>מזומן</option>${cards.map(c=>`<option value="card:${c.id}"${v==="card:"+c.id?" selected":""}>אשראי – ${esc(c.n)}</option>`).join("")}${cards.length?"":`<option value="card"${v==="card"?" selected":""}>אשראי</option>`}</select>`}
 /* was this fixed item already paid / received in the month of date d? (so the forecast does not count it twice) */
-function alreadyDone(x,d,sign){const k=isoD(d).slice(0,7),nm=norm(x.n),A=+x.a||0;
-  return (S.months[k]||[]).some(t=>(sign>0?t.a>0:t.a<0)&&!t.mm&&(t.fx===x.id||((x.c&&t.c===x.c||nm&&norm(t.s).includes(nm))&&Math.abs(Math.abs(t.a)-A)<=A*0.2)))}
+function fxMatch(x,t){const nm=norm(x.n),A=+x.a||0;return t.fx===x.id||((x.c&&t.c===x.c||nm&&norm(t.s).includes(nm))&&Math.abs(Math.abs(t.a)-A)<=Math.max(2,A*0.2))}
+/* a monthly total typed by category (manual month entry) that already covers the fixed payment also counts as paid */
+function alreadyDone(x,d,sign){const k=isoD(d).slice(0,7),A=+x.a||0,L=(S.months[k]||[]).filter(t=>sign>0?t.a>0:t.a<0);
+  if(L.some(t=>!t.mm&&fxMatch(x,t)))return true;
+  const mm=L.filter(t=>t.mm&&x.c&&t.c===x.c).reduce((s,t)=>s+Math.abs(t.a),0); return mm>=A*0.8}
+/* incomes: a set amount, or an estimate from the average of past months; what already came in this month is taken off */
+function incCat(x){if(x.c)return x.c;const n=norm(x.n);const ins=CATS.filter(c=>c.t==="in").map(c=>c.n);
+  const hit=ins.find(c=>n.includes(norm(c)))||(/משכורת|שכר/.test(n)?ins.find(c=>/משכורת/.test(c)):/עסק/.test(n)?ins.find(c=>/עסק/.test(c)):/קצב|ביטוח לאומי/.test(n)?ins.find(c=>/קצב|לאומי/.test(c)):null);return hit||""}
+function incMatch(x,t){if(t.a<=0||isExcl(t.c))return false;const c=incCat(x);if(c)return t.c===c;const nm=norm(x.n);return nm&&norm(t.s).includes(nm)}
+function incGot(x,k){return (S.months[k]||[]).filter(t=>incMatch(x,t)).reduce((s,t)=>s+t.a,0)}
+function incAvg(x){const now=nowKey();const ks=Object.keys(S.months).filter(k=>k<now&&(S.months[k]||[]).some(t=>t.a>0&&!isExcl(t.c))).sort().slice(-6);
+  if(!ks.length)return {v:0,n:0};return {v:ks.reduce((s,k)=>s+incGot(x,k),0)/ks.length,n:ks.length}}
+function incBase(x){return x.est?incAvg(x).v:(+x.a||0)}
 function accTotals(){let bank=0,card=0,saving=0;for(const a of accounts()){const k=accKind(a);if(k==="card")card+=cardInfo(a).charge;else if(k==="saving")saving+=(accBalNow(a)||0);else bank+=(accBalNow(a)||0)}return {bank,card,saving,net:bank+saving-card}}
 /* coverage forecast: today's bank balance, then incomes and payments on their days */
 function cashflow(daysAhead){
@@ -2182,7 +2203,7 @@ function cashflow(daysAhead){
   const today=new Date();today.setHours(0,0,0,0); const end=addDays(today,daysAhead||45);
   const start=banks.reduce((s,a)=>s+accBalNow(a),0); const ev=[], noDay=[];
   const monthly=(day,fn)=>{if(!(+day>=1))return false;for(let m=0;m<3;m++){const base=new Date(today.getFullYear(),today.getMonth()+m,1);const dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();const x=new Date(base.getFullYear(),base.getMonth(),Math.min(+day,dim));if(x>today&&x<=end)fn(x)}return true};
-  for(const x of plan().inc)if(+x.a>0&&!monthly(x.day,d=>{if(!alreadyDone(x,d,1))ev.push({d,t:x.n,a:+x.a,k:"in"})}))noDay.push(x.n);
+  for(const x of plan().inc){const base=incBase(x);if(base>0&&!monthly(x.day,d=>{const got=incGot(x,isoD(d).slice(0,7)),left=base-got;if(left>0.5)ev.push({d,t:x.n+(got>0.5?` (נותרו מתוך ${money(base)})`:""),a:left,k:"in",est:!!x.est})}))noDay.push(x.n)}
   for(const x of plan().exp){const pk=payOf(x).k;if(+x.a>0&&pk!=="card"&&!monthly(x.day,d=>{if(!alreadyDone(x,d,-1))ev.push({d,t:x.n+(pk==="cash"?" (מזומן)":""),a:-x.a,k:pk==="cash"?"cash":"fix"})}))noDay.push(x.n)}
   for(const a of accounts().filter(a=>accKind(a)==="card")){if(!a.bill)noDay.push(`יום החיוב של ${a.n}`);const c=cardInfo(a);let nb=c.nb,first=true;
     while(nb<=end){const amt=first?c.charge:c.monthly;if(nb>today&&amt>0.5)ev.push({d:new Date(nb),t:`חיוב ${a.n}`,a:-(first?c.charge:c.monthly),k:"card",est:!first||c.ovr==null});first=false;nb=new Date(nb.getFullYear(),nb.getMonth()+1,nb.getDate())}}
@@ -2211,7 +2232,14 @@ function flowChart(F,w){
   for(const i of [0,Math.round(N/3),Math.round(2*N/3),N])s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--muted)">${dd(F.pts[i].d)}</text>`;
   return s+`</svg>`;
 }
-function flowVerdict(F){if(!F)return "";return F.neg?`<div class="fv bad"><b>צפוי מינוס של עד ${money(-F.min.b)} ב-${dd(F.min.d)}</b><span>מ-${dd(F.neg)}${F.rec?` עד ${dd(F.rec)}, אז ${(()=>{const e=F.ev.find(e=>e.k==="in"&&e.d>=F.rec);return e?`נכנסת ${esc(e.t)}`:"היתרה חוזרת לפלוס"})()}`:" ועד סוף התקופה"}.</span></div>`:`<div class="fv ok"><b>יש כיסוי בכל התקופה</b><span>הנקודה הנמוכה: ${money(F.min.b)} ב-${dd(F.min.d)}.</span></div>`}
+function flowPath(F){ // from the first day in minus: every income and charge that follows, and the balance after it, until back in plus
+  const from=addDays(F.neg,-1), L=F.ev.filter(e=>e.d>=from&&(!F.rec||e.d<=F.rec)); if(!L.length)return "";
+  const sg=v=>(v<0?"−":"")+money(Math.abs(v)), dayB=d=>{const p=F.pts.find(p=>+p.d===+d);return p?p.b:null};
+  const rows=[], seen=new Set();
+  for(const e of L){const k=+e.d;rows.push(`<li class="${e.a>0?"in":"out"}"><span class="num fpd">${dd(e.d)}</span><span class="fpt">${esc(e.t)}</span><span class="num fpa">${e.a>0?"+":"−"}${money(Math.abs(e.a))}</span><span class="num fpb ${e.after<0?"neg":"pos"}">${sg(e.after)}</span></li>`)}
+  if(F.rec&&!L.some(e=>+e.d===+F.rec))rows.push(`<li class="in"><span class="num fpd">${dd(F.rec)}</span><span class="fpt">היתרה חוזרת לפלוס</span><span></span><span class="num fpb pos">${sg(dayB(F.rec))}</span></li>`);
+  return `<ol class="fpath"><li class="fph"><span>תאריך</span><span>מה קורה</span><span>סכום</span><span>יתרה אחרי</span></li>${rows.join("")}</ol>${F.rec?"":`<div class="hint">גם בסוף התקופה (${dd(F.end)}) היתרה עדיין במינוס: ${sg(F.pts[F.pts.length-1].b)}.</div>`}`}
+function flowVerdict(F){if(!F)return "";return F.neg?`<div class="fv bad"><b>צפוי מינוס של עד ${money(-F.min.b)} ב-${dd(F.min.d)}</b><span>${F.rec?`המינוס מתחיל ב-${dd(F.neg)} ונסגר ב-${dd(F.rec)}. כך הוא יורד עם כל הכנסה שנכנסת:`:`המינוס מתחיל ב-${dd(F.neg)}. כך הוא משתנה עם כל הכנסה וחיוב:`}</span>${flowPath(F)}</div>`:`<div class="fv ok"><b>יש כיסוי בכל התקופה</b><span>הנקודה הנמוכה: ${money(F.min.b)} ב-${dd(F.min.d)}.</span></div>`}
 /* does what was entered for this card match? manual lines vs the charge amount you were told, and the fixed payments set to this card */
 function cardCheck(a,c){const lb=isoD(lastBillDate(a)), tx=allTx().filter(t=>t.acc===a.id&&t.d>lb), man=tx.filter(t=>t.f==="manual"), out=[];
   if(c.ovr!=null&&tx.length){const diff=c.ovr-c.so;out.push(Math.abs(diff)<1?`<span style="color:var(--pos)">✓ מה שנרשם (${money(c.so)}) מתאים לסכום החיוב</span>`:diff>0?`<span style="color:var(--out)">חסרים ${money(diff)}: נרשמו ${money(c.so)} מתוך חיוב של ${money(c.ovr)}</span>`:`<span style="color:var(--danger)">נרשם ${money(-diff)} יותר מסכום החיוב – אולי משהו נרשם פעמיים או שייך לחיוב הבא</span>`)}
@@ -2233,7 +2261,7 @@ function renderAccounts(){
   const cardRow=a=>{const c=cardInfo(a);return `<div class="acrow"><div class="acmain"><input type="text" class="inp" data-acn="${a.id}" value="${esc(a.n)}">${stat(a)}</div>
     <label class="acf">באיזה יום בחודש יורד החיוב<input type="number" min="1" max="28" class="inp num${a.bill?"":" miss"}" data-acbill="${a.id}" value="${a.bill||""}" placeholder="למשל 10"></label>
     <label class="acf">יורד מחשבון<select data-acfrom="${a.id}"><option value="">—</option>${grp("bank").map(b=>`<option value="${b.id}"${a.from===b.id?" selected":""}>${esc(b.n)}</option>`).join("")}</select></label>
-    <div class="acnow"><span class="hint">${a.bill?`יורד ב-${dd(c.nb)}`:"<b style=\"color:var(--out)\">חסר יום חיוב</b> (בינתיים לפי ה-10)"}</span><b class="num" style="color:var(--out)">${money(c.charge)}</b><span class="hint">${c.ovr!=null?"סכום שהוזן ביד":c.n?`${money(c.so)} כבר בקבצים${c.rest&&c.daily?` + כ-${money(c.daily*c.rest)} עד החיוב`:""}`:c.daily?"לפי הקצב הרגיל":"העלו קובץ של הכרטיס"}</span>
+    <div class="acnow"><span class="hint">${a.bill?`יורד ב-${dd(c.nb)}`:"<b style=\"color:var(--out)\">חסר יום חיוב</b> (בינתיים לפי ה-10)"}</span><b class="num" style="color:var(--out)">${money(c.charge)}</b><span class="hint">${c.ovr!=null?"סכום חיוב שרשמת":(c.n?`${money(c.so)} כבר נרשם`:"")+(c.rest&&c.daily?` + כ-${money(c.daily*c.rest)} עד החיוב`:"")+(c.missA?` + ${money(c.missA)} קבועים שעוד לא הופיעו (${c.miss.map(x=>esc(x.n)).join(", ")})`:"")||"העלו קובץ של הכרטיס או רשמו ידנית"}</span>
       ${cardCheck(a,c)}
       ${OVR_EDIT===a.id?`<span class="row" style="gap:4px"><input type="text" inputmode="decimal" class="inp num" id="ovrV" value="${c.ovr??""}" placeholder="סכום" style="max-width:100px"><button type="button" class="primary" id="ovrOk">שמירה</button></span>`:`<button type="button" class="linkish hint" data-ovr="${a.id}">${c.ovr!=null?"לחזור לחישוב מהקבצים":"לרשום סכום חיוב ידוע"}</button>`}</div>${acts(a)}</div>`};
   const sec=(k,title,rows,note)=>`<div class="acsec"><div class="row" style="justify-content:space-between"><h3>${title}</h3><button type="button" data-acadd="${k}">＋ ${ACC_KINDS[k]}</button></div>${note||""}${rows||`<div class="hint">עוד אין.</div>`}</div>`;
@@ -2248,10 +2276,16 @@ function renderAccounts(){
     ${sec("bank","חשבונות בנק",grp("bank").map(bankRow).join(""),`<div class="hint">את היתרה רושמים פעם אחת, עם התאריך שלה. אחר כך היא מתעדכנת לבד לפי כל קובץ שמעלים לחשבון.</div>`)}
     ${sec("card","כרטיסי אשראי",grp("card").map(cardRow).join(""),`<div class="hint">לכל כרטיס רושמים באיזה יום בחודש יורד החיוב ומאיזה חשבון. את הסכום אין צורך לרשום: הוא מחושב מהקבצים של הכרטיס, מאז החיוב הקודם, ועוד הקצב הרגיל עד יום החיוב.</div>`)}
     ${sec("saving","חיסכון ופיקדונות",grp("saving").map(bankRow).join(""))}
-    <div class="acsec"><div class="row" style="justify-content:space-between"><h3>הכנסות קבועות</h3><span class="num hint">${money(P.inc.reduce((s,x)=>s+(+x.a||0),0))} בחודש</span></div>
-      ${P.inc.map(x=>`<div class="prow"><span class="pn">${esc(x.n)}</span><input type="text" inputmode="decimal" class="inp num" data-inca="${x.id}" value="${x.a||""}" placeholder="סכום"><label class="row" style="gap:6px"><span class="hint">נכנס ביום</span><input type="number" min="1" max="31" class="inp num" data-incd="${x.id}" value="${x.day||""}" placeholder="?" style="max-width:70px"></label><button type="button" class="ghost" data-incdel="${x.id}" aria-label="הסרה">✕</button></div>`).join("")||`<div class="hint">עוד אין הכנסות קבועות.</div>`}
+    <div class="acsec"><div class="row" style="justify-content:space-between"><h3>הכנסות קבועות</h3><span class="num hint">${money(P.inc.reduce((s,x)=>s+incBase(x),0))} בחודש</span></div>
+      ${P.inc.map(x=>{const av=incAvg(x),base=incBase(x),got=incGot(x,nowKey()),cat=incCat(x);return `<div class="incrow"><div class="prow"><span class="pn">${esc(x.n)}</span>
+        <select data-incm="${x.id}" title="איך לחשב את הסכום"><option value="fix"${x.est?"":" selected"}>סכום קבוע</option><option value="est"${x.est?" selected":""}>לפי ממוצע</option></select>
+        ${x.est?`<b class="num" style="min-width:90px">${av.n?money(av.v):"—"}</b>`:`<input type="text" inputmode="decimal" class="inp num" data-inca="${x.id}" value="${x.a||""}" placeholder="סכום">`}
+        <label class="row" style="gap:6px"><span class="hint">נכנס ביום</span><input type="number" min="1" max="31" class="inp num${x.day?"":" miss"}" data-incd="${x.id}" value="${x.day||""}" placeholder="?" style="max-width:70px"></label><button type="button" class="ghost" data-incdel="${x.id}" aria-label="הסרה">✕</button></div>
+        <div class="hint incinfo"><label class="row" style="gap:4px;display:inline-flex">קטגוריה בתנועות:<select data-incc="${x.id}"><option value="">${cat&&!x.c?`אוטומטי (${esc(cat)})`:"לפי השם"}</option>${CATS.filter(c=>c.t==="in").map(c=>`<option${x.c===c.n?" selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
+          ${x.est?(av.n?` · ממוצע של ${av.n} החודשים האחרונים שיש בהם נתונים`:" · עוד אין נתונים קודמים לחישוב ממוצע"):""}
+          ${base>0?` · החודש התקבלו <b class="num">${money(got)}</b> מתוך ${money(base)}${got>=base?" ✓":`, נותרו <b class="num">${money(base-got)}</b>`}`:""}</div></div>`}).join("")||`<div class="hint">עוד אין הכנסות קבועות.</div>`}
       ${INC_ADD?`<div class="row" style="gap:6px;margin-top:6px"><input type="text" class="inp" id="incN" placeholder="למשל: משכורת" style="flex:1;min-width:140px"><input type="text" inputmode="decimal" class="inp num" id="incA" placeholder="סכום" style="max-width:110px"><input type="number" min="1" max="31" class="inp num" id="incD" placeholder="יום" style="max-width:70px"><button type="button" class="primary" id="incOk">הוספה</button><button type="button" class="ghost" id="incNo">ביטול</button></div>`:`<button type="button" class="ghost" id="incAdd" style="margin-top:4px">＋ הכנסה</button>`}
-      <div class="hint">היום שבו ההכנסה נכנסת קובע אם יהיה כיסוי. הסכומים משמשים גם לחישוב הזכויות.</div></div>
+      <div class="hint">היום שבו ההכנסה נכנסת קובע אם יהיה כיסוי. להכנסה שמשתנה (למשל מהעסק) בחרו "לפי ממוצע": הסכום יחושב מהחודשים הקודמים. כל הכנסה אמיתית שנרשמת החודש באותה קטגוריה יורדת מההערכה, והתחזית מחשבת רק את מה שנותר.</div></div>
     <div class="hint" style="margin-top:8px">הלוואות ומשכנתא מנוהלות בעמוד "משכנתא והלוואות".</div>`;
   const save=L2=>{S.settings.accounts=L2;persistSettings();renderAccounts();renderHome()};
   const upd=(id,o)=>save(accounts().map(a=>a.id===id?Object.assign({},a,o):a));
@@ -2268,6 +2302,8 @@ function renderAccounts(){
   el.querySelectorAll("[data-actx]").forEach(b=>b.onclick=()=>{S.accFilter=b.dataset.actx;S.year="all";S.month=null;S.shown=200;go("tx")});
   const incSave=L2=>{S.settings.plan=Object.assign({},plan(),{inc:L2});persistSettings();renderAccounts();renderHome()};
   el.querySelectorAll("[data-inca]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.inca?Object.assign({},x,{a:Math.abs(num(i.value)||0)}):x)));
+  el.querySelectorAll("[data-incm]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.incm?Object.assign({},x,{est:i.value==="est"}):x)));
+  el.querySelectorAll("[data-incc]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.incc?Object.assign({},x,{c:i.value}):x)));
   el.querySelectorAll("[data-incd]").forEach(i=>i.onchange=()=>incSave(plan().inc.map(x=>x.id===i.dataset.incd?Object.assign({},x,{day:Math.min(31,Math.max(1,parseInt(i.value)||0))||null}):x)));
   el.querySelectorAll("[data-incdel]").forEach(b=>b.onclick=()=>incSave(plan().inc.filter(x=>x.id!==b.dataset.incdel)));
   if($("incAdd"))$("incAdd").onclick=()=>{INC_ADD=true;renderAccounts();setTimeout(()=>$("incN").focus(),0)};
@@ -2279,7 +2315,7 @@ function renderPlan(){
   const el=$("planCard"); if(!el)return; const P=plan(); const fix=P.exp.reduce((s,x)=>s+(+x.a||0),0); const k=nowKey();
   const paid=x=>{if(!x.c)return 0;let v=0;const nm=norm(x.n);for(const t of (S.months[k]||[]))if(t.a<0&&(norm(t.s).includes(nm)))v-=t.a;return v};
   el.innerHTML=`<div class="card-head"><div><h2>התקציב החודשי</h2><div class="sub">רק התשלומים שהסכום שלהם ידוע וקבוע בכל חודש: שכירות, ארנונה, ועד בית, גן וכדומה.</div></div><button type="button" class="primary" id="paAdd">＋ תשלום קבוע</button></div>
-    <div class="actot"><div><span class="hint">הכנסות קבועות</span><b class="num" style="color:var(--pos)">${money(P.inc.reduce((s,x)=>s+(+x.a||0),0))}</b></div><div><span class="hint">תשלומים קבועים בחודש</span><b class="num">${money(fix)}</b></div><div><span class="hint">מתוכם באשראי</span><b class="num">${money(P.exp.filter(x=>payOf(x).k==="card").reduce((s,x)=>s+(+x.a||0),0))}</b></div></div>
+    <div class="actot"><div><span class="hint">הכנסות קבועות</span><b class="num" style="color:var(--pos)">${money(P.inc.reduce((s,x)=>s+incBase(x),0))}</b></div><div><span class="hint">תשלומים קבועים בחודש</span><b class="num">${money(fix)}</b></div><div><span class="hint">מתוכם באשראי</span><b class="num">${money(P.exp.filter(x=>payOf(x).k==="card").reduce((s,x)=>s+(+x.a||0),0))}</b></div></div>
     ${PLAN_ADD==="exp"?`<div class="dform" style="margin-bottom:12px"><label>שם התשלום<input type="text" class="inp" id="paN" placeholder="למשל: ועד בית"></label><label>סכום בחודש<input type="text" inputmode="decimal" class="inp num" id="paA"></label><label>באיזה יום בחודש<input type="number" min="1" max="31" class="inp num" id="paD" placeholder="למשל 2"></label><label>קטגוריה<select id="paC">${CATS.filter(c=>c.t==="out").map(c=>`<option>${esc(c.n)}</option>`).join("")}</select></label><label>איך משולם${paySel({},'id="paP"')}</label><div class="full row" style="gap:6px"><button type="button" class="primary" id="paOk">הוספה</button><button type="button" class="ghost" id="paNo">ביטול</button></div></div>`:""}
     <div class="fixlist">${P.exp.map(x=>{const u=usualFor(x.c), pd=paid(x);return `<div class="fixrow"><div class="fixn"><b>${esc(x.n)}</b><span class="hint">${esc(x.c||"")}</span></div>
       <label class="acf">בחודש<input type="text" inputmode="decimal" class="inp num" data-pa="${x.id}" value="${x.a||""}" placeholder="סכום"></label>
@@ -2317,7 +2353,7 @@ function renderHome(){
   el.innerHTML=`<div class="hhero"><div class="hhead"><div><div class="hdate">${hi}</div><h2>${esc(famName()||"הבית שלי")}</h2></div>
       <div class="row" style="gap:8px"><button type="button" class="hbtn" data-go2="txmonth">תנועות של החודש</button><button type="button" class="hbtn ghosty" data-go2="accounts">החשבונות</button><button type="button" class="hbtn ghosty" data-go2="wizard" title="פתיחת שאלון ההיכרות מחדש. כל הנתונים הקיימים נשמרים ומופיעים בשאלון">⚙ הגדרה מחדש</button></div></div>
     <div class="hstats">${big("בבנק היום",CF?sgn(CF.start):(A.length?sgn(AT.bank):"—"),AT.card?`ועוד ${money(AT.card)} בחיובי אשראי קרובים`:"")}
-      ${big("הנקודה הנמוכה",CF?sgn(CF.min.b):"—",CF?`ב-${dd(CF.min.d)} · ${CF.neg?"צפוי מינוס":"יש כיסוי"}`:"צריך יתרה וימי הכנסה",CF&&CF.neg?"neg":"")}
+      ${big("הנקודה הנמוכה",CF?sgn(CF.min.b):"—",CF?`ב-${dd(CF.min.d)} · ${CF.neg?(CF.rec?`צפוי מינוס, חוזרים לפלוס ב-${dd(CF.rec)}`:"צפוי מינוס"):"יש כיסוי"}`:"צריך יתרה וימי הכנסה",CF&&CF.neg?"neg":"")}
       ${big(`בסוף ${MONTHS[new Date().getMonth()]}`,CF?sgn(CF.eom):hasPlan?sgn(F.end):"—",CF?"לפי תחזית הכיסוי":hasPlan?"לפי התקציב":"")}</div></div>
     ${CF?`<div class="hc flowmini"><div class="row" style="justify-content:space-between"><b>היתרה בחשבון ב-45 הימים הקרובים</b><button type="button" class="linkish hint" data-go2="accounts">לכל הפרטים</button></div>${flowVerdict(CF)}${flowChart(CF,(el.clientWidth||900)-60)}</div>`:""}
     <div class="homecards">
